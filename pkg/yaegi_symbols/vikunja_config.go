@@ -247,6 +247,7 @@ func init() {
 		"ServicePublicURL":                           reflect.ValueOf(config.ServicePublicURL),
 		"ServiceRestrictSearchToExternalTeams":       reflect.ValueOf(config.ServiceRestrictSearchToExternalTeams),
 		"ServiceRootpath":                            reflect.ValueOf(config.ServiceRootpath),
+		"ServiceSampleProject":                       reflect.ValueOf(config.ServiceSampleProject),
 		"ServiceSecret":                              reflect.ValueOf(config.ServiceSecret),
 		"ServiceShowAPIConfig":                       reflect.ValueOf(config.ServiceShowAPIConfig),
 		"ServiceTestingtoken":                        reflect.ValueOf(config.ServiceTestingtoken),

@@ -78,6 +78,7 @@ const (
 	ServiceRestrictSearchToExternalTeams  Key = `service.restrictsearchtoexternalteams`
 	ServiceIPExtractionMethod             Key = `service.ipextractionmethod`
 	ServiceTrustedProxies                 Key = `service.trustedproxies`
+	ServiceSampleProject                  Key = `service.sampleproject`
 
 	SentryEnabled         Key = `sentry.enabled`
 	SentryDsn             Key = `sentry.dsn`
@@ -467,6 +468,7 @@ func initDefaultConfig() {
 	ServiceRestrictSearchToExternalTeams.setDefault(false)
 	ServiceIPExtractionMethod.setDefault("direct")
 	ServiceTrustedProxies.setDefault("")
+	ServiceSampleProject.setDefault(true)
 
 	// Sentry
 	SentryDsn.setDefault("https://440eedc957d545a795c17bbaf477497c@o1047380.ingest.sentry.io/4504254983634944")
