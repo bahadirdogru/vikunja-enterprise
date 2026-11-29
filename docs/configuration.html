@@ -135,6 +135,7 @@
 <li class="toc-2"><a href="#settings-you-should-always-look-at">Settings you should always look at</a></li>
 <li class="toc-2"><a href="#configuration-keys-at-a-glance">Configuration keys at a glance</a></li>
 <li class="toc-2"><a href="#no-license-key">No license key</a></li>
+<li class="toc-2"><a href="#a-sample-project-for-the-first-account">A sample project for the first account</a></li>
 <li class="toc-2"><a href="#hiding-the-api-server-on-the-login-page">Hiding the API server on the login page</a></li>
 </ul></nav></details>
 <div class="prose">
@@ -207,6 +208,22 @@
 <p>The modules without keys of their own (custom fields, workflows, approvals) share the instance's database and file settings. Besides these keys, <code>service.publicurl</code>, <code>service.secret</code>, <code>service.timezone</code>, <code>service.ipextractionmethod</code>, <code>service.trustedproxies</code>, <code>outgoingrequests.allownonroutableips</code> and <code>outgoingrequests.proxyurl</code> come from upstream and are used by the fork as described on the module pages.</p>
 <h2 id="no-license-key">No license key <a class="anchor" href="#no-license-key" aria-label="Link to this section: No license key">#</a></h2>
 <p>Upstream gates a few optional features behind <code>license.key</code>. In this fork nothing reads the key, so the setting has no effect even though it is still listed in <code>config-raw.json</code>.</p>
+<h2 id="a-sample-project-for-the-first-account">A sample project for the first account <a class="anchor" href="#a-sample-project-for-the-first-account" aria-label="Link to this section: A sample project for the first account">#</a></h2>
+<p>The first account created on an empty instance gets a project called &quot;Sample project&quot; (&quot;Örnek proje&quot; in Turkish) that shows the fork's features with ready-made examples, so a new user can learn by clicking through it:</p>
+<ul>
+<li>tasks whose descriptions say what each one demonstrates and what to try, with labels, priorities, start, end and due dates, an assignee, two subtasks, a blocking and a related task, a comment and a done task;</li>
+<li>the default Kanban board with cards in different columns, and a status board whose columns are the workflow statuses;</li>
+<li>one custom field of every type, each with a value;</li>
+<li>a workflow with five statuses, a transition that asks for a comment and a transition that needs an approval, with the user as approver, and tasks in different statuses;</li>
+<li>two automation rules: one that runs only when started by hand on a task (it raises the priority and adds a comment), and one that is switched off;</li>
+<li>a project dashboard with six widgets;</li>
+<li>a request form that is switched off and open to project members only, so the sample does not make the instance reachable from outside.</li>
+</ul>
+<p>The texts are in the language of that account (English when the fork has no translation for it). The sample is an ordinary project: change, archive or delete it.</p>
+<p>It is made once per instance, in its own transaction right after the account was created, whichever way the account was made: registration, an invite link, the admin interface, <code>vikunja user create</code>, or a first sign-in through OpenID Connect or LDAP. Later accounts get nothing, and so does an instance that already has accounts when it is upgraded. If building the sample fails, the error is logged and the account is not affected. A deleted sample does not come back. To start with an empty instance, turn it off before the first account is created:</p>
+<pre class="code"><code class="language-yaml">service:
+  sampleproject: false</code></pre>
+<p>or <code>VIKUNJA_SERVICE_SAMPLEPROJECT=false</code>.</p>
 <h2 id="hiding-the-api-server-on-the-login-page">Hiding the API server on the login page <a class="anchor" href="#hiding-the-api-server-on-the-login-page" aria-label="Link to this section: Hiding the API server on the login page">#</a></h2>
 <p>The pages of the web frontend that are shown before signing in (login, registration, password reset, OpenID Connect and link share sign-in) show the API server they talk to, with a link to change it. When the frontend is only ever used with this instance (for example a single OpenID Connect provider and <code>auth.local.enabled: false</code>), turn the line off:</p>
 <pre class="code"><code class="language-yaml">service:
@@ -220,6 +237,7 @@
 <li class="toc-2"><a href="#settings-you-should-always-look-at">Settings you should always look at</a></li>
 <li class="toc-2"><a href="#configuration-keys-at-a-glance">Configuration keys at a glance</a></li>
 <li class="toc-2"><a href="#no-license-key">No license key</a></li>
+<li class="toc-2"><a href="#a-sample-project-for-the-first-account">A sample project for the first account</a></li>
 <li class="toc-2"><a href="#hiding-the-api-server-on-the-login-page">Hiding the API server on the login page</a></li>
 </ul></nav>
 </div>

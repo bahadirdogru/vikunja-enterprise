@@ -99,6 +99,7 @@ Test the restore at least once on a spare machine.
 
 ## Where to go next
 
+- The first account you create on a new instance gets a sample project that shows every module with examples. Start there; see [a sample project for the first account](configuration.md#a-sample-project-for-the-first-account) to turn it off.
 - [Configuration](configuration.md): the fork's own keys and their defaults.
 - [Modules](../../docs/modules/README.md): what each module does and how to set it up.
 - [API reference](../../API.md) and [architecture](../../ARCHITECTURE.md).

@@ -780,6 +780,18 @@ vikunja-enterprise is an independent, community fork of [Vikunja](https://github
   default `true` keeps upstream's behaviour, the desktop app is unchanged. Covered by a `NoAuthWrapper` unit test
   (web on and off, page without the line, desktop with and without a stored server) and a webtest on `/api/v1/info`
   and `/api/v2/info`, which fails when the field is not filled. Not checked in a browser. Proposed upstream.
+- Sample project for the first account (`service.sampleproject`, default `true`): the first account of an empty
+  instance gets a project that shows every module (tasks with labels, dates, subtasks, relations and a comment, the
+  Kanban and a status board, a custom field of every type with values, a workflow with a comment step and an
+  approval step, a manual and a switched-off automation rule, a project dashboard, a request form that is switched
+  off and for members only), in the language of the account (English and Turkish). Built by a `user.created`
+  listener in its own transaction through the model methods; `vikunja user create` calls it directly after its
+  commit. A unique slot in the new table `sample_projects` keeps it to one per instance, also under concurrent
+  attempts. No approval request is made (it would notify). Tests in `pkg/models/sample_project_test.go` (first user,
+  later users, existing instance, switched off, redelivery, deletion, Turkish, fallback language, rollback on failure,
+  concurrent attempts), each shown to fail with the check under test removed. `test:feature` passes on SQLite
+  and on PostgreSQL 18 (59 packages each), `mage lint` 0 issues. Not verified: `test:web`, a look in
+  the browser, the CLI path and the OpenID/LDAP paths end to end, MySQL and MariaDB.
 
 ## Remaining
 

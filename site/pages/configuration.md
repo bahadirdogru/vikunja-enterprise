@@ -22,6 +22,29 @@ These are upstream keys, but a working install of the fork depends on them:
 
 Upstream gates a few optional features behind `license.key`. In this fork nothing reads the key, so the setting has no effect even though it is still listed in `config-raw.json`.
 
+## A sample project for the first account
+
+The first account created on an empty instance gets a project called "Sample project" ("Örnek proje" in Turkish) that shows the fork's features with ready-made examples, so a new user can learn by clicking through it:
+
+- tasks whose descriptions say what each one demonstrates and what to try, with labels, priorities, start, end and due dates, an assignee, two subtasks, a blocking and a related task, a comment and a done task;
+- the default Kanban board with cards in different columns, and a status board whose columns are the workflow statuses;
+- one custom field of every type, each with a value;
+- a workflow with five statuses, a transition that asks for a comment and a transition that needs an approval, with the user as approver, and tasks in different statuses;
+- two automation rules: one that runs only when started by hand on a task (it raises the priority and adds a comment), and one that is switched off;
+- a project dashboard with six widgets;
+- a request form that is switched off and open to project members only, so the sample does not make the instance reachable from outside.
+
+The texts are in the language of that account (English when the fork has no translation for it). The sample is an ordinary project: change, archive or delete it.
+
+It is made once per instance, in its own transaction right after the account was created, whichever way the account was made: registration, an invite link, the admin interface, `vikunja user create`, or a first sign-in through OpenID Connect or LDAP. Later accounts get nothing, and so does an instance that already has accounts when it is upgraded. If building the sample fails, the error is logged and the account is not affected. A deleted sample does not come back. To start with an empty instance, turn it off before the first account is created:
+
+```yaml
+service:
+  sampleproject: false
+```
+
+or `VIKUNJA_SERVICE_SAMPLEPROJECT=false`.
+
 ## Hiding the API server on the login page
 
 The pages of the web frontend that are shown before signing in (login, registration, password reset, OpenID Connect and link share sign-in) show the API server they talk to, with a link to change it. When the frontend is only ever used with this instance (for example a single OpenID Connect provider and `auth.local.enabled: false`), turn the line off:
