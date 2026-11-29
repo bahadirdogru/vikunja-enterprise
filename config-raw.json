@@ -176,7 +176,7 @@
                 {
                     "key": "sampleproject",
                     "default_value": "true",
-                    "comment": "If enabled, the first account created on an empty instance (through registration, an invite link, the admin interface, the CLI, OpenID Connect or LDAP) gets a sample project that shows the features: tasks with labels, dates, subtasks and a comment, Kanban, custom fields, a workflow with an approval step, automation rules, a dashboard and a form that is switched off. Its texts are in the language of that account. It is created once per instance; later accounts, and instances that already have accounts, get nothing. The sample is an ordinary project and can be deleted. Set to false to start with an empty instance."
+                    "comment": "If enabled, the first account created on an empty instance (through registration, an invite link, the admin interface, the CLI, OpenID Connect or LDAP) gets a sample project that shows the features: tasks with labels, dates, subtasks and a comment, Kanban views, custom fields, a workflow with an approval step, automation rules, a dashboard and a form that is switched off. Its texts are in the language of that account. It is created once per instance; later accounts, and instances that already have accounts, get nothing. The sample is an ordinary project and can be deleted; its labels belong to the account and stay. Set to false to start with an empty instance."
                 }
             ]
         },
