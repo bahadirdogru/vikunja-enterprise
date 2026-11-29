@@ -297,9 +297,10 @@ var userCreateCmd = &cobra.Command{
 			log.Fatalf("Error saving everything: %s", err)
 		}
 
-		events.DispatchPending(cmd.Context(), s)
-		// The process ends before the asynchronous user.created listener could build the sample project.
+		// Before the events go out: the user.created listener then finds the sample made and does nothing, and the
+		// process does not end while the listener is still building it.
 		_, _ = models.CreateSampleProjectIfFirstUser(newUser.ID)
+		events.DispatchPending(cmd.Context(), s)
 
 		fmt.Printf("\nUser was created successfully.\n")
 	},
