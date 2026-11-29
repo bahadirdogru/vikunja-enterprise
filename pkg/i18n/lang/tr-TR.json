@@ -243,7 +243,7 @@
 	"sample_project": {
 		"project": {
 			"title": "Örnek proje",
-			"description": "Bu proje, burada neler yapabileceğini göstermek için oluşturuldu. Her görev bir özelliği anlatır ve deneyebileceğin bir şey önerir.\nÜstteki görünümler arasında geçiş yap: liste, Gantt, tablo, Kanban ve durum panosu. Projenin menüsünden özel alanlara, iş akışına, otomasyonlara ve formlara ulaşırsın. Bu projenin panosu ana menüde \"Panolar\" altında.\nİstediğin her şeyi değiştir. Projeye artık ihtiyacın kalmadığında arşivle ya da sil."
+			"description": "Bu proje, burada neler yapabileceğini göstermek için oluşturuldu. Her görev bir özelliği anlatır ve deneyebileceğin bir şey önerir.\nÜstteki görünümler arasında geçiş yap: liste, Gantt, tablo, Kanban ve \"Durumlara göre Kanban\". Projenin menüsünden özel alanlara, iş akışına, otomasyonlara ve formlara ulaşırsın. Bu projenin panosu ana menüde \"Panolar\" altında.\nİstediğin her şeyi değiştir. Projeye artık ihtiyacın kalmadığında arşivle ya da sil. Örneklerin etiketleri hesabına aittir ve proje silinse de kalır."
 		},
 		"labels": {
 			"important": "Önemli",
@@ -251,7 +251,7 @@
 			"waiting": "Bekliyor"
 		},
 		"views": {
-			"status_board": "Durum panosu"
+			"status_board": "Durumlara göre Kanban"
 		},
 		"statuses": {
 			"todo": "Yapılacak",
@@ -265,27 +265,27 @@
 		"tasks": {
 			"welcome": {
 				"title": "Buradan başla: bu projeyi tanı",
-				"description": "Hoş geldin! Bu örnek proje, bu kurulumun özelliklerini hazır örneklerle gösterir. Diğer görevleri tek tek aç: her biri neyi gösterdiğini ve neler deneyebileceğini anlatır.\nBir görevin açıklaması, etiketleri, önceliği, tarihleri, atanan kişileri, dosya ekleri, yorumları ve ilişkili görevleri olabilir. Her şey sen çalışırken kaydedilir.\nKeşfetmeyi bitirdiğinde kendi projeni oluştur ya da bu projeyi arşivle."
+				"description": "Hoş geldin! Bu örnek proje, bu sunucunun özelliklerini hazır örneklerle gösterir. Diğer görevleri tek tek aç: her biri neyi gösterdiğini ve neler deneyebileceğini anlatır.\nBir görevin açıklaması, etiketleri, önceliği, tarihleri, atanan kişileri, dosya ekleri, yorumları ve ilişkili görevleri olabilir. Yaptığın değişiklikler hemen kaydedilir.\nKeşfetmeyi bitirdiğinde kendi projeni oluştur ya da bu projeyi arşivle."
 			},
 			"kanban": {
-				"title": "Bu kartı Kanban panosunda taşı",
-				"description": "Kanban görünümünü aç ve bu kartı başka bir sütuna sürükle. Bir kartı \"Tamamlandı\" sütununa taşımak görevi tamamlandı olarak işaretler. Sütun ekleyebilir, sütunların adını ve sırasını değiştirebilir, bir sütuna sınır koyabilirsin.\nYanındaki durum panosu da aynı şekilde çalışır, ama onun sütunları iş akışının durumlarıdır."
+				"title": "Bu kartı Kanban görünümünde taşı",
+				"description": "Kanban görünümünü aç ve bu kartı başka bir sütuna sürükle. Bir kartı \"Tamamlandı\" sütununa taşımak görevi tamamlandı olarak işaretler. Sütun ekleyebilir, sütunların adını ve sırasını değiştirebilir, bir sütuna sınır koyabilirsin.\nYanındaki \"Durumlara göre Kanban\" görünümü de aynı şekilde çalışır, ama onun sütunları iş akışının durumlarıdır."
 			},
 			"plan": {
 				"title": "Başlangıç toplantısını planla",
-				"description": "Bu görevin başlangıç tarihi, bitiş tarihi, yüksek önceliği, iki etiketi var ve atanan kişi sensin. İki alt görevi var ve istek formuyla ilgili görevi engelliyor.\nTarihlerini çubuk olarak görmek için Gantt görünümünü, tüm görevlerin tarihlerini yan yana görmek için tablo görünümünü aç."
+				"description": "Bu görevin başlangıç tarihi, sonlanma tarihi, yüksek önceliği, iki etiketi var ve atanan kişi sensin. İki alt görevi var ve istek formuyla ilgili görevi engelliyor.\nTarihlerini çubuk olarak görmek için Gantt görünümünü, tüm görevlerin tarihlerini yan yana görmek için tablo görünümünü aç."
 			},
 			"book_room": {
 				"title": "Toplantı odası ayır",
-				"description": "Tamamlanmış bir alt görev. Liste görünümü tamamlanan görevleri gizler; görünümün filtresiyle onları da göster."
+				"description": "Tamamlanmış bir alt görev. Liste görünümü tamamlanan görevleri gizler; tablo görünümü onları bir \"Tamamlandı\" sütunuyla gösterir."
 			},
 			"agenda": {
 				"title": "Gündemi gönder",
-				"description": "Başka bir alt görev. Alt görevler, üst görevleriyle ilişkisi olan sıradan görevlerdir. Görevdeki \"İlişkiler\" bölümünden başka ilişkiler de ekle, örneğin ilişkili, engelliyor ya da ardından gelir."
+				"description": "Başka bir alt görev. Alt görevler, üst görevleriyle ilişkisi olan sıradan görevlerdir; bir görev ilişkilerini \"İlişkili Görevler\" altında listeler. \"İlişki ekle\" ile başka ilişkiler de ekle, örneğin \"Engelliyor\" ya da \"Şunu takip eder\"."
 			},
 			"custom_fields": {
 				"title": "Bu görevin özel alanlarına bak",
-				"description": "Bu projede her türden bir özel alan var: metin, uzun metin, sayı, para birimi, tarih, onay kutusu, seçim, çoklu seçim, kullanıcı, bağlantı, e-posta, puan ve ilerleme. Bu görevde her birinin bir değeri var; onları burada değiştir.\nAlan eklemek ya da değiştirmek için projenin menüsünde \"Özel alanlar\" bölümünü aç. Tablo görünümü bu alanları sütun olarak gösterebilir, filtreler de onları kullanabilir, örneğin \"Bütçe > 1000\"."
+				"description": "Bu projede her türden bir özel alan var: metin, uzun metin, sayı, para birimi, tarih, onay kutusu, seçim, çoklu seçim, kullanıcı, bağlantı (URL), e-posta, puan ve ilerleme. Bu görevde her birinin bir değeri var; onları burada değiştir.\nAlan eklemek ya da değiştirmek için projenin menüsünde \"Özel alanlar\" bölümünü aç. Tablo görünümü bu alanları sütun olarak gösterebilir, filtreler de onları kullanabilir, örneğin \"Bütçe > 1000\"."
 			},
 			"status": {
 				"title": "Bu görevin durumunu değiştir",
@@ -293,19 +293,19 @@
 			},
 			"approval": {
 				"title": "Onay iste",
-				"description": "Bu görev \"İncelemede\" durumunda. Bu projede bir görev \"İncelemede\" durumundan \"Tamamlandı\" durumuna ancak onaydan sonra geçebilir ve onaylayan sensin. Durumu \"Tamamlandı\" olarak değiştir: bir onay talebi oluşturulur ve biri karar verene kadar görev olduğu yerde kalır.\nTalebi görevde ya da \"Onaylar\" altında onayla veya reddet. Reddedilirse görev \"Devam ediyor\" durumuna döner. Ayrıca herhangi bir görevde \"Onay iste\" komutuyla herkesten onay isteyebilirsin."
+				"description": "Bu görev \"İncelemede\" durumunda. Bu projede bir görev \"İncelemede\" durumundan \"Tamamlandı\" durumuna ancak onaydan sonra geçebilir ve onaylayan sensin. Durumu \"Tamamlandı\" olarak değiştir: bir onay talebi oluşturulur ve biri karar verene kadar görev olduğu yerde kalır.\nTalebi görevde ya da \"Onaylar\" altında onayla veya reddet. Reddedilirse görev \"Devam ediyor\" durumuna döner. Ayrıca herhangi bir görevde \"Onay iste\" komutuyla istediğin kişiden onay isteyebilirsin."
 			},
 			"automation": {
 				"title": "Bu görevde bir otomasyon kuralı çalıştır",
-				"description": "Bu projede iki otomasyon kuralı var. Bu görevde \"Otomasyonu çalıştır…\" seçeneğini seç ve \"Acil olarak işaretle\" kuralını çalıştır: kural önceliği acil yapar ve bir yorum ekler. Bu kural yalnızca biri başlattığında çalışır.\nİkinci kural, bir görev tamamlandığında yorum ekler. Bu kural kapalı; denemek için projenin menüsünde \"Otomasyonlar\" altında aç. Bir kuralın çalıştırma geçmişi her çalıştırmada ne yapıldığını gösterir."
+				"description": "Bu projede iki otomasyon kuralı var. Bu görevde \"Otomasyonu çalıştır…\" seçeneğini seç ve \"Acil olarak işaretle\" kuralını çalıştır: kural önceliği \"Acil\" olarak ayarlar ve bir yorum ekler. Bu kural yalnızca biri başlattığında çalışır.\nİkinci kural, bir görev tamamlandığında yorum ekler. Bu kural devre dışı; denemek için projenin menüsünde \"Otomasyonlar\" altında etkinleştir. Bir kuralın çalıştırma geçmişi her çalıştırmada ne yapıldığını gösterir."
 			},
 			"form": {
 				"title": "Bir formla istek topla",
-				"description": "Projenin menüsünde \"Formlar\" altında bir istek formu var. Bu forma verilen her yanıt bu projede bir görev olur; görevin alanları yanıttan doldurulur.\nForm kapalı ve yalnızca bu projeyi okuyabilen kişiler için, bu yüzden henüz kimse kullanamaz. Alanlarına bak, ihtiyacın olduğunda formu aç ve bağlantısını paylaş."
+				"description": "Projenin menüsünde \"Formlar\" altında bir istek formu var. Bu forma verilen her yanıt bu projede bir görev olur; görevin alanları yanıttan doldurulur.\nForm devre dışı ve yalnızca bu projeyi okuyabilen kişiler için, bu yüzden henüz kimse kullanamaz. Alanlarına bak, ihtiyacın olduğunda formu etkinleştir ve bağlantısını paylaş."
 			},
 			"dashboard": {
 				"title": "Projeyi panosundan takip et",
-				"description": "\"Örnek proje özeti\" panosu açık görevleri, duruma ve önceliğe göre görevleri, zaman içinde oluşturulan ve tamamlanan görevleri ve bitiş tarihi yaklaşan görevleri gösterir. Panoyu ana menüde \"Panolar\" altında aç. Düzenleme modunda bileşen ekle, taşı ve boyutlarını değiştir ya da tüm projelerini kapsayan kişisel bir pano oluştur."
+				"description": "\"Örnek proje özeti\" panosu açık görevleri, duruma ve önceliğe göre görevleri, zaman içinde oluşturulan ve tamamlanan görevleri ve sıradaki açık görevleri gösterir. Panoyu ana menüde \"Panolar\" altında aç. Düzenleme modunda bileşen ekle, taşı ve boyutlarını değiştir ya da tüm projelerini kapsayan kişisel bir pano oluştur."
 			},
 			"done": {
 				"title": "Tamamlanmış bir görev örneği",
@@ -346,12 +346,12 @@
 		"automation": {
 			"manual": {
 				"title": "Acil olarak işaretle",
-				"description": "Yalnızca biri bir görevde başlattığında çalışır. Önceliği acil yapar ve bir yorum ekler.",
+				"description": "Yalnızca biri bir görevde başlattığında çalışır. Önceliği \"Acil\" olarak ayarlar ve bir yorum ekler.",
 				"comment": "\"Acil olarak işaretle\" otomasyon kuralı bu görevin önceliğini yükseltti."
 			},
 			"completed": {
 				"title": "Tamamlanan görevlere yorum ekle",
-				"description": "Kapalı. Açıkken bu projede tamamlanan her göreve bir yorum ekler.",
+				"description": "Devre dışı. Etkinleştirildiğinde bu projede tamamlanan her göreve bir yorum ekler.",
 				"comment": "Bu görev tamamlandı. Eline sağlık!"
 			}
 		},
@@ -376,7 +376,7 @@
 				"by_status": "Duruma göre görevler",
 				"by_priority": "Önceliğe göre görevler",
 				"created_vs_done": "Oluşturulan ve tamamlanan",
-				"next_due": "Bitiş tarihi yaklaşan görevler"
+				"upcoming": "Sıradaki görevler"
 			}
 		}
 	}

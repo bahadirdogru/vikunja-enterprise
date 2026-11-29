@@ -40,8 +40,9 @@ import (
 // The first account of an empty instance gets a sample project that shows every module with filled-in examples
 // (service.sampleproject). The seam is the user.created event, so no registration path calls into this file: /register,
 // invite links, the admin interface, OpenID Connect and LDAP all create the account with user.CreateUser and dispatch
-// the event after their transaction committed. The CLI exits before an asynchronous listener could run, so
-// `vikunja user create` calls CreateSampleProjectIfFirstUser itself after its commit.
+// the event after their transaction committed. `vikunja user create` calls CreateSampleProjectIfFirstUser itself,
+// after its commit and before it dispatches the events: the process may end as soon as the command is done, and the
+// listener, which still gets the event, then finds the sample made and only reads.
 //
 // The sample is built in a transaction of its own, after the account exists: a failure is logged and rolls back the
 // sample only, never the registration. A row in sample_projects with the unique slot 1 is written first in that
@@ -93,23 +94,42 @@ func CreateSampleProjectIfFirstUser(userID int64) (projectID int64, err error) {
 	if !config.ServiceSampleProject.GetBool() {
 		return 0, nil
 	}
-
-	s := db.NewSession()
-	defer s.Close()
-	defer func() {
+	for attempt := 1; ; attempt++ {
+		projectID, err = tryCreateSampleProject(userID)
 		if err == nil {
-			return
+			return projectID, nil
 		}
-		_ = s.Rollback()
-		events.CleanupPending(s)
-		projectID = 0
 		if sampleProjectExists() {
 			// Somebody else made it in the meantime: the unique slot refused this attempt.
 			log.Debugf("[sample project] not created for user %d: the instance already has one", userID)
-			err = nil
-			return
+			return 0, nil
 		}
-		log.Errorf("[sample project] could not create the sample project for user %d: %s", userID, err)
+		// SQLite answers a transaction that read and then wants to write while another connection writes with an
+		// immediate "database is locked" (busy_timeout does not help there). That is no reason to give up the sample:
+		// try again, and the next attempt finds the sample of the other writer or makes it.
+		if !isDatabaseBusy(err) || attempt >= sampleProjectAttempts {
+			log.Errorf("[sample project] could not create the sample project for user %d: %s", userID, err)
+			return 0, err
+		}
+		log.Debugf("[sample project] the database is busy, trying again (attempt %d): %s", attempt, err)
+		time.Sleep(time.Duration(attempt) * sampleProjectRetryDelay)
+	}
+}
+
+const sampleProjectAttempts = 5
+
+var sampleProjectRetryDelay = 200 * time.Millisecond
+
+// tryCreateSampleProject is one attempt in one transaction. Everything it wrote is rolled back when it fails.
+func tryCreateSampleProject(userID int64) (projectID int64, err error) {
+	s := db.NewSession()
+	defer s.Close()
+	defer func() {
+		if err != nil {
+			_ = s.Rollback()
+			events.CleanupPending(s)
+			projectID = 0
+		}
 	}()
 
 	u, err := user.GetUserByID(s, userID)
@@ -157,6 +177,13 @@ func CreateSampleProjectIfFirstUser(userID int64) (projectID int64, err error) {
 	events.DispatchPending(context.Background(), s)
 	log.Infof("[sample project] created the sample project %d for the first user %d", p.ID, u.ID)
 	return p.ID, nil
+}
+
+// isDatabaseBusy reports whether SQLite refused a write because another connection holds the lock.
+func isDatabaseBusy(err error) bool {
+	msg := strings.ToLower(err.Error())
+	return strings.Contains(msg, "database is locked") || strings.Contains(msg, "database table is locked") ||
+		strings.Contains(msg, "sqlite_busy") || strings.Contains(msg, "sqlite_locked")
 }
 
 func sampleProjectExists() bool {
@@ -304,6 +331,9 @@ func (b *sampleBuilder) tasks(labels *sampleLabels) (*sampleTasks, error) {
 		doing = buckets[1].ID
 	}
 
+	// Only done tasks have a due date: an open task with one would become overdue a few days after the
+	// registration, and the overdue reminder (on by default) would then mail the user every day. Open tasks get
+	// start and end dates instead, which the Gantt view shows and no reminder reads. No task gets a reminder.
 	ts := &sampleTasks{}
 	steps := []struct {
 		key  string
@@ -312,16 +342,16 @@ func (b *sampleBuilder) tasks(labels *sampleLabels) (*sampleTasks, error) {
 	}{
 		{"welcome", &ts.welcome, &Task{}},
 		{"kanban", &ts.kanban, &Task{BucketID: doing}},
-		{"plan", &ts.plan, &Task{Priority: 3, StartDate: b.day(0, 9), EndDate: b.day(3, 17), DueDate: b.day(3, 17), PercentDone: 0.3, BucketID: doing}},
-		{"book_room", &ts.bookRoom, &Task{Done: true}},
-		{"agenda", &ts.agenda, &Task{Priority: 2, DueDate: b.day(2, 12)}},
-		{"custom_fields", &ts.customFields, &Task{DueDate: b.day(7, 17)}},
+		{"plan", &ts.plan, &Task{Priority: 3, StartDate: b.day(0, 9), EndDate: b.day(3, 17), PercentDone: 0.3, BucketID: doing}},
+		{"book_room", &ts.bookRoom, &Task{Done: true, DueDate: b.day(-1, 12)}},
+		{"agenda", &ts.agenda, &Task{Priority: 2, StartDate: b.day(1, 9), EndDate: b.day(2, 12)}},
+		{"custom_fields", &ts.customFields, &Task{StartDate: b.day(2, 9), EndDate: b.day(7, 17)}},
 		{"status", &ts.status, &Task{Priority: 2}},
-		{"approval", &ts.approval, &Task{Priority: 3, DueDate: b.day(5, 17)}},
+		{"approval", &ts.approval, &Task{Priority: 3, StartDate: b.day(0, 9), EndDate: b.day(5, 17)}},
 		{"automation", &ts.automation, &Task{Priority: 1}},
 		{"form", &ts.form, &Task{}},
 		{"dashboard", &ts.dashboard, &Task{}},
-		{"done", &ts.done, &Task{Done: true}},
+		{"done", &ts.done, &Task{Done: true, DueDate: b.day(-2, 17)}},
 	}
 	for _, st := range steps {
 		if *st.dst, err = b.task(st.key, st.task); err != nil {
@@ -434,7 +464,7 @@ func (b *sampleBuilder) customFields(ts *sampleTasks) error {
 		{ts.customFields, CustomFieldTypeSelect, selectField.Options[1].ID},
 		{ts.customFields, CustomFieldTypeMultiSelect, []int64{multiField.Options[0].ID, multiField.Options[1].ID}},
 		{ts.customFields, CustomFieldTypeUser, []int64{b.u.ID}},
-		{ts.customFields, CustomFieldTypeURL, "https://vikunja.bahadirdogru.com"},
+		{ts.customFields, CustomFieldTypeURL, "https://example.com"},
 		{ts.customFields, CustomFieldTypeEmail, "contact@example.com"},
 		{ts.customFields, CustomFieldTypeRating, 4},
 		{ts.customFields, CustomFieldTypeProgress, 60},
@@ -583,8 +613,8 @@ func (b *sampleBuilder) dashboard() error {
 			{Type: WidgetTypeDonut, Title: w("by_status"), X: 8, Y: 0, W: 4, H: 3, Config: map[string]any{"request": map[string]any{"group_by": "status"}}},
 			{Type: WidgetTypeBar, Title: w("by_priority"), X: 0, Y: 3, W: 6, H: 4, Config: map[string]any{"request": map[string]any{"group_by": "priority"}}},
 			{Type: WidgetTypeCreatedVsDone, Title: w("created_vs_done"), X: 6, Y: 3, W: 6, H: 4, Config: map[string]any{"bucket": "day", "from": "now-14d", "to": "now"}},
-			{Type: WidgetTypeTaskList, Title: w("next_due"), X: 0, Y: 7, W: 12, H: 4, Config: map[string]any{
-				"filter": "done = false && due_date > 0001-01-01", "sort_by": []string{"due_date"}, "order_by": []string{"asc"}, "limit": 10,
+			{Type: WidgetTypeTaskList, Title: w("upcoming"), X: 0, Y: 7, W: 12, H: 4, Config: map[string]any{
+				"filter": "done = false && start_date > 0001-01-01", "sort_by": []string{"start_date"}, "order_by": []string{"asc"}, "limit": 10,
 			}},
 		},
 	}

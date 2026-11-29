@@ -15,6 +15,7 @@ title-case frontend:workflow.matrix.corner  # "Nereden \ Nereye", two labels of 
 title-case frontend:automation.templates.fieldOnDone.title  # name of the status category "Tamamlandı"
 title-case frontend:error.20008  # "Latin alfabesi", a proper name (TDK)
 title-case frontend:customFields.errors.value.tooLong  # "Latin alfabesi", a proper name (TDK)
+title-case pkg:sample_project.tasks.agenda.description  # quotes the heading "İlişkili Görevler" as the task view shows it (task.attributes.relatedTasks)
 
 # Not words.
 untranslated pkg:notifications.email_confirm.subject_new  # "%[1]s + Vikunja = <3" has nothing to translate

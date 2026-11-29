@@ -20,10 +20,13 @@ import (
 	"encoding/json"
 	"sync"
 	"testing"
+	"time"
 
 	"code.vikunja.io/api/pkg/automation/spec"
 	"code.vikunja.io/api/pkg/config"
 	"code.vikunja.io/api/pkg/db"
+	"code.vikunja.io/api/pkg/events"
+	"code.vikunja.io/api/pkg/notifications"
 	"code.vikunja.io/api/pkg/user"
 
 	"github.com/ThreeDotsLabs/watermill"
@@ -127,15 +130,18 @@ func TestSampleProject_FirstUserGetsEveryModule(t *testing.T) {
 		if task.Done {
 			done++
 		}
-		if !task.DueDate.IsZero() && !task.StartDate.IsZero() && !task.EndDate.IsZero() {
+		if !task.StartDate.IsZero() && !task.EndDate.IsZero() {
 			dated++
+		}
+		if !task.Done {
+			assert.True(t, task.DueDate.IsZero(), "open task %q has no due date: it would become overdue and be mailed", task.Title)
 		}
 		if task.Priority >= 3 {
 			urgent++
 		}
 	}
 	assert.GreaterOrEqual(t, done, 1, "a done task")
-	assert.GreaterOrEqual(t, dated, 1, "a task with start, end and due date")
+	assert.GreaterOrEqual(t, dated, 1, "a task with start and end date")
 	assert.GreaterOrEqual(t, urgent, 1, "a task with a high priority")
 	assert.Positive(t, sampleCount(t, &TaskAssginee{}, builder.In("task_id", taskIDs)), "an assignee")
 	assert.GreaterOrEqual(t, sampleCount(t, &LabelTask{}, builder.In("task_id", taskIDs)), int64(3), "labels on tasks")
@@ -315,7 +321,9 @@ func TestSampleProject_Turkish(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "Örnek proje", p.Title)
 	db.AssertExists(t, "tasks", map[string]any{"project_id": projectID, "title": "Buradan başla: bu projeyi tanı"}, false)
-	db.AssertExists(t, "buckets", map[string]any{"title": "Yapılıyor"}, false)
+	sampleViews := builder.Select("id").From("project_views").Where(builder.Eq{"project_id": projectID})
+	assert.Equal(t, int64(1), sampleCount(t, &Bucket{}, builder.And(builder.Eq{"title": "Yapılıyor"}, builder.In("project_view_id", sampleViews))),
+		"the Kanban columns of the sample are named in Turkish")
 	wf, err := getWorkflowByProject(s, projectID)
 	require.NoError(t, err)
 	db.AssertExists(t, "workflow_statuses", map[string]any{"workflow_id": wf.ID, "title": "İncelemede"}, false)
@@ -376,4 +384,67 @@ func TestSampleProject_ConcurrentAttemptsMakeOneSample(t *testing.T) {
 		// Row locks: the attempts wait for each other, the first one wins and the others see its marker.
 		assert.Equal(t, int64(1), samples)
 	}
+}
+
+func TestSampleProject_ListenerIsRegistered(t *testing.T) {
+	RegisterListeners()
+	found := false
+	for _, l := range events.ListenersFor((&user.CreatedEvent{}).Name()) {
+		if _, is := l.(*CreateSampleProjectForFirstUser); is {
+			found = true
+		}
+	}
+	assert.True(t, found, "the sample is made from the user.created event")
+}
+
+// The sample never mails the user: nothing it creates becomes overdue or has a reminder, and delivering the events it
+// dispatches to the real listeners leaves no notification.
+func TestSampleProject_SendsNothing(t *testing.T) {
+	db.LoadAndAssertFixtures(t)
+	emptyInstance(t)
+	u := registerSampleTestUser(t, "first", "en")
+	RegisterListeners()
+	events.ClearDispatchedEvents()
+
+	projectID, err := CreateSampleProjectIfFirstUser(u.ID)
+	require.NoError(t, err)
+	require.NotZero(t, projectID)
+
+	taskIDs := builder.Select("id").From("tasks").Where(builder.Eq{"project_id": projectID})
+	assert.Zero(t, sampleCount(t, &TaskReminder{}, builder.In("task_id", taskIDs)), "no reminders")
+	// The overdue mail goes out at the reminder time of the user: ask at that minute on the coming days.
+	s := db.NewSession()
+	stored, err := user.GetUserByID(s, u.ID)
+	require.NoError(t, err)
+	require.True(t, stored.OverdueTasksRemindersEnabled, "the mail would be sent: overdue reminders are on by default")
+	loc, err := time.LoadLocation(stored.Timezone)
+	require.NoError(t, err)
+	at, err := time.Parse("15:04", stored.OverdueTasksRemindersTime)
+	require.NoError(t, err)
+	today := time.Now().In(loc)
+	for _, days := range []int{0, 1, 3, 8, 30, 365} {
+		when := time.Date(today.Year(), today.Month(), today.Day()+days, at.Hour(), at.Minute(), 0, 0, loc)
+		overdue, err := getUndoneOverdueTasks(s, when, builder.Eq{"users.overdue_tasks_reminders_enabled": true})
+		require.NoError(t, err)
+		assert.Empty(t, overdue[u.ID], "no sample task is overdue %d days from now", days)
+	}
+	s.Close()
+
+	names := []string{}
+	for _, e := range []events.Event{&ProjectCreatedEvent{}, &TaskCreatedEvent{}, &TaskAssigneeCreatedEvent{}, &TaskCommentCreatedEvent{},
+		&TaskRelationCreatedEvent{}, &TaskUpdatedEvent{}, &TasksBatchCreatedEvent{}} {
+		names = append(names, e.Name())
+	}
+	delivered := 0
+	for _, name := range names {
+		for _, e := range events.GetDispatchedEvents(name) {
+			for _, l := range events.ListenersFor(name) {
+				events.TestListener(t, e, l)
+				delivered++
+			}
+		}
+	}
+	assert.Positive(t, events.CountDispatchedEvents((&TaskCreatedEvent{}).Name()), "the sample's events were dispatched")
+	assert.Positive(t, delivered)
+	assert.Zero(t, sampleCount(t, &notifications.DatabaseNotification{}, builder.Eq{"notifiable_id": u.ID}), "no notification for the user")
 }
