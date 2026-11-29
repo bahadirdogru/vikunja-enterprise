@@ -239,5 +239,145 @@
         "notifications": {
             "title": "Vikunja notifications for %[1]s"
         }
+    },
+    "sample_project": {
+        "project": {
+            "title": "Sample project",
+            "description": "This project was made to show what you can do here. Every task explains one feature and suggests something to try.\nSwitch between the views at the top: list, Gantt, table, Kanban and the status board. The menu of the project leads to the custom fields, the workflow, the automations and the forms. The dashboard of this project is under \"Dashboards\" in the main menu.\nChange anything you like. When you no longer need the project, archive or delete it."
+        },
+        "labels": {
+            "important": "Important",
+            "idea": "Idea",
+            "waiting": "Waiting"
+        },
+        "views": {
+            "status_board": "Status board"
+        },
+        "statuses": {
+            "todo": "To do",
+            "in_progress": "In progress",
+            "in_review": "In review",
+            "done": "Done",
+            "cancelled": "Cancelled",
+            "send_to_review": "Send to review",
+            "complete": "Complete"
+        },
+        "tasks": {
+            "welcome": {
+                "title": "Start here: a tour of this project",
+                "description": "Welcome! This sample project shows the features of this instance with ready-made examples. Open the other tasks one by one: each describes what it demonstrates and what you can try.\nA task can have a description, labels, a priority, dates, assignees, attachments, comments and related tasks. Everything is saved as you go.\nWhen you are done exploring, create your own project or archive this one."
+            },
+            "kanban": {
+                "title": "Move this card on the Kanban board",
+                "description": "Open the Kanban view and drag this card to another column. Moving a card to the \"Done\" column marks the task as done. You can add, rename and reorder columns and give a column a limit.\nThe status board next to it works the same way, but its columns are the statuses of the workflow."
+            },
+            "plan": {
+                "title": "Plan the kick-off meeting",
+                "description": "This task has a start date, a due date, a high priority, two labels and you as its assignee. It has two subtasks and blocks the task about the request form.\nOpen the Gantt view to see its dates as a bar, and the table view to see the dates of all tasks side by side."
+            },
+            "book_room": {
+                "title": "Book a meeting room",
+                "description": "A subtask that is already done. The list view hides done tasks; show them with the filter of the view."
+            },
+            "agenda": {
+                "title": "Send the agenda",
+                "description": "Another subtask. Subtasks are ordinary tasks with a relation to their parent task. Add more relations under \"Relations\" in the task, for example related, blocking or follows."
+            },
+            "custom_fields": {
+                "title": "Look at the custom fields of this task",
+                "description": "This project has a custom field of every type: text, long text, number, currency, date, checkbox, selection, multiple selection, user, link, e-mail, rating and progress. This task has a value in each of them; change them here.\nAdd or change fields under \"Custom fields\" in the menu of the project. The table view can show them as columns, and filters can use them, for example \"Budget > 1000\"."
+            },
+            "status": {
+                "title": "Change the status of this task",
+                "description": "The workflow of this project has the statuses \"To do\", \"In progress\", \"In review\", \"Done\" and \"Cancelled\". This task is in \"In progress\". Moving it to \"In review\" asks for a comment, which is kept in the status history of the task. \"Done\" and \"Cancelled\" mark the task as done.\nEdit the statuses and the rules between them under \"Workflow\" in the menu of the project."
+            },
+            "approval": {
+                "title": "Ask for an approval",
+                "description": "This task is in \"In review\". In this project a task can only go from \"In review\" to \"Done\" after an approval, and you are the approver. Change the status to \"Done\": an approval request is created and the task stays where it is until somebody decides.\nApprove or reject the request in the task or under \"Approvals\". If it is rejected, the task goes back to \"In progress\". You can also ask anybody for an approval on any task with \"Request approval\"."
+            },
+            "automation": {
+                "title": "Run an automation rule on this task",
+                "description": "This project has two automation rules. Choose \"Run automation…\" in this task and run \"Mark as urgent\": it sets the priority to urgent and adds a comment. It only runs when somebody starts it.\nThe second rule adds a comment when a task is completed. It is switched off; switch it on under \"Automations\" in the menu of the project to try it. The run history of a rule shows what each run did."
+            },
+            "form": {
+                "title": "Collect requests with a form",
+                "description": "Under \"Forms\" in the menu of the project there is a request form. Every answer to it becomes a task in this project, with the fields filled in from the answer.\nThe form is switched off and only meant for people who can read this project, so nobody can use it yet. Look at its fields, switch it on when you need it and share its link."
+            },
+            "dashboard": {
+                "title": "Follow the project on its dashboard",
+                "description": "The dashboard \"Sample project overview\" shows the open tasks, the tasks per status and per priority, what was created and completed over time and the next due tasks. Open it under \"Dashboards\" in the main menu. Add, move and resize widgets in its edit mode, or create a personal dashboard over all your projects."
+            },
+            "done": {
+                "title": "An example of a completed task",
+                "description": "This task is done. Done tasks stay in the project and in the reports, and you can reopen them at any time."
+            }
+        },
+        "comments": {
+            "welcome": "Comments are for discussing a task with others. Mention somebody with @ to notify them.",
+            "review": "Ready for review."
+        },
+        "custom_fields": {
+            "text": "Customer",
+            "long_text": "Notes",
+            "number": "Story points",
+            "currency": "Budget",
+            "date": "Agreed on",
+            "checkbox": "Billable",
+            "select": "Area",
+            "multi_select": "Platforms",
+            "user": "Reviewer",
+            "url": "Link",
+            "email": "Contact e-mail",
+            "rating": "Satisfaction",
+            "progress": "Completion",
+            "options": {
+                "design": "Design",
+                "development": "Development",
+                "marketing": "Marketing",
+                "web": "Web",
+                "mobile": "Mobile",
+                "desktop": "Desktop"
+            },
+            "values": {
+                "customer": "Example Inc.",
+                "notes": "A long text field holds several lines, for example meeting notes or acceptance criteria."
+            }
+        },
+        "automation": {
+            "manual": {
+                "title": "Mark as urgent",
+                "description": "Runs only when somebody starts it on a task. Sets the priority to urgent and adds a comment.",
+                "comment": "The automation rule \"Mark as urgent\" raised the priority of this task."
+            },
+            "completed": {
+                "title": "Comment on completed tasks",
+                "description": "Switched off. When it is on, it adds a comment to every task of this project that is completed.",
+                "comment": "This task was completed. Well done!"
+            }
+        },
+        "form": {
+            "title": "Request form",
+            "description": "Describe what you need. Every request becomes a task in the sample project.",
+            "success": "Thank you. Your request was received.",
+            "fields": {
+                "title": "What do you need?",
+                "description": "Details",
+                "priority": "How urgent is it?",
+                "area": "Area"
+            }
+        },
+        "dashboard": {
+            "title": "Sample project overview",
+            "description": "The state of the sample project at a glance.",
+            "widgets": {
+                "intro": "About this dashboard",
+                "intro_text": "Every widget of this dashboard reads the tasks of the sample project. Switch to edit mode to add, move or resize widgets.",
+                "open": "Open tasks",
+                "by_status": "Tasks per status",
+                "by_priority": "Tasks per priority",
+                "created_vs_done": "Created and completed",
+                "next_due": "Next due tasks"
+            }
+        }
     }
 }

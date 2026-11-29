@@ -101,6 +101,7 @@ func GetTables() []interface{} {
 		&FormSubmission{},
 		&UserInviteLink{},
 		&UserInviteLinkTeam{},
+		&SampleProject{},
 	}
 }
 

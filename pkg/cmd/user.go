@@ -298,6 +298,8 @@ var userCreateCmd = &cobra.Command{
 		}
 
 		events.DispatchPending(cmd.Context(), s)
+		// The process ends before the asynchronous user.created listener could build the sample project.
+		_, _ = models.CreateSampleProjectIfFirstUser(newUser.ID)
 
 		fmt.Printf("\nUser was created successfully.\n")
 	},

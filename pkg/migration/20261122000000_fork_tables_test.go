@@ -133,6 +133,17 @@ func TestForkTableMigrations(t *testing.T) {
 				require.NoError(t, err, "another project may use the name")
 			},
 		},
+		{
+			id:     "20261129200000",
+			tables: map[string][]string{"sample_projects": {"slot", "user_id", "project_id", "created"}},
+			beans:  []any{sampleProjects20261129200000{}},
+			inserts: func(t *testing.T, x *xorm.Engine) {
+				_, err := x.Insert(&sampleProjects20261129200000{Slot: 1, UserID: 1, ProjectID: 5})
+				require.NoError(t, err)
+				_, err = x.Insert(&sampleProjects20261129200000{Slot: 1, UserID: 2, ProjectID: 6})
+				require.Error(t, err, "an instance has one sample project")
+			},
+		},
 	}
 
 	for _, tc := range cases {

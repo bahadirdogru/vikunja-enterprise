@@ -38,3 +38,4 @@ untranslated frontend:automation.enum.DELETE  # HTTP method, a code
 untranslated frontend:user.settings.bots.badge  # "bot" is the Turkish word for a software robot
 untranslated frontend:forms.branding.logo  # "logo" is the Turkish word
 untranslated frontend:forms.public.pageTitle  # "Form" is the Turkish word
+untranslated pkg:sample_project.custom_fields.options.web  # "Web" is the same word in Turkish

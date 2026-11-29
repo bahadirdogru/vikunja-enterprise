@@ -95,6 +95,7 @@ func SetupTests() {
 		"approval_approvers",
 		"forms",
 		"form_submissions",
+		"sample_projects",
 		"team_projects",
 		"team_members",
 		"teams",

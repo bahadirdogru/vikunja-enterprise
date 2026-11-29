@@ -239,5 +239,145 @@
 			"doing": "Yapılıyor",
 			"done": "Tamamlandı"
 		}
+	},
+	"sample_project": {
+		"project": {
+			"title": "Örnek proje",
+			"description": "Bu proje, burada neler yapabileceğini göstermek için oluşturuldu. Her görev bir özelliği anlatır ve deneyebileceğin bir şey önerir.\nÜstteki görünümler arasında geçiş yap: liste, Gantt, tablo, Kanban ve durum panosu. Projenin menüsünden özel alanlara, iş akışına, otomasyonlara ve formlara ulaşırsın. Bu projenin panosu ana menüde \"Panolar\" altında.\nİstediğin her şeyi değiştir. Projeye artık ihtiyacın kalmadığında arşivle ya da sil."
+		},
+		"labels": {
+			"important": "Önemli",
+			"idea": "Fikir",
+			"waiting": "Bekliyor"
+		},
+		"views": {
+			"status_board": "Durum panosu"
+		},
+		"statuses": {
+			"todo": "Yapılacak",
+			"in_progress": "Devam ediyor",
+			"in_review": "İncelemede",
+			"done": "Tamamlandı",
+			"cancelled": "İptal edildi",
+			"send_to_review": "İncelemeye gönder",
+			"complete": "Tamamla"
+		},
+		"tasks": {
+			"welcome": {
+				"title": "Buradan başla: bu projeyi tanı",
+				"description": "Hoş geldin! Bu örnek proje, bu kurulumun özelliklerini hazır örneklerle gösterir. Diğer görevleri tek tek aç: her biri neyi gösterdiğini ve neler deneyebileceğini anlatır.\nBir görevin açıklaması, etiketleri, önceliği, tarihleri, atanan kişileri, dosya ekleri, yorumları ve ilişkili görevleri olabilir. Her şey sen çalışırken kaydedilir.\nKeşfetmeyi bitirdiğinde kendi projeni oluştur ya da bu projeyi arşivle."
+			},
+			"kanban": {
+				"title": "Bu kartı Kanban panosunda taşı",
+				"description": "Kanban görünümünü aç ve bu kartı başka bir sütuna sürükle. Bir kartı \"Tamamlandı\" sütununa taşımak görevi tamamlandı olarak işaretler. Sütun ekleyebilir, sütunların adını ve sırasını değiştirebilir, bir sütuna sınır koyabilirsin.\nYanındaki durum panosu da aynı şekilde çalışır, ama onun sütunları iş akışının durumlarıdır."
+			},
+			"plan": {
+				"title": "Başlangıç toplantısını planla",
+				"description": "Bu görevin başlangıç tarihi, bitiş tarihi, yüksek önceliği, iki etiketi var ve atanan kişi sensin. İki alt görevi var ve istek formuyla ilgili görevi engelliyor.\nTarihlerini çubuk olarak görmek için Gantt görünümünü, tüm görevlerin tarihlerini yan yana görmek için tablo görünümünü aç."
+			},
+			"book_room": {
+				"title": "Toplantı odası ayır",
+				"description": "Tamamlanmış bir alt görev. Liste görünümü tamamlanan görevleri gizler; görünümün filtresiyle onları da göster."
+			},
+			"agenda": {
+				"title": "Gündemi gönder",
+				"description": "Başka bir alt görev. Alt görevler, üst görevleriyle ilişkisi olan sıradan görevlerdir. Görevdeki \"İlişkiler\" bölümünden başka ilişkiler de ekle, örneğin ilişkili, engelliyor ya da ardından gelir."
+			},
+			"custom_fields": {
+				"title": "Bu görevin özel alanlarına bak",
+				"description": "Bu projede her türden bir özel alan var: metin, uzun metin, sayı, para birimi, tarih, onay kutusu, seçim, çoklu seçim, kullanıcı, bağlantı, e-posta, puan ve ilerleme. Bu görevde her birinin bir değeri var; onları burada değiştir.\nAlan eklemek ya da değiştirmek için projenin menüsünde \"Özel alanlar\" bölümünü aç. Tablo görünümü bu alanları sütun olarak gösterebilir, filtreler de onları kullanabilir, örneğin \"Bütçe > 1000\"."
+			},
+			"status": {
+				"title": "Bu görevin durumunu değiştir",
+				"description": "Bu projenin iş akışında \"Yapılacak\", \"Devam ediyor\", \"İncelemede\", \"Tamamlandı\" ve \"İptal edildi\" durumları var. Bu görev \"Devam ediyor\" durumunda. Görevi \"İncelemede\" durumuna taşırken bir yorum istenir; yorum görevin durum geçmişinde saklanır. \"Tamamlandı\" ve \"İptal edildi\" durumları görevi tamamlandı olarak işaretler.\nDurumları ve aralarındaki kuralları projenin menüsünde \"İş akışı\" altında düzenle."
+			},
+			"approval": {
+				"title": "Onay iste",
+				"description": "Bu görev \"İncelemede\" durumunda. Bu projede bir görev \"İncelemede\" durumundan \"Tamamlandı\" durumuna ancak onaydan sonra geçebilir ve onaylayan sensin. Durumu \"Tamamlandı\" olarak değiştir: bir onay talebi oluşturulur ve biri karar verene kadar görev olduğu yerde kalır.\nTalebi görevde ya da \"Onaylar\" altında onayla veya reddet. Reddedilirse görev \"Devam ediyor\" durumuna döner. Ayrıca herhangi bir görevde \"Onay iste\" komutuyla herkesten onay isteyebilirsin."
+			},
+			"automation": {
+				"title": "Bu görevde bir otomasyon kuralı çalıştır",
+				"description": "Bu projede iki otomasyon kuralı var. Bu görevde \"Otomasyonu çalıştır…\" seçeneğini seç ve \"Acil olarak işaretle\" kuralını çalıştır: kural önceliği acil yapar ve bir yorum ekler. Bu kural yalnızca biri başlattığında çalışır.\nİkinci kural, bir görev tamamlandığında yorum ekler. Bu kural kapalı; denemek için projenin menüsünde \"Otomasyonlar\" altında aç. Bir kuralın çalıştırma geçmişi her çalıştırmada ne yapıldığını gösterir."
+			},
+			"form": {
+				"title": "Bir formla istek topla",
+				"description": "Projenin menüsünde \"Formlar\" altında bir istek formu var. Bu forma verilen her yanıt bu projede bir görev olur; görevin alanları yanıttan doldurulur.\nForm kapalı ve yalnızca bu projeyi okuyabilen kişiler için, bu yüzden henüz kimse kullanamaz. Alanlarına bak, ihtiyacın olduğunda formu aç ve bağlantısını paylaş."
+			},
+			"dashboard": {
+				"title": "Projeyi panosundan takip et",
+				"description": "\"Örnek proje özeti\" panosu açık görevleri, duruma ve önceliğe göre görevleri, zaman içinde oluşturulan ve tamamlanan görevleri ve bitiş tarihi yaklaşan görevleri gösterir. Panoyu ana menüde \"Panolar\" altında aç. Düzenleme modunda bileşen ekle, taşı ve boyutlarını değiştir ya da tüm projelerini kapsayan kişisel bir pano oluştur."
+			},
+			"done": {
+				"title": "Tamamlanmış bir görev örneği",
+				"description": "Bu görev tamamlandı. Tamamlanan görevler projede ve raporlarda kalır; onları istediğin zaman yeniden açabilirsin."
+			}
+		},
+		"comments": {
+			"welcome": "Yorumlar, bir görevi başkalarıyla konuşmak içindir. Birine bildirim göndermek için onu @ ile an.",
+			"review": "İncelemeye hazır."
+		},
+		"custom_fields": {
+			"text": "Müşteri",
+			"long_text": "Notlar",
+			"number": "Hikâye puanı",
+			"currency": "Bütçe",
+			"date": "Anlaşma tarihi",
+			"checkbox": "Faturalanabilir",
+			"select": "Alan",
+			"multi_select": "Platformlar",
+			"user": "İnceleyen",
+			"url": "Bağlantı",
+			"email": "İletişim e-postası",
+			"rating": "Memnuniyet",
+			"progress": "Tamamlanma",
+			"options": {
+				"design": "Tasarım",
+				"development": "Geliştirme",
+				"marketing": "Pazarlama",
+				"web": "Web",
+				"mobile": "Mobil",
+				"desktop": "Masaüstü"
+			},
+			"values": {
+				"customer": "Örnek A.Ş.",
+				"notes": "Uzun metin alanı birkaç satır tutar, örneğin toplantı notları ya da kabul ölçütleri."
+			}
+		},
+		"automation": {
+			"manual": {
+				"title": "Acil olarak işaretle",
+				"description": "Yalnızca biri bir görevde başlattığında çalışır. Önceliği acil yapar ve bir yorum ekler.",
+				"comment": "\"Acil olarak işaretle\" otomasyon kuralı bu görevin önceliğini yükseltti."
+			},
+			"completed": {
+				"title": "Tamamlanan görevlere yorum ekle",
+				"description": "Kapalı. Açıkken bu projede tamamlanan her göreve bir yorum ekler.",
+				"comment": "Bu görev tamamlandı. Eline sağlık!"
+			}
+		},
+		"form": {
+			"title": "İstek formu",
+			"description": "Neye ihtiyacın olduğunu anlat. Her istek örnek projede bir görev olur.",
+			"success": "Teşekkürler. İsteğin alındı.",
+			"fields": {
+				"title": "Neye ihtiyacın var?",
+				"description": "Ayrıntılar",
+				"priority": "Ne kadar acil?",
+				"area": "Alan"
+			}
+		},
+		"dashboard": {
+			"title": "Örnek proje özeti",
+			"description": "Örnek projenin durumuna kısa bir bakış.",
+			"widgets": {
+				"intro": "Bu pano hakkında",
+				"intro_text": "Bu panodaki her bileşen örnek projenin görevlerini okur. Bileşen eklemek, taşımak ya da boyutlarını değiştirmek için düzenleme moduna geç.",
+				"open": "Açık görevler",
+				"by_status": "Duruma göre görevler",
+				"by_priority": "Önceliğe göre görevler",
+				"created_vs_done": "Oluşturulan ve tamamlanan",
+				"next_due": "Bitiş tarihi yaklaşan görevler"
+			}
+		}
 	}
 }
