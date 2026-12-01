@@ -29,3 +29,8 @@
   url: https://quark.bahadirdogru.com/
   tr: Kısa kodları hesaplayan, kendi sunucunuzda bağlantı kısaltıcı
   en: Self-hosted URL shortener that computes its short codes
+- key: katip
+  name: Katip
+  url: https://katip.bahadirdogru.com/
+  tr: Çevrimdışı Türkçe metin düzenleyici ve dil araçları
+  en: Offline Turkish text editor with language tools
