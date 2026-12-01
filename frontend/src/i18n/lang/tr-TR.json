@@ -455,6 +455,13 @@
 					"projects": "Proje yönetimi",
 					"fullAccess": "Tam erişim"
 				},
+				"rotate": {
+					"action": "Anahtarı yenile",
+					"confirm": "\"{title}\" anahtarı yenilensin mi?",
+					"warning": "Mevcut anahtar hemen çalışmaz olacak. Bu anahtarı kullanan entegrasyonları yeniden bağlamak için yeni anahtarla güncelle.",
+					"success": "Yeni anahtar",
+					"copy": "Anahtarı kopyala"
+				},
 				"delete": {
 					"header": "Bu anahtarı sil",
 					"text1": "\"{token}\" anahtarını silmek istediğinden emin misin?",
