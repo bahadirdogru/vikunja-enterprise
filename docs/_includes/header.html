@@ -1,4 +1,17 @@
 {%- assign lang = site.lang | default: 'tr' -%}
+{%- if lang == 'tr' -%}
+  {%- assign t_search = 'Ara' -%}{%- assign t_placeholder = 'Ara' -%}{%- assign t_top = 'En iyi eşleşme' -%}{%- assign t_recent = 'Son açılanlar' -%}
+  {%- assign t_projects = 'Projeler' -%}{%- assign t_pages = 'Sayfalar' -%}{%- assign t_tables = 'Tablolar' -%}{%- assign t_modules = 'Modüller' -%}
+  {%- assign t_columns = 'Kolonlar' -%}{%- assign t_column = 'Kolon' -%}{%- assign t_headings = 'Başlıklar' -%}{%- assign t_results = 'Arama sonuçları' -%}
+  {%- assign t_move = 'gezin' -%}{%- assign t_open = 'aç' -%}{%- assign t_newtab = 'yeni sekme' -%}{%- assign t_close = 'kapat' -%}
+  {%- assign t_error = 'Arama dizini yüklenemedi.' -%}
+{%- else -%}
+  {%- assign t_search = 'Search' -%}{%- assign t_placeholder = 'Search' -%}{%- assign t_top = 'Top hit' -%}{%- assign t_recent = 'Recently opened' -%}
+  {%- assign t_projects = 'Projects' -%}{%- assign t_pages = 'Pages' -%}{%- assign t_tables = 'Tables' -%}{%- assign t_modules = 'Modules' -%}
+  {%- assign t_columns = 'Columns' -%}{%- assign t_column = 'Column' -%}{%- assign t_headings = 'Headings' -%}{%- assign t_results = 'Search results' -%}
+  {%- assign t_move = 'navigate' -%}{%- assign t_open = 'open' -%}{%- assign t_newtab = 'new tab' -%}{%- assign t_close = 'close' -%}
+  {%- assign t_error = 'The search index could not be loaded.' -%}
+{%- endif -%}
 {%- assign has_sidebar = false -%}
 {%- if page.layout == 'docs' and site.data.nav -%}{%- assign has_sidebar = true -%}{%- endif -%}
 <header class="site-header">
@@ -15,11 +28,9 @@
       {%- endfor %}
     </nav>
     {%- unless site.search == false %}
-    <div class="search" role="search">
-      {% include icon.html name="search" %}
-      <input id="q" type="search" placeholder="{{ site.ui.search | default: 'Ara…  ( / )' }}" autocomplete="off" aria-label="{{ site.ui.search_label | default: 'Ara' }}" data-index="{{ site.search_index | default: '/search.json' | relative_url }}">
-      <ul id="search-results" role="listbox" hidden></ul>
-    </div>
+    <button class="search-trigger" type="button" aria-haspopup="dialog" aria-controls="spotlight" aria-label="{{ site.ui.search_label | default: t_search }}">
+      {% include icon.html name="search" %}<span>{{ site.ui.search_label | default: t_search }}</span><kbd>Ctrl K</kbd>
+    </button>
     {%- endunless %}
     <details class="family-menu">
       <summary class="btn btn-ghost btn-sm" title="{{ site.ui.projects | default: 'Projeler' }}">{% include icon.html name="grid" %}<span>{{ site.ui.projects | default: 'Projeler' }}</span></summary>
@@ -36,3 +47,20 @@
     <button class="btn btn-ghost btn-icon theme-toggle" type="button" aria-label="{{ site.ui.theme | default: 'Tema değiştir' }}" title="{{ site.ui.theme | default: 'Tema değiştir' }}">{% include icon.html name="sun" %}{% include icon.html name="moon" %}</button>
   </div>
 </header>
+{%- unless site.search == false %}
+{%- assign placeholder = site.ui.search | default: t_placeholder | split: '( /' | first | strip %}
+<dialog id="spotlight" class="spotlight" aria-label="{{ site.ui.search_label | default: t_search }}" data-index="{{ site.search_index | default: '/search.json' | relative_url }}"
+  data-top="{{ site.ui.top_hit | default: t_top }}" data-recent="{{ site.ui.recent | default: t_recent }}" data-projects="{{ site.ui.projects | default: t_projects }}" data-pages="{{ site.ui.pages | default: t_pages }}"
+  data-tables="{{ t_tables }}" data-modules="{{ t_modules }}" data-columns="{{ t_columns }}" data-column="{{ t_column }}" data-headings="{{ t_headings }}" data-error="{{ t_error }}">
+  <div class="sp-bar">
+    {% include icon.html name="search" %}
+    <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="{{ placeholder }}" aria-label="{{ site.ui.search_label | default: t_search }}">
+    <button class="sp-close" type="button"><kbd>Esc</kbd><span>{{ t_close }}</span></button>
+  </div>
+  <div class="sp-body" hidden>
+    <div id="search-results" class="sp-list" role="listbox" aria-label="{{ t_results }}"></div>
+    <div class="sp-preview"></div>
+  </div>
+  <p class="sp-foot" hidden><span><kbd>↑</kbd><kbd>↓</kbd> {{ t_move }}</span><span><kbd>↵</kbd> {{ t_open }}</span><span><kbd class="sp-mod">Ctrl</kbd><kbd>↵</kbd> {{ t_newtab }}</span><span><kbd>Esc</kbd> {{ t_close }}</span></p>
+</dialog>
+{%- endunless %}

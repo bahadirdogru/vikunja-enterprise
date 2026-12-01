@@ -7,7 +7,9 @@ sitemap: false
 {%- for p in site.html_pages -%}
 {%- unless p.search == false or p.url == "/404.html" -%}
 {%- unless first %},{% endunless -%}{%- assign first = false %}
-{"t":{{ p.title | default: p.name | strip_html | jsonify }},"u":{{ p.url | replace: '/index.html', '/' | relative_url | jsonify }},"d":{{ p.description | default: "" | jsonify }},"c":{{ p.content | markdownify | strip_html | normalize_whitespace | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&#123;', '{' | replace: '&amp;', '&' | truncate: 100000 | jsonify }}}
+{%- assign group = "" -%}
+{%- for sec in site.data.nav -%}{%- for i in sec.items -%}{%- if i.url == p.url -%}{%- assign group = sec.title -%}{%- endif -%}{%- endfor -%}{%- endfor %}
+{"t":{{ p.title | default: p.name | strip_html | jsonify }},"u":{{ p.url | replace: '/index.html', '/' | relative_url | jsonify }},"g":{{ group | jsonify }},"d":{{ p.description | default: "" | jsonify }},"c":{{ p.content | markdownify | strip_html | normalize_whitespace | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&#123;', '{' | replace: '&amp;', '&' | truncate: 100000 | jsonify }}}
 {%- endunless -%}
 {%- endfor %}
 ]
