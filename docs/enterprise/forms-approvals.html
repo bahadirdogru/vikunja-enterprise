@@ -1,160 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Forms and approvals design - vikunja-enterprise</title>
-<meta name="description" content="Design document of the forms and approvals modules.">
-<meta name="author" content="Bahadır Doğru">
-<link rel="canonical" href="https://vikunja.bahadirdogru.com/enterprise/forms-approvals.html">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="vikunja-enterprise">
-<meta property="og:title" content="Forms and approvals design - vikunja-enterprise">
-<meta property="og:description" content="Design document of the forms and approvals modules.">
-<meta property="og:url" content="https://vikunja.bahadirdogru.com/enterprise/forms-approvals.html">
-<meta property="og:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="vikunja-enterprise, an independent community fork of Vikunja">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Forms and approvals design - vikunja-enterprise">
-<meta name="twitter:description" content="Design document of the forms and approvals modules.">
-<meta name="twitter:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-</head>
-<body class="docs">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="../index.html" aria-label="vikunja-enterprise home"><img src="../assets/favicon.svg" alt="" width="30" height="30">vikunja-enterprise</a>
-    <nav class="top-nav" aria-label="Main">
-      <ul>
-<li><a href="../modules/index.html">Modules</a></li>
-<li><a href="../getting-started.html">Get started</a></li>
-<li><a href="../api.html">API</a></li>
-<li><a href="../architecture.html">Architecture</a></li>
-<li><a href="../roadmap.html">Roadmap</a></li>
-<li><a href="../upstream.html">Upstream</a></li>
-        <li><a class="gh" href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub</a></li>
-      </ul>
-    </nav>
-    <details class="menu">
-      <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
-      <nav class="menu-panel" aria-label="Site">
-        <div class="menu-group"><p class="menu-title">Site</p><ul>
-<li><a href="../index.html">Home</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub repository</a></li>
-        </ul></div>
-<div class="menu-group"><p class="menu-title">Start</p><ul>
-<li><a href="../getting-started.html">Getting started</a></li>
-<li><a href="../configuration.html">Configuration</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Modules</p><ul>
-<li><a href="../modules/index.html">Overview</a></li>
-<li><a href="../modules/custom-fields.html">Custom fields</a></li>
-<li><a href="../modules/workflows.html">Workflows</a></li>
-<li><a href="../modules/approvals.html">Approvals</a></li>
-<li><a href="../modules/automation.html">Automation</a></li>
-<li><a href="../modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="../modules/forms.html">Forms</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Reference</p><ul>
-<li><a href="../api.html">API reference</a></li>
-<li><a href="../architecture.html">Architecture</a></li>
-<li><a href="../design.html">Design</a></li>
-<li><a href="../roadmap.html">Roadmap and status</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Project</p><ul>
-<li><a href="../upstream.html">Relationship to upstream</a></li>
-<li><a href="../security.html">Security</a></li>
-<li><a href="../contributing.html">Contributing</a></li>
-<li><a href="../license.html">License</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Design history</p><ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="custom-fields.html">Custom fields design</a></li>
-<li><a href="workflow.html">Workflow design</a></li>
-<li><a href="forms-approvals.html" aria-current="page">Forms and approvals design</a></li>
-<li><a href="automation.html">Automation design</a></li>
-<li><a href="dashboards.html">Dashboards design</a></li>
-</ul></div>
-      </nav>
-    </details>
-  </div>
-</header>
-<div class="docs-layout">
-<nav class="sidebar" aria-label="Documentation">
-<p class="side-title">Start</p><ul>
-<li><a href="../getting-started.html">Getting started</a></li>
-<li><a href="../configuration.html">Configuration</a></li>
-</ul>
-<p class="side-title">Modules</p><ul>
-<li><a href="../modules/index.html">Overview</a></li>
-<li><a href="../modules/custom-fields.html">Custom fields</a></li>
-<li><a href="../modules/workflows.html">Workflows</a></li>
-<li><a href="../modules/approvals.html">Approvals</a></li>
-<li><a href="../modules/automation.html">Automation</a></li>
-<li><a href="../modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="../modules/forms.html">Forms</a></li>
-</ul>
-<p class="side-title">Reference</p><ul>
-<li><a href="../api.html">API reference</a></li>
-<li><a href="../architecture.html">Architecture</a></li>
-<li><a href="../design.html">Design</a></li>
-<li><a href="../roadmap.html">Roadmap and status</a></li>
-</ul>
-<p class="side-title">Project</p><ul>
-<li><a href="../upstream.html">Relationship to upstream</a></li>
-<li><a href="../security.html">Security</a></li>
-<li><a href="../contributing.html">Contributing</a></li>
-<li><a href="../license.html">License</a></li>
-</ul>
-<p class="side-title">Design history</p><ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="custom-fields.html">Custom fields design</a></li>
-<li><a href="workflow.html">Workflow design</a></li>
-<li><a href="forms-approvals.html" aria-current="page">Forms and approvals design</a></li>
-<li><a href="automation.html">Automation design</a></li>
-<li><a href="dashboards.html">Dashboards design</a></li>
-</ul>
-</nav>
-<main id="main" class="doc">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Design history</li><li aria-current="page">Forms and approvals design</li></ol></nav>
+---
+layout: "docs"
+title: "Forms and approvals design"
+description: "Design document of the forms and approvals modules."
+edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/enterprise/forms-approvals.md"
+---
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Design history <span aria-hidden="true">/</span> <b aria-current="page">Forms and approvals design</b></nav>
 <h1>Forms and approvals — design</h1>
-<details class="toc-inline"><summary>On this page</summary>
-<nav aria-label="On this page"><ul>
-<li class="toc-2"><a href="#forms">Forms</a></li>
-<li class="toc-3"><a href="#goals">Goals</a></li>
-<li class="toc-3"><a href="#model">Model</a></li>
-<li class="toc-3"><a href="#behaviour">Behaviour</a></li>
-<li class="toc-3"><a href="#api-apiv2">API (/api/v2)</a></li>
-<li class="toc-3"><a href="#implementation-5c-backend">Implementation (5c, backend)</a></li>
-<li class="toc-3"><a href="#ui">UI</a></li>
-<li class="toc-3"><a href="#ui-status-5d">UI status (5d)</a></li>
-<li class="toc-2"><a href="#approvals">Approvals</a></li>
-<li class="toc-3"><a href="#goals-1">Goals</a></li>
-<li class="toc-3"><a href="#model-1">Model</a></li>
-<li class="toc-3"><a href="#transition-configuration">Transition configuration</a></li>
-<li class="toc-3"><a href="#behaviour-1">Behaviour</a></li>
-<li class="toc-3"><a href="#api-apiv2-2">API (/api/v2)</a></li>
-<li class="toc-3"><a href="#events-automation-notifications-1">Events, automation, notifications</a></li>
-<li class="toc-3"><a href="#ui-1">UI</a></li>
-<li class="toc-3"><a href="#ui-status-5b">UI status (5b)</a></li>
-<li class="toc-2"><a href="#steps">Steps</a></li>
-</ul></nav></details>
-<div class="prose">
 <p>Status: approvals (5a, backend; 5b, UI) and forms (5c, backend; 5d, UI) are implemented. Both build on custom fields, workflow and automation.</p>
-<h2 id="forms">Forms <a class="anchor" href="#forms" aria-label="Link to this section: Forms">#</a></h2>
-<h3 id="goals">Goals <a class="anchor" href="#goals" aria-label="Link to this section: Goals">#</a></h3>
+<h2 id="forms"><a class="anchor" href="#forms" aria-label="Link to this section: Forms">#</a>Forms</h2>
+<h3 id="goals"><a class="anchor" href="#goals" aria-label="Link to this section: Goals">#</a>Goals</h3>
 <ul>
 <li>A team publishes a <strong>request form</strong> (&quot;New cover request&quot;, &quot;Purchase
 request&quot;); a submission becomes a task in a project, with the answers in
@@ -164,8 +18,8 @@ task fields and custom fields to ask for. No second field system.</li>
 <li>Forms can be internal (signed-in users) or public (a secret link, no
 account).</li>
 </ul>
-<h3 id="model">Model <a class="anchor" href="#model" aria-label="Link to this section: Model">#</a></h3>
-<h4 id="forms-1"><code>forms</code> <a class="anchor" href="#forms-1" aria-label="Link to this section: forms">#</a></h4>
+<h3 id="model"><a class="anchor" href="#model" aria-label="Link to this section: Model">#</a>Model</h3>
+<h4 id="forms-1"><a class="anchor" href="#forms-1" aria-label="Link to this section: forms">#</a><code>forms</code></h4>
 <p>id, project_id (index), title, description (rich text shown above the form),
 token (unique, unguessable; the public URL is <code>/forms/&lt;token&gt;</code>), access
 (<code>members</code> — users who can read the project, <code>users</code> — any signed-in user,
@@ -175,17 +29,17 @@ token (unique, unguessable; the public URL is <code>/forms/&lt;token&gt;</code>)
 <code>{target, label, help, required, default, hidden}</code> where <code>target</code> is <code>title</code>,
 <code>description</code>, <code>due_date</code>, <code>priority</code>, <code>labels</code>, <code>attachments</code> or <code>cf_&lt;id&gt;</code>.
 <code>title</code> is mandatory (asked, or built from a template such as
-<code>Request from {{submitter.name}}</code>). <code>hidden</code> fields are not shown and always
+<code>Request from &#123;{submitter.name}}</code>). <code>hidden</code> fields are not shown and always
 take their default — the way to pre-set a status, label or custom field.</p>
 <p><code>settings</code>: initial workflow status, default assignees, success message or
 redirect URL, &quot;submit another&quot; link, close date, maximum number of
 submissions, notify users on submission, collect submitter name / e-mail for
 public forms (stored on the submission and added to the task description).</p>
-<h4 id="form_submissions"><code>form_submissions</code> <a class="anchor" href="#form_submissions" aria-label="Link to this section: form_submissions">#</a></h4>
+<h4 id="form_submissions"><a class="anchor" href="#form_submissions" aria-label="Link to this section: form_submissions">#</a><code>form_submissions</code></h4>
 <p>id, form_id (index), task_id, submitter_id (null for anonymous),
 submitter_name, submitter_email, ip_hash (salted, for rate limiting only),
 created.</p>
-<h3 id="behaviour">Behaviour <a class="anchor" href="#behaviour" aria-label="Link to this section: Behaviour">#</a></h3>
+<h3 id="behaviour"><a class="anchor" href="#behaviour" aria-label="Link to this section: Behaviour">#</a>Behaviour</h3>
 <ul>
 <li>Submitting creates the task <strong>as the form owner</strong>, through the normal task
 create path, so workflow initial status, custom field validation and
@@ -203,7 +57,7 @@ it exposes. User and label pickers are not available on public forms.</li>
 automation trigger.</li>
 <li>Deleting a form keeps the tasks it created.</li>
 </ul>
-<h3 id="api-apiv2">API (<code>/api/v2</code>) <a class="anchor" href="#api-apiv2" aria-label="Link to this section: API (/api/v2)">#</a></h3>
+<h3 id="api-apiv2"><a class="anchor" href="#api-apiv2" aria-label="Link to this section: API (/api/v2)">#</a>API (<code>/api/v2</code>)</h3>
 <ul>
 <li><code>GET|POST /projects/{project}/forms</code>, <code>GET|PUT|DELETE
 /projects/{project}/forms/{form}</code> — project admins.</li>
@@ -212,8 +66,8 @@ automation trigger.</li>
 fields with labels/options/validation); no auth for public forms.</li>
 <li><code>POST /forms/{token}/submissions</code> — submit.</li>
 </ul>
-<h3 id="implementation-5c-backend">Implementation (5c, backend) <a class="anchor" href="#implementation-5c-backend" aria-label="Link to this section: Implementation (5c, backend)">#</a></h3>
-<h4 id="differences-to-the-sketch-above">Differences to the sketch above <a class="anchor" href="#differences-to-the-sketch-above" aria-label="Link to this section: Differences to the sketch above">#</a></h4>
+<h3 id="implementation-5c-backend"><a class="anchor" href="#implementation-5c-backend" aria-label="Link to this section: Implementation (5c, backend)">#</a>Implementation (5c, backend)</h3>
+<h4 id="differences-to-the-sketch-above"><a class="anchor" href="#differences-to-the-sketch-above" aria-label="Link to this section: Differences to the sketch above">#</a>Differences to the sketch above</h4>
 <ul>
 <li><code>forms</code> has two more columns: <code>disabled_reason</code> (set when the system disables a form) and <code>max_submissions</code>
 (a copy of <code>settings.max_submissions</code>, so the maximum can be enforced with one conditional <code>UPDATE</code>).
@@ -226,7 +80,7 @@ between two requests. The JSON endpoint cannot carry files; a form that asks for
 multipart one. The response has no <code>upload</code> member.</li>
 <li>The owner of a form is the user who last saved it (like the owner of an automation rule).</li>
 </ul>
-<h4 id="api-apiv2-1">API (<code>/api/v2</code>) <a class="anchor" href="#api-apiv2-1" aria-label="Link to this section: API (/api/v2)">#</a></h4>
+<h4 id="api-apiv2-1"><a class="anchor" href="#api-apiv2-1" aria-label="Link to this section: API (/api/v2)">#</a>API (<code>/api/v2</code>)</h4>
 <p>Admin (project admin only, never link shares): <code>GET /projects/{project}/forms/options</code> (what a field can target,
 generated from the project; <code>public_visible</code> / <code>public_hidden</code> say what a public form may do with it),
 <code>GET|POST /projects/{project}/forms</code>, <code>GET|PUT|PATCH|DELETE /projects/{project}/forms/{form}</code>,
@@ -266,13 +120,13 @@ Definition errors on save are <code>400</code>, code <code>25002</code>, with <c
 <code>{reason: disabled|closed|full, title}</code>), <code>25004</code> login required (401), <code>25005</code> not allowed (403: link share, or a
 user who cannot read the project of a members form), <code>25007</code> rate limited (429, <code>Retry-After</code> header),
 <code>25008</code> forms disabled on the instance (403, saving only), <code>25009</code> invalid form logo (400, <code>details.reason</code>: too large, not an image or unsupported type).</p>
-<h4 id="access-modes-on-the-public-routes">Access modes on the public routes <a class="anchor" href="#access-modes-on-the-public-routes" aria-label="Link to this section: Access modes on the public routes">#</a></h4>
+<h4 id="access-modes-on-the-public-routes"><a class="anchor" href="#access-modes-on-the-public-routes" aria-label="Link to this section: Access modes on the public routes">#</a>Access modes on the public routes</h4>
 <p><code>public</code>: no authentication at all. <code>users</code>: any signed-in user; <code>members</code>: signed-in users who can read the
 project. Link shares are not users (403 for <code>users</code>/<code>members</code>, treated as anonymous for <code>public</code>). The routes are
 optional-auth: no <code>Authorization</code> header means anonymous; a header is validated like everywhere (an invalid or
 expired token is a <code>401</code> with code <code>11</code>, so the client can refresh). An anonymous request to a non-public form
 is <code>401</code> code <code>25004</code>, which the UI turns into a login redirect.</p>
-<h4 id="protections-and-their-config-keys">Protections and their config keys <a class="anchor" href="#protections-and-their-config-keys" aria-label="Link to this section: Protections and their config keys">#</a></h4>
+<h4 id="protections-and-their-config-keys"><a class="anchor" href="#protections-and-their-config-keys" aria-label="Link to this section: Protections and their config keys">#</a>Protections and their config keys</h4>
 <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Protection</th><th scope="col">Key (default)</th></tr></thead><tbody>
 <tr><td>Kill switch for all forms (public endpoints answer 410 <code>disabled</code>)</td><td><code>forms.enabled</code> (true)</td></tr>
 <tr><td>Kill switch for public forms (cannot be saved, existing ones answer 410 <code>disabled</code>)</td><td><code>forms.public.enabled</code> (true)</td></tr>
@@ -292,7 +146,7 @@ is <code>401</code> code <code>25004</code>, which the UI turns into a login red
 the one the router determines (<code>service.ipextractionmethod</code>, <code>service.trustedproxies</code>); it is stored only as
 <code>HMAC-SHA256(key derived from service.secret, ip)</code>. Files are sniffed by content (not only by extension) and
 executable, script, HTML and SVG types are rejected.</p>
-<h4 id="behaviour-of-a-submission">Behaviour of a submission <a class="anchor" href="#behaviour-of-a-submission" aria-label="Link to this section: Behaviour of a submission">#</a></h4>
+<h4 id="behaviour-of-a-submission"><a class="anchor" href="#behaviour-of-a-submission" aria-label="Link to this section: Behaviour of a submission">#</a>Behaviour of a submission</h4>
 <p>One transaction: lock the form row, check availability and access, honeypot, rate limits, load the owner and
 check that they can still write to the project (otherwise the form is disabled with <code>owner_not_writer</code> or
 <code>owner_unavailable</code>, that change is committed, nothing else is created, answer 410 <code>disabled</code>), validate every
@@ -301,27 +155,27 @@ visible field, count the submission, create the task with <code>Task.Create</cod
 status override (a system transition without checks) and the attachments, record the submission, and dispatch
 <code>form.submitted</code> on commit. Hidden targets cannot be supplied by the client. A shown field that is missing from
 <code>values</code> takes its default. Title and description defaults (and text custom fields) accept the placeholders
-<code>{{submitter.name}}</code>, <code>{{submitter.email}}</code>, <code>{{form.title}}</code> and <code>{{date}}</code>; it is a plain substitution, answers
+<code>&#123;{submitter.name}}</code>, <code>&#123;{submitter.email}}</code>, <code>&#123;{form.title}}</code> and <code>&#123;{date}}</code>; it is a plain substitution, answers
 are never substituted. Rich text is HTML sanitized by an allow-list (basic formatting, links with http, https
 and mailto, no images, styles or handlers); text that is not HTML is escaped into paragraphs. Titles and custom
 field text are stored as plain text without control characters. A &quot;Submitted by name &lt;email&gt;&quot; paragraph is added to
 the description when a name or an e-mail address is known. <code>submitter.name</code> / <code>submitter.email</code> of a request are only
 taken when the form collects them (<code>collect_name</code> / <code>collect_email</code>); otherwise they are ignored and a signed-in
 submitter is recorded with the name of the account.</p>
-<h4 id="events-automation-notifications">Events, automation, notifications <a class="anchor" href="#events-automation-notifications" aria-label="Link to this section: Events, automation, notifications">#</a></h4>
+<h4 id="events-automation-notifications"><a class="anchor" href="#events-automation-notifications" aria-label="Link to this section: Events, automation, notifications">#</a>Events, automation, notifications</h4>
 <p><code>form.submitted</code> (form id/title, submission id, task, doer = form owner, submitter id/name/email, no token, no IP)
 is an automation trigger with the option <code>form_id</code>, the condition fields <code>event.new.form_id</code>, <code>form_title</code>,
-<code>submitter_name</code>, <code>submitter_email</code>, and the placeholders <code>{{event.form.title}}</code>, <code>{{event.form.submitter_name}}</code>,
-<code>{{event.form.submitter_email}}</code>. Its task is the created task; <code>task.created</code> of the same submission is delivered
+<code>submitter_name</code>, <code>submitter_email</code>, and the placeholders <code>&#123;{event.form.title}}</code>, <code>&#123;{event.form.submitter_name}}</code>,
+<code>&#123;{event.form.submitter_email}}</code>. Its task is the created task; <code>task.created</code> of the same submission is delivered
 too. Users in <code>settings.notify_user_ids</code> get the in-app (and mail) notification <code>form.submitted</code>
 (<code>form_id</code>, <code>form_title</code>, <code>submitter_name</code>, <code>submitter_email</code>, <code>task</code>, <code>project</code>), if they can read the project.</p>
-<h4 id="lifecycle">Lifecycle <a class="anchor" href="#lifecycle" aria-label="Link to this section: Lifecycle">#</a></h4>
+<h4 id="lifecycle"><a class="anchor" href="#lifecycle" aria-label="Link to this section: Lifecycle">#</a>Lifecycle</h4>
 <p>Purging a project deletes its forms and submissions; deleting a form keeps its tasks; duplicating a project copies
 forms disabled (<code>duplicated</code>, or <code>duplicated_unmapped_reference</code>) with a new token and remapped custom field, option
 and status ids; deleting a custom field, a workflow status or a label that a form uses disables the form
 (<code>custom_field_deleted</code>, <code>status_deleted</code>, <code>label_deleted</code>); deleting the owner disables their forms
 (<code>owner_unavailable</code>).</p>
-<h4 id="security-model">Security model <a class="anchor" href="#security-model" aria-label="Link to this section: Security model">#</a></h4>
+<h4 id="security-model"><a class="anchor" href="#security-model" aria-label="Link to this section: Security model">#</a>Security model</h4>
 <p>An anonymous submitter can read the definition of one form (what is listed above) and create one task per
 accepted submission, as the form owner, in the one project of the form, with the fields the form asks for and the
 presets the admin chose. They cannot choose where the task goes, set hidden fields, see the task or its id, any
@@ -332,7 +186,7 @@ even in parallel, and a form silently stops when its owner loses write access. T
 no CSRF tokens (nothing depends on ambient credentials); the CORS policy is the global one (only the configured
 origins, nothing wider for these routes), and JSON <code>Content-Type</code> is required, so a cross-site HTML form cannot
 post to the JSON endpoint.</p>
-<h3 id="ui">UI <a class="anchor" href="#ui" aria-label="Link to this section: UI">#</a></h3>
+<h3 id="ui"><a class="anchor" href="#ui" aria-label="Link to this section: UI">#</a>UI</h3>
 <ul>
 <li>Project settings → Forms: list with link copy, enable switch, submission
 count. Builder: field list on the left (add from the project's fields,
@@ -342,7 +196,7 @@ right, settings tab, share tab with the link and an embed snippet.</li>
 forms), mobile first, with the instance's logo, per-field errors and a
 confirmation screen.</li>
 </ul>
-<h3 id="ui-status-5d">UI status (5d) <a class="anchor" href="#ui-status-5d" aria-label="Link to this section: UI status (5d)">#</a></h3>
+<h3 id="ui-status-5d"><a class="anchor" href="#ui-status-5d" aria-label="Link to this section: UI status (5d)">#</a>UI status (5d)</h3>
 <p>Done (web client, <code>frontend/</code>):</p>
 <ul>
 <li><strong>Forms page</strong> (project settings -&gt; Forms, project admins only, route <code>project.settings.forms</code>). The list shows
@@ -394,17 +248,17 @@ with a time as that time. The server accepts no relative dates (<code>+3d</code>
 signed-in submitter is not asked.</li>
 <li>No QR code: it needs an encoder and no dependency may be added.</li>
 </ul>
-<h2 id="approvals">Approvals <a class="anchor" href="#approvals" aria-label="Link to this section: Approvals">#</a></h2>
+<h2 id="approvals"><a class="anchor" href="#approvals" aria-label="Link to this section: Approvals">#</a>Approvals</h2>
 <p>Status: <strong>5a (backend) is implemented</strong> in the models, migration <code>20261124100000</code>
 and <code>/api/v2</code> routes described below. The UI (5b) is built (see <a href="../roadmap.html">Roadmap and status</a>).</p>
-<h3 id="goals-1">Goals <a class="anchor" href="#goals-1" aria-label="Link to this section: Goals">#</a></h3>
+<h3 id="goals-1"><a class="anchor" href="#goals-1" aria-label="Link to this section: Goals">#</a>Goals</h3>
 <ul>
 <li>&quot;This cannot go to print until the editor in chief approves&quot; — an explicit,
 recorded decision by named people, not just a status anyone can set.</li>
 <li>Approvals plug into the workflow: a transition can <strong>require approval</strong>.</li>
 </ul>
-<h3 id="model-1">Model <a class="anchor" href="#model-1" aria-label="Link to this section: Model">#</a></h3>
-<h4 id="approval_requests"><code>approval_requests</code> <a class="anchor" href="#approval_requests" aria-label="Link to this section: approval_requests">#</a></h4>
+<h3 id="model-1"><a class="anchor" href="#model-1" aria-label="Link to this section: Model">#</a>Model</h3>
+<h4 id="approval_requests"><a class="anchor" href="#approval_requests" aria-label="Link to this section: approval_requests">#</a><code>approval_requests</code></h4>
 <p>id, task_id (index), project_id (index), transition_id (null for ad-hoc
 requests), from_status_id, to_status_id, rejected_status_id (all null for
 ad-hoc), title, description, comment (the comment sent with the status change;
@@ -414,7 +268,7 @@ every approver must approve, one rejection rejects), status (<code>pending</code
 (index), due (null), reminded_at (null; the reminder runs once), resolved_by_id
 (0 when the system resolved), cancel_reason (machine readable, see below),
 cancel_message (human text), created, updated, resolved (null).</p>
-<h4 id="approval_approvers"><code>approval_approvers</code> <a class="anchor" href="#approval_approvers" aria-label="Link to this section: approval_approvers">#</a></h4>
+<h4 id="approval_approvers"><a class="anchor" href="#approval_approvers" aria-label="Link to this section: approval_approvers">#</a><code>approval_approvers</code></h4>
 <p>id, request_id, user_id (together unique), decision (null | <code>approved</code> |
 <code>rejected</code>), comment, decided (null).</p>
 <p>Approvers on a transition are configured as users, a team (expanded to its
@@ -424,12 +278,12 @@ editor named on the task&quot;). They are resolved to concrete users when the
 request is created: in the order of the sources, de-duplicated, only active
 users who can read the task, and without the requester unless <code>allow_self</code> is
 set. Nobody left: the request is not created, the caller gets <code>422</code> / <code>24006</code>.</p>
-<h4 id="on-workflow_transitions-and-task_status_history">On <code>workflow_transitions</code> and <code>task_status_history</code> <a class="anchor" href="#on-workflow_transitions-and-task_status_history" aria-label="Link to this section: On workflow_transitions and task_status_history">#</a></h4>
+<h4 id="on-workflow_transitions-and-task_status_history"><a class="anchor" href="#on-workflow_transitions-and-task_status_history" aria-label="Link to this section: On workflow_transitions and task_status_history">#</a>On <code>workflow_transitions</code> and <code>task_status_history</code></h4>
 <p><code>workflow_transitions</code> gets <code>requires_approval</code> (bool) and <code>approval</code> (json,
 null unless <code>requires_approval</code>). <code>task_status_history</code> gets
 <code>approval_request_id</code> (null), which is set on the history entry of an approved
 transition and of the move after a rejection.</p>
-<h3 id="transition-configuration">Transition configuration <a class="anchor" href="#transition-configuration" aria-label="Link to this section: Transition configuration">#</a></h3>
+<h3 id="transition-configuration"><a class="anchor" href="#transition-configuration" aria-label="Link to this section: Transition configuration">#</a>Transition configuration</h3>
 <p>The workflow document (<code>GET|PUT /projects/{project}/workflow</code>) carries the new
 fields on every transition:</p>
 <pre class="code"><code class="language-json">{
@@ -459,7 +313,7 @@ not archived and is not the target status; <code>due_in</code> is a positive dur
 as <code>12h</code>, <code>3d</code> or <code>2w</code>. Duplicating a project copies the configuration and
 translates the rejected status and the custom field to the copies; requests are
 not copied.</p>
-<h3 id="behaviour-1">Behaviour <a class="anchor" href="#behaviour-1" aria-label="Link to this section: Behaviour">#</a></h3>
+<h3 id="behaviour-1"><a class="anchor" href="#behaviour-1" aria-label="Link to this section: Behaviour">#</a>Behaviour</h3>
 <ul>
 <li><strong>Requesting.</strong> Performing a transition with <code>requires_approval</code> runs every
 other check first (target exists and is not archived, pair allowed,
@@ -512,7 +366,7 @@ serialized; the loser gets <code>409</code> / <code>24002</code> and writes noth
 request takes the lock of the task row for the same reason (status changes
 of one task run one after the other).</li>
 </ul>
-<h4 id="what-each-caller-of-the-status-change-does">What each caller of the status change does <a class="anchor" href="#what-each-caller-of-the-status-change-does" aria-label="Link to this section: What each caller of the status change does">#</a></h4>
+<h4 id="what-each-caller-of-the-status-change-does"><a class="anchor" href="#what-each-caller-of-the-status-change-does" aria-label="Link to this section: What each caller of the status change does">#</a>What each caller of the status change does</h4>
 <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Caller</th><th scope="col">Transition needs approval</th></tr></thead><tbody>
 <tr><td><code>POST /tasks/{task}/status</code></td><td><code>202</code>, the pending request in <code>approval</code>, <code>status</code> is the status the task is still in. <code>200</code> when the status changed, as before.</td></tr>
 <tr><td>Done checkbox: <code>PUT /tasks/{task}</code> with <code>done</code>, kanban moves into a done bucket of a manual view, bulk updates</td><td><strong>Refused</strong>: <code>409</code> / <code>24007</code> with <code>details</code> <code>task_id</code>, <code>from_status_id</code>, <code>from_status_title</code>, <code>to_status_id</code>, <code>to_status_title</code>, <code>to_status_category</code>, <code>pending_approval_id</code> (0 when none) and <code>requestable</code> (<code>true</code>: the task is where it was and the client may ask with <code>POST /tasks/{task}/status</code>), <code>approval_pending</code> (an open request for the same task and target status already exists, so the client says so instead of offering a second request; looking it up creates nothing); the whole update is rolled back and <strong>no request is created</strong>. Silently ignoring <code>done: true</code> would look like a bug to clients; creating a request as a side effect of a failed update would be a surprise. The client asks explicitly with <code>POST /tasks/{task}/status</code>. The same holds for un-doing.</td></tr>
@@ -523,7 +377,7 @@ of one task run one after the other).</li>
 <tr><td>Automation <code>task.set_done</code>, <code>vikunja.tasks.update({done})</code></td><td>Like the checkbox: the step fails with <code>24007</code>.</td></tr>
 <tr><td>Re-opening a repeating task, the move after a rejection, assigning the first status, moving the tasks of a removed status</td><td>System transitions: <strong>never</strong> create approvals.</td></tr>
 </tbody></table></div>
-<h3 id="api-apiv2-2">API (<code>/api/v2</code>) <a class="anchor" href="#api-apiv2-2" aria-label="Link to this section: API (/api/v2)">#</a></h3>
+<h3 id="api-apiv2-2"><a class="anchor" href="#api-apiv2-2" aria-label="Link to this section: API (/api/v2)">#</a>API (<code>/api/v2</code>)</h3>
 <ul>
 <li><code>GET /approvals?status=&amp;role=approver|requester&amp;project_id=&amp;page=&amp;per_page=</code>
 — &quot;my approvals&quot;: the requests where the caller is approver or requester and can
@@ -597,7 +451,7 @@ Dropped now and its history names user1 (the requester) with
     &quot;resolved_by&quot;: {&quot;id&quot;: 2, &quot;username&quot;: &quot;user2&quot;}
   }
 }</code></pre>
-<h3 id="events-automation-notifications-1">Events, automation, notifications <a class="anchor" href="#events-automation-notifications-1" aria-label="Link to this section: Events, automation, notifications">#</a></h3>
+<h3 id="events-automation-notifications-1"><a class="anchor" href="#events-automation-notifications-1" aria-label="Link to this section: Events, automation, notifications">#</a>Events, automation, notifications</h3>
 <ul>
 <li>Events, dispatched on commit: <code>approval.requested</code> (request, task, doer =
 requester), <code>approval.decided</code> (per decision; doer = approver, plus the
@@ -610,8 +464,8 @@ for conditions: <code>event.new.approval_id</code>, <code>.approval_title</code>
 <code>.ad_hoc</code>, <code>.requested_by</code>, <code>.approvers</code>, <code>.outcome</code>, <code>.cancel_reason</code>,
 <code>event.old.status</code> (the status the task has to be in) and <code>event.new.status</code>
 (the target) for transition requests, <code>event.doer.*</code>. Placeholders for
-templates: <code>{{event.approval.id}}</code>, <code>{{event.approval.title}}</code>,
-<code>{{event.approval.outcome}}</code>.</li>
+templates: <code>&#123;{event.approval.id}}</code>, <code>&#123;{event.approval.title}}</code>,
+<code>&#123;{event.approval.outcome}}</code>.</li>
 <li>Automation action <code>approval.request</code> (ad-hoc): <code>approvers</code> (user ids,
 <code>assignees</code>, <code>task_creator</code>, <code>event_doer</code>), <code>mode</code>, <code>title</code> and <code>description</code>
 (templates), <code>due_offset</code>. The owner of the rule asks and is never one of the
@@ -625,7 +479,7 @@ every five minutes). The English strings are in <code>pkg/i18n/lang/en.json</cod
 languages come from Crowdin. The web client renders unknown notification
 names with an empty text and without a link until 5b adds them.</li>
 </ul>
-<h3 id="ui-1">UI <a class="anchor" href="#ui-1" aria-label="Link to this section: UI">#</a></h3>
+<h3 id="ui-1"><a class="anchor" href="#ui-1" aria-label="Link to this section: UI">#</a>UI</h3>
 <ul>
 <li>Task detail: an approval banner (who is asked, who decided what, due),
 approve / reject buttons with a comment for approvers.</li>
@@ -634,7 +488,7 @@ me, history.</li>
 <li>Workflow editor: approval settings on a transition; kanban status mode
 shows a &quot;waiting for approval&quot; marker on the card.</li>
 </ul>
-<h3 id="ui-status-5b">UI status (5b) <a class="anchor" href="#ui-status-5b" aria-label="Link to this section: UI status (5b)">#</a></h3>
+<h3 id="ui-status-5b"><a class="anchor" href="#ui-status-5b" aria-label="Link to this section: UI status (5b)">#</a>UI status (5b)</h3>
 <p>Done (web client, <code>frontend/</code>):</p>
 <ul>
 <li><strong>Workflow editor.</strong> A transition has an &quot;Approval&quot; section: the switch, the
@@ -699,7 +553,7 @@ re-opening a task whose transition back needs an approval. The task detail
 done button asks for the approval directly, as before.</li>
 <li>Paging of &quot;Waiting for me&quot; is done in the client.</li>
 </ul>
-<h2 id="steps">Steps <a class="anchor" href="#steps" aria-label="Link to this section: Steps">#</a></h2>
+<h2 id="steps"><a class="anchor" href="#steps" aria-label="Link to this section: Steps">#</a>Steps</h2>
 <ul>
 <li>5a (done): approvals backend (requests, approvers, workflow integration,
 events, automation triggers and action, notifications, reminders).</li>
@@ -707,65 +561,3 @@ events, automation triggers and action, notifications, reminders).</li>
 <li>5c (done): forms backend (definition, public submission path, limits, event, notification, lifecycle).</li>
 <li>5d (done): forms UI (builder, public form page).</li>
 </ul>
-</div>
-<p class="edit"><a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/enterprise/forms-approvals.md">Source of this page on GitHub</a></p>
-<nav class="pager" aria-label="Pages"><a class="prev" href="workflow.html" rel="prev"><span>Previous</span>Workflow design</a><a class="next" href="automation.html" rel="next"><span>Next</span>Automation design</a></nav>
-</main>
-<nav class="toc-aside" aria-label="On this page"><p class="side-title">On this page</p><ul>
-<li class="toc-2"><a href="#forms">Forms</a></li>
-<li class="toc-3"><a href="#goals">Goals</a></li>
-<li class="toc-3"><a href="#model">Model</a></li>
-<li class="toc-3"><a href="#behaviour">Behaviour</a></li>
-<li class="toc-3"><a href="#api-apiv2">API (/api/v2)</a></li>
-<li class="toc-3"><a href="#implementation-5c-backend">Implementation (5c, backend)</a></li>
-<li class="toc-3"><a href="#ui">UI</a></li>
-<li class="toc-3"><a href="#ui-status-5d">UI status (5d)</a></li>
-<li class="toc-2"><a href="#approvals">Approvals</a></li>
-<li class="toc-3"><a href="#goals-1">Goals</a></li>
-<li class="toc-3"><a href="#model-1">Model</a></li>
-<li class="toc-3"><a href="#transition-configuration">Transition configuration</a></li>
-<li class="toc-3"><a href="#behaviour-1">Behaviour</a></li>
-<li class="toc-3"><a href="#api-apiv2-2">API (/api/v2)</a></li>
-<li class="toc-3"><a href="#events-automation-notifications-1">Events, automation, notifications</a></li>
-<li class="toc-3"><a href="#ui-1">UI</a></li>
-<li class="toc-3"><a href="#ui-status-5b">UI status (5b)</a></li>
-<li class="toc-2"><a href="#steps">Steps</a></li>
-</ul></nav>
-</div>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-about">
-      <p><strong>vikunja-enterprise</strong> is an independent community fork of Vikunja. It is not affiliated with, endorsed by or supported by the Vikunja project. Almost all of the software is their work.</p>
-      <p>Licensed under AGPL-3.0-or-later, as upstream. This site has no scripts, cookies or trackers.</p>
-    </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <div><p class="footer-title">Project</p><ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../getting-started.html">Get started</a></li>
-        <li><a href="../roadmap.html">Roadmap and status</a></li>
-        <li><a href="../upstream.html">Relationship to upstream</a></li>
-      </ul></div>
-      <div><p class="footer-title">Reference</p><ul>
-        <li><a href="../modules/index.html">Modules</a></li>
-        <li><a href="../api.html">API</a></li>
-        <li><a href="../architecture.html">Architecture</a></li>
-        <li><a href="../configuration.html">Configuration</a></li>
-      </ul></div>
-      <div><p class="footer-title">Community</p><ul>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">Repository</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise/issues">Issues</a></li>
-        <li><a href="../security.html">Security</a></li>
-        <li><a href="../contributing.html">Contributing</a></li>
-        <li><a href="../license.html">License</a></li>
-      </ul></div>
-      <div><p class="footer-title">Upstream Vikunja</p><ul>
-        <li><a href="https://github.com/go-vikunja/vikunja">Source code</a></li>
-        <li><a href="https://vikunja.io/docs/">Documentation</a></li>
-        <li><a href="https://vikunja.io/support/">Support upstream</a></li>
-      </ul></div>
-    </nav>
-    <p class="footer-by">A project by <a class="by-link" href="https://bahadirdogru.com" rel="author">Bahadır Doğru<span class="by-domain">bahadirdogru.com</span></a></p>
-  </div>
-</footer>
-</body>
-</html>

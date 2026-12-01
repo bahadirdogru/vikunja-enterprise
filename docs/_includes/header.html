@@ -1,0 +1,38 @@
+{%- assign lang = site.lang | default: 'tr' -%}
+{%- assign has_sidebar = false -%}
+{%- if page.layout == 'docs' and site.data.nav -%}{%- assign has_sidebar = true -%}{%- endif -%}
+<header class="site-header">
+  <div class="header-in{% if page.layout == 'landing' %} container{% endif %}">
+    {%- if has_sidebar %}
+    <button class="btn btn-ghost btn-icon menu-btn" type="button" aria-label="{{ site.ui.menu | default: 'Menü' }}" aria-expanded="false" aria-controls="sidebar">{% include icon.html name="menu" %}</button>
+    {%- endif %}
+    <a class="home-sig" href="https://bahadirdogru.com/" title="bahadirdogru.com" aria-label="bahadirdogru.com"><span class="sig" aria-hidden="true"></span></a>
+    <span class="slash" aria-hidden="true">/</span>
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.short_title | default: site.title }}</a>
+    <nav class="site-nav" aria-label="{{ site.ui.main_nav | default: 'Ana menü' }}">
+      {%- for item in site.nav %}
+      <a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {%- endfor %}
+    </nav>
+    {%- unless site.search == false %}
+    <div class="search" role="search">
+      {% include icon.html name="search" %}
+      <input id="q" type="search" placeholder="{{ site.ui.search | default: 'Ara…  ( / )' }}" autocomplete="off" aria-label="{{ site.ui.search_label | default: 'Ara' }}" data-index="{{ site.search_index | default: '/search.json' | relative_url }}">
+      <ul id="search-results" role="listbox" hidden></ul>
+    </div>
+    {%- endunless %}
+    <details class="family-menu">
+      <summary class="btn btn-ghost btn-sm" title="{{ site.ui.projects | default: 'Projeler' }}">{% include icon.html name="grid" %}<span>{{ site.ui.projects | default: 'Projeler' }}</span></summary>
+      <ul>
+        <li><a href="https://bahadirdogru.com/"><strong>bahadirdogru.com</strong><span>{% if lang == 'tr' %}Ana site{% else %}Home of all projects{% endif %}</span></a></li>
+        {%- for s in site.data.family %}
+        <li><a href="{{ s.url }}"{% if s.key == site.key %} aria-current="true"{% endif %}><strong>{{ s.name }}</strong><span>{{ s[lang] }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </details>
+    {%- if site.repo %}
+    <a class="btn btn-ghost btn-icon repo-link" href="{{ site.repo }}" aria-label="GitHub" title="GitHub">{% include icon.html name="github" %}</a>
+    {%- endif %}
+    <button class="btn btn-ghost btn-icon theme-toggle" type="button" aria-label="{{ site.ui.theme | default: 'Tema değiştir' }}" title="{{ site.ui.theme | default: 'Tema değiştir' }}">{% include icon.html name="sun" %}{% include icon.html name="moon" %}</button>
+  </div>
+</header>

@@ -1,202 +1,57 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Workflow design - vikunja-enterprise</title>
-<meta name="description" content="Design document of the workflow module.">
-<meta name="author" content="Bahadır Doğru">
-<link rel="canonical" href="https://vikunja.bahadirdogru.com/enterprise/workflow.html">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="vikunja-enterprise">
-<meta property="og:title" content="Workflow design - vikunja-enterprise">
-<meta property="og:description" content="Design document of the workflow module.">
-<meta property="og:url" content="https://vikunja.bahadirdogru.com/enterprise/workflow.html">
-<meta property="og:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="vikunja-enterprise, an independent community fork of Vikunja">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Workflow design - vikunja-enterprise">
-<meta name="twitter:description" content="Design document of the workflow module.">
-<meta name="twitter:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-</head>
-<body class="docs">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="../index.html" aria-label="vikunja-enterprise home"><img src="../assets/favicon.svg" alt="" width="30" height="30">vikunja-enterprise</a>
-    <nav class="top-nav" aria-label="Main">
-      <ul>
-<li><a href="../modules/index.html">Modules</a></li>
-<li><a href="../getting-started.html">Get started</a></li>
-<li><a href="../api.html">API</a></li>
-<li><a href="../architecture.html">Architecture</a></li>
-<li><a href="../roadmap.html">Roadmap</a></li>
-<li><a href="../upstream.html">Upstream</a></li>
-        <li><a class="gh" href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub</a></li>
-      </ul>
-    </nav>
-    <details class="menu">
-      <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
-      <nav class="menu-panel" aria-label="Site">
-        <div class="menu-group"><p class="menu-title">Site</p><ul>
-<li><a href="../index.html">Home</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub repository</a></li>
-        </ul></div>
-<div class="menu-group"><p class="menu-title">Start</p><ul>
-<li><a href="../getting-started.html">Getting started</a></li>
-<li><a href="../configuration.html">Configuration</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Modules</p><ul>
-<li><a href="../modules/index.html">Overview</a></li>
-<li><a href="../modules/custom-fields.html">Custom fields</a></li>
-<li><a href="../modules/workflows.html">Workflows</a></li>
-<li><a href="../modules/approvals.html">Approvals</a></li>
-<li><a href="../modules/automation.html">Automation</a></li>
-<li><a href="../modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="../modules/forms.html">Forms</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Reference</p><ul>
-<li><a href="../api.html">API reference</a></li>
-<li><a href="../architecture.html">Architecture</a></li>
-<li><a href="../design.html">Design</a></li>
-<li><a href="../roadmap.html">Roadmap and status</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Project</p><ul>
-<li><a href="../upstream.html">Relationship to upstream</a></li>
-<li><a href="../security.html">Security</a></li>
-<li><a href="../contributing.html">Contributing</a></li>
-<li><a href="../license.html">License</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Design history</p><ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="custom-fields.html">Custom fields design</a></li>
-<li><a href="workflow.html" aria-current="page">Workflow design</a></li>
-<li><a href="forms-approvals.html">Forms and approvals design</a></li>
-<li><a href="automation.html">Automation design</a></li>
-<li><a href="dashboards.html">Dashboards design</a></li>
-</ul></div>
-      </nav>
-    </details>
-  </div>
-</header>
-<div class="docs-layout">
-<nav class="sidebar" aria-label="Documentation">
-<p class="side-title">Start</p><ul>
-<li><a href="../getting-started.html">Getting started</a></li>
-<li><a href="../configuration.html">Configuration</a></li>
-</ul>
-<p class="side-title">Modules</p><ul>
-<li><a href="../modules/index.html">Overview</a></li>
-<li><a href="../modules/custom-fields.html">Custom fields</a></li>
-<li><a href="../modules/workflows.html">Workflows</a></li>
-<li><a href="../modules/approvals.html">Approvals</a></li>
-<li><a href="../modules/automation.html">Automation</a></li>
-<li><a href="../modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="../modules/forms.html">Forms</a></li>
-</ul>
-<p class="side-title">Reference</p><ul>
-<li><a href="../api.html">API reference</a></li>
-<li><a href="../architecture.html">Architecture</a></li>
-<li><a href="../design.html">Design</a></li>
-<li><a href="../roadmap.html">Roadmap and status</a></li>
-</ul>
-<p class="side-title">Project</p><ul>
-<li><a href="../upstream.html">Relationship to upstream</a></li>
-<li><a href="../security.html">Security</a></li>
-<li><a href="../contributing.html">Contributing</a></li>
-<li><a href="../license.html">License</a></li>
-</ul>
-<p class="side-title">Design history</p><ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="custom-fields.html">Custom fields design</a></li>
-<li><a href="workflow.html" aria-current="page">Workflow design</a></li>
-<li><a href="forms-approvals.html">Forms and approvals design</a></li>
-<li><a href="automation.html">Automation design</a></li>
-<li><a href="dashboards.html">Dashboards design</a></li>
-</ul>
-</nav>
-<main id="main" class="doc">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Design history</li><li aria-current="page">Workflow design</li></ol></nav>
+---
+layout: "docs"
+title: "Workflow design"
+description: "Design document of the workflow module."
+edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/enterprise/workflow.md"
+---
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Design history <span aria-hidden="true">/</span> <b aria-current="page">Workflow design</b></nav>
 <h1>Workflow — design</h1>
-<details class="toc-inline"><summary>On this page</summary>
-<nav aria-label="On this page"><ul>
-<li class="toc-2"><a href="#why">Why</a></li>
-<li class="toc-2"><a href="#model">Model</a></li>
-<li class="toc-3"><a href="#workflows">workflows</a></li>
-<li class="toc-3"><a href="#workflow_statuses">workflow_statuses</a></li>
-<li class="toc-3"><a href="#workflow_transitions">workflow_transitions</a></li>
-<li class="toc-3"><a href="#workflow_transition_required_fields">workflow_transition_required_fields</a></li>
-<li class="toc-3"><a href="#workflow_transition_teams">workflow_transition_teams</a></li>
-<li class="toc-3"><a href="#task_statuses">task_statuses</a></li>
-<li class="toc-3"><a href="#task_status_history">task_status_history</a></li>
-<li class="toc-2"><a href="#behaviour">Behaviour</a></li>
-<li class="toc-2"><a href="#api-apiv2">API (/api/v2)</a></li>
-<li class="toc-2"><a href="#filtering-and-sorting">Filtering and sorting</a></li>
-<li class="toc-2"><a href="#task-lists">Task lists</a></li>
-<li class="toc-2"><a href="#kanban">Kanban</a></li>
-<li class="toc-2"><a href="#ui">UI</a></li>
-<li class="toc-3"><a href="#board-table-and-list">Board, table and list</a></li>
-<li class="toc-2"><a href="#steps">Steps</a></li>
-</ul></nav></details>
-<div class="prose">
 <p>Status: implemented (see <a href="../roadmap.html">Roadmap and status</a> for status). Depends on custom fields (required fields on transitions).</p>
-<h2 id="why">Why <a class="anchor" href="#why" aria-label="Link to this section: Why">#</a></h2>
+<h2 id="why"><a class="anchor" href="#why" aria-label="Link to this section: Why">#</a>Why</h2>
 <p>Upstream Vikunja only knows <code>done</code> / not done, plus kanban buckets that are a
 property of one view. A workflow gives a project real statuses and rules for
 moving between them. <strong>A status is not a kanban bucket</strong>: the status is a
 property of the task and is the same in every view; a bucket is how one
 kanban view groups tasks.</p>
-<h2 id="model">Model <a class="anchor" href="#model" aria-label="Link to this section: Model">#</a></h2>
+<h2 id="model"><a class="anchor" href="#model" aria-label="Link to this section: Model">#</a>Model</h2>
 <p>One workflow per project (v1). A project without a workflow behaves exactly
 like upstream.</p>
-<h3 id="workflows"><code>workflows</code> <a class="anchor" href="#workflows" aria-label="Link to this section: workflows">#</a></h3>
+<h3 id="workflows"><a class="anchor" href="#workflows" aria-label="Link to this section: workflows">#</a><code>workflows</code></h3>
 <p>id, project_id (unique), restrict_transitions (bool, default false),
 created / updated.</p>
 <p>When <code>restrict_transitions</code> is false every status change is allowed and the
 transition table only carries extra rules for the listed pairs. When true,
 only listed transitions are allowed.</p>
-<h3 id="workflow_statuses"><code>workflow_statuses</code> <a class="anchor" href="#workflow_statuses" aria-label="Link to this section: workflow_statuses">#</a></h3>
+<h3 id="workflow_statuses"><a class="anchor" href="#workflow_statuses" aria-label="Link to this section: workflow_statuses">#</a><code>workflow_statuses</code></h3>
 <p>id, workflow_id (index), title, color, category, position, is_initial (bool),
 archived (bool).</p>
 <p><code>category</code> is one of <code>open</code>, <code>in_progress</code>, <code>done</code>, <code>cancelled</code>. Exactly one
 status is the initial one. A status that still has tasks or history cannot be
 deleted: it is archived (hidden from pickers, history stays readable) or the
 caller names a status to move its tasks to.</p>
-<h3 id="workflow_transitions"><code>workflow_transitions</code> <a class="anchor" href="#workflow_transitions" aria-label="Link to this section: workflow_transitions">#</a></h3>
+<h3 id="workflow_transitions"><a class="anchor" href="#workflow_transitions" aria-label="Link to this section: workflow_transitions">#</a><code>workflow_transitions</code></h3>
 <p>id, workflow_id (index), from_status_id, to_status_id (unique pair), title
 (optional button label, e.g. &quot;Send to design&quot;), min_permission (<code>write</code> |
 <code>admin</code>), require_comment (bool), requires_approval (bool), approval (json,
 null unless <code>requires_approval</code>: <code>mode</code> <code>any</code>|<code>all</code>, <code>approvers</code> as a list of
 <code>{type: user|team|assignees|custom_field, id}</code>, <code>rejected_status_id</code>,
 <code>allow_self</code>, <code>due_in</code>; see <a href="forms-approvals.html#approvals">forms-approvals.md</a>).</p>
-<h3 id="workflow_transition_required_fields"><code>workflow_transition_required_fields</code> <a class="anchor" href="#workflow_transition_required_fields" aria-label="Link to this section: workflow_transition_required_fields">#</a></h3>
+<h3 id="workflow_transition_required_fields"><a class="anchor" href="#workflow_transition_required_fields" aria-label="Link to this section: workflow_transition_required_fields">#</a><code>workflow_transition_required_fields</code></h3>
 <p>id, transition_id (index), field (varchar). <code>field</code> is a built-in name
 (<code>assignees</code>, <code>due_date</code>, <code>start_date</code>, <code>end_date</code>, <code>description</code>,
 <code>attachments</code>, <code>labels</code>) or <code>cf_&lt;id&gt;</code> for a custom field. All listed fields
 must be set on the task before the transition is allowed.</p>
-<h3 id="workflow_transition_teams"><code>workflow_transition_teams</code> <a class="anchor" href="#workflow_transition_teams" aria-label="Link to this section: workflow_transition_teams">#</a></h3>
+<h3 id="workflow_transition_teams"><a class="anchor" href="#workflow_transition_teams" aria-label="Link to this section: workflow_transition_teams">#</a><code>workflow_transition_teams</code></h3>
 <p>transition_id, team_id. Optional: when present, only members of one of these
 teams (or project admins) may perform the transition.</p>
-<h3 id="task_statuses"><code>task_statuses</code> <a class="anchor" href="#task_statuses" aria-label="Link to this section: task_statuses">#</a></h3>
+<h3 id="task_statuses"><a class="anchor" href="#task_statuses" aria-label="Link to this section: task_statuses">#</a><code>task_statuses</code></h3>
 <p>task_id (unique), workflow_id, status_id (index), entered (timestamp).
 Kept out of the <code>tasks</code> table to keep the upstream diff small.</p>
-<h3 id="task_status_history"><code>task_status_history</code> <a class="anchor" href="#task_status_history" aria-label="Link to this section: task_status_history">#</a></h3>
+<h3 id="task_status_history"><a class="anchor" href="#task_status_history" aria-label="Link to this section: task_status_history">#</a><code>task_status_history</code></h3>
 <p>id, task_id (index), from_status_id (null for the first), to_status_id,
 doer_id, comment (text null), approval_request_id (null; set for an approved
 transition and for the move after a rejection), created.</p>
-<h2 id="behaviour">Behaviour <a class="anchor" href="#behaviour" aria-label="Link to this section: Behaviour">#</a></h2>
+<h2 id="behaviour"><a class="anchor" href="#behaviour" aria-label="Link to this section: Behaviour">#</a>Behaviour</h2>
 <ul>
 <li>A new task in a project with a workflow gets the initial status. A task that
 is created done (<code>done: true</code>, or the done bucket of a manual kanban view)
@@ -241,7 +96,7 @@ open tasks and the first <code>done</code> status to done tasks.</li>
 statuses; history rows keep the status titles denormalised
 (<code>from_title</code>, <code>to_title</code>) so they stay readable.</li>
 </ul>
-<h2 id="api-apiv2">API (<code>/api/v2</code>) <a class="anchor" href="#api-apiv2" aria-label="Link to this section: API (/api/v2)">#</a></h2>
+<h2 id="api-apiv2"><a class="anchor" href="#api-apiv2" aria-label="Link to this section: API (/api/v2)">#</a>API (<code>/api/v2</code>)</h2>
 <ul>
 <li><code>GET|PUT|DELETE /projects/{project}/workflow</code> — the whole definition as one
 document (statuses, transitions with required fields and teams). PUT
@@ -261,7 +116,7 @@ status, or <code>202</code> with <code>approval</code> when the transition needs
 <p>Permissions: reading follows project/task read access; changing the
 definition needs project admin; changing a task's status needs task write
 access plus the transition's own rules.</p>
-<h2 id="filtering-and-sorting">Filtering and sorting <a class="anchor" href="#filtering-and-sorting" aria-label="Link to this section: Filtering and sorting">#</a></h2>
+<h2 id="filtering-and-sorting"><a class="anchor" href="#filtering-and-sorting" aria-label="Link to this section: Filtering and sorting">#</a>Filtering and sorting</h2>
 <p><code>status</code> and <code>status_category</code> work in the normal task <code>filter</code> and <code>sort_by</code>
 parameters, everywhere the filter syntax does (task lists, views, kanban
 buckets, saved filters), and combine freely with built-in fields, <code>cf_&lt;id&gt;</code>
@@ -292,7 +147,7 @@ reverses it. Tasks without a status sort last in both directions, like the
 built-in nullable columns. Tasks of several projects (a saved filter) are
 ordered by position within their own workflow, so mixed lists are only
 meaningful per project.</p>
-<h2 id="task-lists">Task lists <a class="anchor" href="#task-lists" aria-label="Link to this section: Task lists">#</a></h2>
+<h2 id="task-lists"><a class="anchor" href="#task-lists" aria-label="Link to this section: Task lists">#</a>Task lists</h2>
 <p><code>expand=status</code> (task lists, views, single task read, kanban buckets with
 tasks) embeds the current status in every task that has one:</p>
 <pre class="code"><code class="language-json">{&quot;id&quot;: 7, &quot;title&quot;: &quot;...&quot;, &quot;status&quot;: {&quot;id&quot;: 3, &quot;title&quot;: &quot;In review&quot;, &quot;color&quot;: &quot;#d97706&quot;, &quot;category&quot;: &quot;in_progress&quot;}}</code></pre>
@@ -301,7 +156,7 @@ two queries per response (status rows, then the definitions), regardless of
 the number of tasks. API tokens need the <code>status</code> permission of the <code>tasks</code>
 group (the one of <code>GET /tasks/{task}/status</code>) to use the expand, like the
 other expands that read other resources.</p>
-<h2 id="kanban">Kanban <a class="anchor" href="#kanban" aria-label="Link to this section: Kanban">#</a></h2>
+<h2 id="kanban"><a class="anchor" href="#kanban" aria-label="Link to this section: Kanban">#</a>Kanban</h2>
 <p>A kanban view gets a third bucket mode next to manual and filter buckets:
 <code>bucket_configuration_mode: &quot;status&quot;</code>. In that mode the columns are the
 non-archived statuses of the project workflow (in position order) and moving
@@ -357,7 +212,7 @@ an empty bucket list (no error); moves answer 404 <code>21001</code>. It can be 
 and switched back to manual; the UI explains that the board has no columns.</li>
 <li>Saved filters and favorites cannot use the mode (they have no workflow).</li>
 </ul>
-<h2 id="ui">UI <a class="anchor" href="#ui" aria-label="Link to this section: UI">#</a></h2>
+<h2 id="ui"><a class="anchor" href="#ui" aria-label="Link to this section: UI">#</a>UI</h2>
 <p>Workflow editor: project settings, &quot;Workflow&quot; (project admins only, route
 <code>project.settings.workflow</code>). A project without a workflow shows what a
 workflow is and an &quot;Enable workflow&quot; button that pre-fills To do (initial) →
@@ -389,7 +244,7 @@ back to the initial one) through the same path, so its rules and dialog apply.
 A collapsible status history (who, from → to, when, comment) sits under the
 Status row. A project without a workflow answers 404 (21001) once; the UI
 treats it as &quot;no workflow&quot; and renders nothing extra.</p>
-<h3 id="board-table-and-list">Board, table and list <a class="anchor" href="#board-table-and-list" aria-label="Link to this section: Board, table and list">#</a></h3>
+<h3 id="board-table-and-list"><a class="anchor" href="#board-table-and-list" aria-label="Link to this section: Board, table and list">#</a>Board, table and list</h3>
 <ul>
 <li><strong>View settings</strong>: a kanban view offers &quot;Workflow statuses&quot; next to
 manual and filter columns when the project has a workflow, with a one-line
@@ -420,7 +275,7 @@ category names) like it does for labels, shows status ids as titles and
 sends titles as ids. Suggestions need a project; in a saved filter, where
 there is none, ids and categories are typed by hand.</li>
 </ul>
-<h2 id="steps">Steps <a class="anchor" href="#steps" aria-label="Link to this section: Steps">#</a></h2>
+<h2 id="steps"><a class="anchor" href="#steps" aria-label="Link to this section: Steps">#</a>Steps</h2>
 <ul>
 <li>2a: tables, the transition function, API, events, done sync, tests.</li>
 <li>2b (done): workflow editor in project settings; status picker and history
@@ -432,64 +287,3 @@ lists&quot; and &quot;Kanban&quot;.</li>
 <a href="forms-approvals.html">Forms and approvals design</a>).</li>
 <li>Later: WIP limits, SLA timers, workflow templates shared between projects.</li>
 </ul>
-</div>
-<p class="edit"><a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/enterprise/workflow.md">Source of this page on GitHub</a></p>
-<nav class="pager" aria-label="Pages"><a class="prev" href="custom-fields.html" rel="prev"><span>Previous</span>Custom fields design</a><a class="next" href="forms-approvals.html" rel="next"><span>Next</span>Forms and approvals design</a></nav>
-</main>
-<nav class="toc-aside" aria-label="On this page"><p class="side-title">On this page</p><ul>
-<li class="toc-2"><a href="#why">Why</a></li>
-<li class="toc-2"><a href="#model">Model</a></li>
-<li class="toc-3"><a href="#workflows">workflows</a></li>
-<li class="toc-3"><a href="#workflow_statuses">workflow_statuses</a></li>
-<li class="toc-3"><a href="#workflow_transitions">workflow_transitions</a></li>
-<li class="toc-3"><a href="#workflow_transition_required_fields">workflow_transition_required_fields</a></li>
-<li class="toc-3"><a href="#workflow_transition_teams">workflow_transition_teams</a></li>
-<li class="toc-3"><a href="#task_statuses">task_statuses</a></li>
-<li class="toc-3"><a href="#task_status_history">task_status_history</a></li>
-<li class="toc-2"><a href="#behaviour">Behaviour</a></li>
-<li class="toc-2"><a href="#api-apiv2">API (/api/v2)</a></li>
-<li class="toc-2"><a href="#filtering-and-sorting">Filtering and sorting</a></li>
-<li class="toc-2"><a href="#task-lists">Task lists</a></li>
-<li class="toc-2"><a href="#kanban">Kanban</a></li>
-<li class="toc-2"><a href="#ui">UI</a></li>
-<li class="toc-3"><a href="#board-table-and-list">Board, table and list</a></li>
-<li class="toc-2"><a href="#steps">Steps</a></li>
-</ul></nav>
-</div>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-about">
-      <p><strong>vikunja-enterprise</strong> is an independent community fork of Vikunja. It is not affiliated with, endorsed by or supported by the Vikunja project. Almost all of the software is their work.</p>
-      <p>Licensed under AGPL-3.0-or-later, as upstream. This site has no scripts, cookies or trackers.</p>
-    </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <div><p class="footer-title">Project</p><ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../getting-started.html">Get started</a></li>
-        <li><a href="../roadmap.html">Roadmap and status</a></li>
-        <li><a href="../upstream.html">Relationship to upstream</a></li>
-      </ul></div>
-      <div><p class="footer-title">Reference</p><ul>
-        <li><a href="../modules/index.html">Modules</a></li>
-        <li><a href="../api.html">API</a></li>
-        <li><a href="../architecture.html">Architecture</a></li>
-        <li><a href="../configuration.html">Configuration</a></li>
-      </ul></div>
-      <div><p class="footer-title">Community</p><ul>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">Repository</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise/issues">Issues</a></li>
-        <li><a href="../security.html">Security</a></li>
-        <li><a href="../contributing.html">Contributing</a></li>
-        <li><a href="../license.html">License</a></li>
-      </ul></div>
-      <div><p class="footer-title">Upstream Vikunja</p><ul>
-        <li><a href="https://github.com/go-vikunja/vikunja">Source code</a></li>
-        <li><a href="https://vikunja.io/docs/">Documentation</a></li>
-        <li><a href="https://vikunja.io/support/">Support upstream</a></li>
-      </ul></div>
-    </nav>
-    <p class="footer-by">A project by <a class="by-link" href="https://bahadirdogru.com" rel="author">Bahadır Doğru<span class="by-domain">bahadirdogru.com</span></a></p>
-  </div>
-</footer>
-</body>
-</html>

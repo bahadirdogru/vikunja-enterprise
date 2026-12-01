@@ -315,8 +315,8 @@ def render_blocks(lines, ctx, tight=False, line0=0):
             hid = ctx.unique_id(text)
             ctx.headings.append((level, text, hid))
             out.append(
-                '<h%d id="%s">%s <a class="anchor" href="#%s" aria-label="Link to this section: %s">#</a></h%d>'
-                % (level, hid, inner, hid, esc(text), level)
+                '<h%d id="%s"><a class="anchor" href="#%s" aria-label="Link to this section: %s">#</a>%s</h%d>'
+                % (level, hid, hid, esc(text), inner, level)
             )
             i += 1
             continue
@@ -381,8 +381,8 @@ def render_code(code, lang, ctx, line_no):
         if link:
             note = ' <a href="%s">View the rendered diagram on GitHub</a>.' % esc(link)
         return (
-            '<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site has no scripts, '
-            "so it cannot draw it.%s</figcaption>"
+            '<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site does not '
+            "draw Mermaid diagrams.%s</figcaption>"
             '<pre><code class="language-mermaid">%s</code></pre></figure>' % (note, esc(code))
         )
     cls = ' class="language-%s"' % esc(lang) if lang else ""
@@ -411,7 +411,7 @@ def render_quote(q, ctx):
         kind = m.group(1).upper()
         inner = render_blocks(q[1:], ctx)
         return (
-            '<aside class="admonition admonition-%s" role="note"><p class="admonition-title">%s</p>\n%s\n</aside>'
+            '<aside class="callout admonition-%s" role="note"><p class="admonition-title">%s</p>\n%s\n</aside>'
             % (kind.lower(), kind.capitalize(), inner)
         )
     return "<blockquote>\n%s\n</blockquote>" % render_blocks(q, ctx)

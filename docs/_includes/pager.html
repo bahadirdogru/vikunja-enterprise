@@ -1,0 +1,15 @@
+{%- comment -%} Kenar çubuğu sırasına göre önceki / sonraki sayfa. {%- endcomment -%}
+{%- assign found = false -%}{%- assign prev = nil -%}{%- assign next = nil -%}{%- assign last = nil -%}
+{%- for sec in site.data.nav -%}
+  {%- for i in sec.items -%}
+    {%- if found and next == nil -%}{%- assign next = i -%}{%- endif -%}
+    {%- if i.url == page.url -%}{%- assign found = true -%}{%- assign prev = last -%}{%- endif -%}
+    {%- assign last = i -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- if found %}
+<nav class="pager" aria-label="{{ site.ui.pager | default: 'Sayfa geçişi' }}">
+  {%- if prev %}<a class="prev" href="{{ prev.url }}"><span>← {{ site.ui.prev | default: 'Önceki' }}</span>{{ prev.title }}</a>{% endif %}
+  {%- if next %}<a class="next" href="{{ next.url }}"><span>{{ site.ui.next | default: 'Sonraki' }} →</span>{{ next.title }}</a>{% endif %}
+</nav>
+{%- endif %}

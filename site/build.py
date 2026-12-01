@@ -5,12 +5,15 @@
     python3 site/build.py --check    verify that docs/ is up to date, write nothing
 
 The Markdown documents of the repository are the source of truth. This script
-renders them into HTML with the shared layout and fails on any broken internal
-link or anchor. See site/README.md.
+renders them into HTML pages with Jekyll front matter, writes the site settings
+and the sidebar, and fails on any broken internal link or anchor. GitHub Pages
+runs Jekyll on docs/ and wraps each page in the layouts of the shared theme
+(docs/_layouts, docs/_includes). See site/README.md.
 """
 
 import argparse
 import html
+import json
 import os
 import posixpath
 import re
@@ -28,13 +31,17 @@ PAGES_DIR = os.path.join(HERE, "pages")
 SITE = "https://vikunja.bahadirdogru.com"
 REPO = "https://github.com/bahadirdogru/vikunja-enterprise"
 UPSTREAM = "https://github.com/go-vikunja/vikunja"
-AUTHOR = "Bahadır Doğru"
-AUTHOR_SITE = "https://bahadirdogru.com"
 CSP = (
-    "default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; "
+    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; "
     "object-src 'none'; base-uri 'none'; form-action 'none'"
 )
 TAGLINE = "Custom fields, workflows and approvals, automation, dashboards and forms on top of Vikunja."
+# The theme cuts meta descriptions after this many characters.
+DESC_MAX = 200
+# Ids the shared theme uses itself; a heading must not take one of them.
+THEME_IDS = ("main", "sidebar", "q", "results", "table-filter")
+# Groups whose sidebar entries use the short label of a page.
+SHORT_LABEL_GROUPS = ("Modules", "Design history")
 
 
 class BuildError(Exception):
@@ -53,7 +60,6 @@ class Page:
         self.desc = desc
         self.parts = parts  # [("file", path, skip)] | [("include", path, heading, mode)]
         self.kind = kind  # doc | landing
-        self.headings = []  # filled while rendering
         self.h1 = title
         self.edit_path = None
 
@@ -141,8 +147,8 @@ PAGES = [
 
 LANDING = Page(
     "index.html", "vikunja-enterprise: an independent community fork of Vikunja", None,
-    "vikunja-enterprise is an independent community fork of Vikunja, the self-hosted to-do and project app, adding "
-    "custom fields, workflows and approvals, automation, dashboards and forms. Not an official Vikunja product.",
+    "An independent community fork of Vikunja, the self-hosted to-do and project app, adding custom fields, "
+    "workflows, approvals, automation, dashboards and forms. Not an official Vikunja product.",
     [], kind="landing")
 
 # Repository paths that stand for a page. README.md is the landing page; the
@@ -153,7 +159,7 @@ HOME_ALIASES = {
     "docs/enterprise": "enterprise/index.html",
 }
 
-# Top navigation (desktop) and the footer
+# Top navigation (desktop)
 TOP_NAV = [
     ("modules/index.html", "Modules"),
     ("getting-started.html", "Get started"),
@@ -182,8 +188,89 @@ def rel(from_out, to_out):
     return r
 
 
+def site_path(out):
+    """The URL path Jekyll gives a page: an index.html stands for its directory."""
+    return "/" + (out[: -len("index.html")] if posixpath.basename(out) == "index.html" else out)
+
+
 def page_url(out):
-    return SITE + "/" + ("" if out == "index.html" else out)
+    return SITE + site_path(out)
+
+
+def liquid_safe(text):
+    """Pages with front matter go through Liquid, which would silently drop
+    `{{ ... }}` and `{% ... %}`. Write such braces as character references."""
+    return re.sub(r"\{(?=[{%])", "&#123;", text)
+
+
+def quoted(value):
+    """A value as YAML; JSON strings and booleans are valid YAML."""
+    return json.dumps(value, ensure_ascii=False)
+
+
+def jekyll_page(meta, body):
+    front = "".join("%s: %s\n" % (k, quoted(v)) for k, v in meta.items())
+    return "---\n%s---\n%s\n" % (front, liquid_safe(body))
+
+
+def nav_label(page):
+    return page.nav if page.group in SHORT_LABEL_GROUPS else page.title
+
+
+def site_config():
+    """docs/_config.yml: the settings the shared theme reads."""
+    note = (
+        "vikunja-enterprise is an independent community fork of Vikunja. It is not affiliated with, endorsed by or "
+        "supported by the Vikunja project. Almost all of the software is their work. Licensed under "
+        "AGPL-3.0-or-later, as upstream; the <code>desktop/</code> directory is GPL-3.0-or-later. This site has no "
+        "cookies or trackers and loads nothing from other servers; its scripts handle only search, the theme, "
+        'menus, the page outline and copy buttons. <a href="%(repo)s/issues">Issues</a>. Upstream Vikunja: '
+        '<a href="%(up)s">source code</a>, <a href="https://vikunja.io/docs/">documentation</a>, '
+        '<a href="https://vikunja.io/support/">support upstream</a>.'
+    ) % {"repo": REPO, "up": UPSTREAM}
+    ui = [
+        ("search", "Search the documentation  ( / )"), ("search_label", "Search"), ("empty", "No results."),
+        ("copy", "Copy"), ("copied", "Copied"), ("skip", "Skip to content"), ("menu", "Menu"),
+        ("theme", "Toggle theme"), ("projects", "Projects"), ("main_nav", "Main"), ("toc", "On this page"),
+        ("edit", "Source of this page on GitHub"), ("pager", "Pages"), ("prev", "Previous"), ("next", "Next"),
+    ]
+    lines = [
+        "# Generated by site/build.py; do not edit.",
+        "title: vikunja-enterprise",
+        "short_title: vikunja-enterprise",
+        "description: " + quoted(TAGLINE),
+        "url: " + SITE,
+        'baseurl: ""',
+        "lang: en",
+        "key: vikunja",
+        "hue: 295",
+        "repo: " + REPO,
+        "copyright: '© 2018-present Vikunja and contributors'",
+        "license_name: AGPL-3.0-or-later",
+        "license_url: %s/blob/main/LICENSE" % REPO,
+        "footer_note: " + quoted(note),
+        "favicon: /assets/favicon.svg",
+        "og_image: /assets/og.png",
+        "apple_touch_icon: /assets/apple-touch-icon.png",
+        "manifest: /site.webmanifest",
+        "csp: " + quoted(CSP),
+        "extra_css:",
+        "  - /assets/css/site.css",
+        "nav:",
+    ]
+    lines += ["  - { title: %s, url: %s }" % (quoted(label), quoted(site_path(out))) for out, label in TOP_NAV]
+    lines.append("ui:")
+    lines += ["  %s: %s" % (k, quoted(v)) for k, v in ui]
+    lines += [
+        "",
+        "# The Markdown documents below docs/ are sources of generated pages. They are",
+        "# published unchanged as plain files and must not be rendered over those pages.",
+        "optional_front_matter: { enabled: false }",
+        "readme_index: { enabled: false }",
+        "titles_from_headings: { enabled: false }",
+        "relative_links: { enabled: false }",
+    ]
+    return "\n".join(lines) + "\n"
 
 
 class Builder:
@@ -306,7 +393,6 @@ class Builder:
     def render_page_body(self, page):
         ctxs = {}
         chunks = []
-        page.headings = []
         h1 = None
         for k, part in enumerate(page.parts):
             if part[0] == "file":
@@ -347,236 +433,37 @@ class Builder:
                 chunks.append(mdsite.render_blocks(ls, ctx, line0=line0))
                 if part[0] == "include":
                     ctx.level_shift = 0
-                for lvl, text, hid in ctx.headings[n0:]:
-                    page.headings.append((lvl, text, hid))
+                for _, _, hid in ctx.headings[n0:]:
                     key = (src, hid)
                     if self.pass_no == 1:
                         self.registry[key] = page.out
         body = "\n".join(chunks)
         return body, h1
 
-    # -------------------------------------------------- layout
-    def head(self, page, prefix, root_abs=False):
-        title = page.title if page.kind == "landing" else "%s - vikunja-enterprise" % page.title
-        pre = "/" if root_abs else prefix
-        css = ["assets/site.css", "assets/landing.css" if page.kind == "landing" else "assets/docs.css"]
-        if page.out == "404.html":
-            css = ["assets/site.css"]
-        canonical = page_url(page.out)
-        lines = [
-            "<!DOCTYPE html>",
-            '<html lang="en">',
-            "<head>",
-            '<meta charset="utf-8">',
-            '<meta name="viewport" content="width=device-width, initial-scale=1">',
-            '<meta http-equiv="Content-Security-Policy" content="%s">' % CSP,
-            "<title>%s</title>" % html.escape(title),
-            '<meta name="description" content="%s">' % html.escape(page.desc, quote=True),
-            '<meta name="author" content="%s">' % html.escape(AUTHOR, quote=True),
-        ]
-        if page.out == "404.html":
-            lines.append('<meta name="robots" content="noindex">')
-        else:
-            lines.append('<link rel="canonical" href="%s">' % canonical)
-        lines += [
-            '<meta name="color-scheme" content="light dark">',
-            '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">',
-            '<meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)">',
-            '<link rel="icon" href="%sassets/favicon.svg" type="image/svg+xml">' % pre,
-            '<link rel="icon" href="%sassets/favicon-32.png" type="image/png" sizes="32x32">' % pre,
-            '<link rel="apple-touch-icon" href="%sassets/apple-touch-icon.png">' % pre,
-            '<link rel="manifest" href="%ssite.webmanifest">' % pre,
-        ]
-        lines += ['<link rel="stylesheet" href="%s%s">' % (pre, c) for c in css]
-        if page.out != "404.html":
-            og_title = html.escape(title, quote=True)
-            lines += [
-                '<meta property="og:type" content="website">',
-                '<meta property="og:site_name" content="vikunja-enterprise">',
-                '<meta property="og:title" content="%s">' % og_title,
-                '<meta property="og:description" content="%s">' % html.escape(page.desc, quote=True),
-                '<meta property="og:url" content="%s">' % canonical,
-                '<meta property="og:image" content="%s/assets/og.png">' % SITE,
-                '<meta property="og:image:width" content="1200">',
-                '<meta property="og:image:height" content="630">',
-                '<meta property="og:image:alt" content="vikunja-enterprise, an independent community fork of Vikunja">',
-                '<meta name="twitter:card" content="summary_large_image">',
-                '<meta name="twitter:title" content="%s">' % og_title,
-                '<meta name="twitter:description" content="%s">' % html.escape(page.desc, quote=True),
-                '<meta name="twitter:image" content="%s/assets/og.png">' % SITE,
-            ]
-        lines.append("</head>")
-        return "\n".join(lines)
-
-    def header(self, page, prefix, root_abs=False):
-        pre = "/" if root_abs else prefix
-
-        def href(out):
-            return (pre + out) if root_abs else rel(page.out, out) if not out.endswith("/") else out
-
-        def link(out, label, extra=""):
-            cur = ' aria-current="page"' if out == page.out else ""
-            return '<li><a href="%s"%s%s>%s</a></li>' % (href(out), cur, extra, html.escape(label))
-
-        top = "\n".join(link(o, l) for o, l in TOP_NAV)
-        groups = []
-        for g in GROUPS:
-            items = [p for p in self.pages if p.group == g]
-            lis = "\n".join(link(p.out, p.nav if g in ("Modules", "Design history") else p.title) for p in items)
-            groups.append('<div class="menu-group"><p class="menu-title">%s</p><ul>\n%s\n</ul></div>' % (g, lis))
-        logo_href = href("index.html") if not root_abs else "/"
-        return """<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="%(logo_href)s" aria-label="vikunja-enterprise home"><img src="%(pre)sassets/favicon.svg" alt="" width="30" height="30">vikunja-enterprise</a>
-    <nav class="top-nav" aria-label="Main">
-      <ul>
-%(top)s
-        <li><a class="gh" href="%(repo)s">GitHub</a></li>
-      </ul>
-    </nav>
-    <details class="menu">
-      <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
-      <nav class="menu-panel" aria-label="Site">
-        <div class="menu-group"><p class="menu-title">Site</p><ul>
-%(home)s
-        <li><a href="%(repo)s">GitHub repository</a></li>
-        </ul></div>
-%(groups)s
-      </nav>
-    </details>
-  </div>
-</header>""" % {
-            "logo_href": logo_href, "pre": pre, "top": top, "repo": REPO, "groups": "\n".join(groups),
-            "home": link("index.html", "Home"),
-        }
-
-    def footer(self, page, prefix, root_abs=False):
-        def href(out):
-            return ("/" + out) if root_abs else rel(page.out, out)
-
-        def li(out, label):
-            return '<li><a href="%s">%s</a></li>' % (href(out), label)
-
-        return """<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-about">
-      <p><strong>vikunja-enterprise</strong> is an independent community fork of Vikunja. It is not affiliated with, endorsed by or supported by the Vikunja project. Almost all of the software is their work.</p>
-      <p>Licensed under AGPL-3.0-or-later, as upstream. This site has no scripts, cookies or trackers.</p>
-    </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <div><p class="footer-title">Project</p><ul>
-        %(a)s
-        %(b)s
-        %(c)s
-        %(d)s
-      </ul></div>
-      <div><p class="footer-title">Reference</p><ul>
-        %(e)s
-        %(f)s
-        %(g)s
-        %(h)s
-      </ul></div>
-      <div><p class="footer-title">Community</p><ul>
-        <li><a href="%(repo)s">Repository</a></li>
-        <li><a href="%(repo)s/issues">Issues</a></li>
-        %(i)s
-        %(j)s
-      </ul></div>
-      <div><p class="footer-title">Upstream Vikunja</p><ul>
-        <li><a href="%(up)s">Source code</a></li>
-        <li><a href="https://vikunja.io/docs/">Documentation</a></li>
-        <li><a href="https://vikunja.io/support/">Support upstream</a></li>
-      </ul></div>
-    </nav>
-    <p class="footer-by">A project by <a class="by-link" href="%(author_site)s" rel="author">%(author)s<span class="by-domain">bahadirdogru.com</span></a></p>
-  </div>
-</footer>""" % {
-            "a": li("index.html", "Home"), "b": li("getting-started.html", "Get started"),
-            "c": li("roadmap.html", "Roadmap and status"), "d": li("upstream.html", "Relationship to upstream"),
-            "e": li("modules/index.html", "Modules"), "f": li("api.html", "API"),
-            "g": li("architecture.html", "Architecture"), "h": li("configuration.html", "Configuration"),
-            "i": li("security.html", "Security"), "j": li("contributing.html", "Contributing")
-            + "\n        " + li("license.html", "License"),
-            "repo": REPO, "up": UPSTREAM, "author": html.escape(AUTHOR), "author_site": AUTHOR_SITE,
-        }
-
-    def sidebar(self, page):
-        parts = []
-        for g in GROUPS:
-            items = [p for p in self.pages if p.group == g]
-            lis = []
-            for p in items:
-                cur = ' aria-current="page"' if p.out == page.out else ""
-                label = p.nav if g in ("Modules", "Design history") else p.title
-                lis.append('<li><a href="%s"%s>%s</a></li>' % (rel(page.out, p.out), cur, html.escape(label)))
-            parts.append('<p class="side-title">%s</p><ul>\n%s\n</ul>' % (g, "\n".join(lis)))
-        return '<nav class="sidebar" aria-label="Documentation">\n%s\n</nav>' % "\n".join(parts)
-
-    @staticmethod
-    def toc(page, cls):
-        items = [h for h in page.headings if h[0] in (2, 3)]
-        if sum(1 for h in items if h[0] == 2) < 2:
-            return ""
-        lis = []
-        for lvl, text, hid in items:
-            lis.append('<li class="toc-%d"><a href="#%s">%s</a></li>' % (lvl, hid, html.escape(text)))
-        ul = "<ul>\n%s\n</ul>" % "\n".join(lis)
-        if cls == "inline":
-            return '<details class="toc-inline"><summary>On this page</summary>\n<nav aria-label="On this page">%s</nav></details>' % ul
-        return '<nav class="toc-aside" aria-label="On this page"><p class="side-title">On this page</p>%s</nav>' % ul
-
+    # -------------------------------------------------- pages
     def doc_page(self, page):
         body, h1 = self.render_page_body(page)
         page.h1 = h1 or page.title
-        order = self.pages
-        idx = order.index(page)
-        prev_p = order[idx - 1] if idx > 0 else None
-        next_p = order[idx + 1] if idx + 1 < len(order) else None
-        crumbs = ['<li><a href="%s">Home</a></li>' % rel(page.out, "index.html")]
-        crumbs.append("<li>%s</li>" % html.escape(page.group))
-        crumbs.append('<li aria-current="page">%s</li>' % html.escape(page.title))
-        pager = []
-        if prev_p:
-            pager.append('<a class="prev" href="%s" rel="prev"><span>Previous</span>%s</a>' % (rel(page.out, prev_p.out), html.escape(prev_p.title)))
-        if next_p:
-            pager.append('<a class="next" href="%s" rel="next"><span>Next</span>%s</a>' % (rel(page.out, next_p.out), html.escape(next_p.title)))
-        edit = ""
+        meta = {"layout": "docs", "title": page.title, "description": page.desc}
         if page.edit_path:
-            edit = '<p class="edit"><a href="%s/blob/main/%s">Source of this page on GitHub</a></p>' % (REPO, page.edit_path)
-        prefix = "../" * page.out.count("/")
-        return "\n".join([
-            self.head(page, prefix),
-            '<body class="docs">',
-            self.header(page, prefix),
-            '<div class="docs-layout">',
-            self.sidebar(page),
-            '<main id="main" class="doc">',
-            '<nav class="crumbs" aria-label="Breadcrumb"><ol>%s</ol></nav>' % "".join(crumbs),
-            "<h1>%s</h1>" % mdsite.inline(page.h1, mdsite.Context("", lambda *a, **k: "#")),
-            self.toc(page, "inline"),
-            '<div class="prose">',
-            body,
-            "</div>",
-            edit,
-            '<nav class="pager" aria-label="Pages">%s</nav>' % "".join(pager),
-            "</main>",
-            self.toc(page, "aside"),
-            "</div>",
-            self.footer(page, prefix),
-            "</body>",
-            "</html>",
-            "",
+            meta["edit_url"] = "%s/blob/main/%s" % (REPO, page.edit_path)
+        crumbs = ' <span aria-hidden="true">/</span> '.join([
+            '<a href="/">Home</a>',
+            html.escape(page.group),
+            '<b aria-current="page">%s</b>' % html.escape(page.title),
         ])
+        return jekyll_page(meta, "\n".join([
+            '<nav class="crumbs" aria-label="Breadcrumb">%s</nav>' % crumbs,
+            "<h1>%s</h1>" % mdsite.inline(page.h1, mdsite.Context("", lambda *a, **k: "#")),
+            body,
+        ]))
 
     def landing_page(self):
         page = LANDING
         frag = read("site/pages/landing.html")
         frag = self.fix_fragment_links(page, frag, "site/pages/landing.html")
-        return "\n".join([
-            self.head(page, ""), "<body>", self.header(page, ""), '<main id="main">', frag, "</main>",
-            self.footer(page, ""), "</body>", "</html>", "",
-        ])
+        meta = {"layout": "landing", "title": page.title, "head_title": page.title, "description": page.desc}
+        return jekyll_page(meta, frag.rstrip("\n"))
 
     def fix_fragment_links(self, page, frag, src):
         """Hand-written HTML fragments use `@out/path.html` for page links; a
@@ -591,21 +478,32 @@ class Builder:
         return re.sub(r'href="@([^"#]+)(#[^"]*)?"', sub, frag)
 
     def not_found_page(self):
-        page = Page("404.html", "Page not found", None,
-                    "This page does not exist. vikunja-enterprise is an independent community fork of Vikunja.", [])
-        body = """<main class="wrap lost" id="main">
+        meta = {
+            "layout": "landing", "title": "Page not found",
+            "description": "This page does not exist. vikunja-enterprise is an independent community fork of Vikunja.",
+            "permalink": "/404.html", "search": False,
+        }
+        # GitHub Pages serves this page for any missing address, so its links start at the root.
+        return jekyll_page(meta, """<section class="hero lost">
   <p class="eyebrow">404</p>
   <h1>Nothing here.</h1>
-  <p>This page does not exist. It may have moved when the site grew from one page to a documentation site.</p>
-  <div class="actions"><a class="btn btn-primary" href="/">Back to the home page</a><a class="btn btn-ghost" href="/modules/index.html">Browse the modules</a><a class="btn btn-ghost" href="/getting-started.html">Get started</a></div>
-  <p class="note">vikunja-enterprise is an independent community fork, not affiliated with the Vikunja project.</p>
-</main>"""
-        return "\n".join([
-            self.head(page, "", root_abs=True), "<body>", self.header(page, "", root_abs=True), body,
-            self.footer(page, "", root_abs=True), "</body>", "</html>", "",
-        ])
+  <p class="lede">This page does not exist. It may have moved when the site grew from one page to a documentation site.</p>
+  <div class="actions"><a class="btn" href="/">Back to the home page</a><a class="btn btn-outline" href="/modules/">Browse the modules</a><a class="btn btn-outline" href="/getting-started.html">Get started</a></div>
+  <p class="fine">vikunja-enterprise is an independent community fork, not affiliated with the Vikunja project.</p>
+</section>""")
 
     # -------------------------------------------------- output
+    def sidebar_data(self):
+        """docs/_data/nav.yml: the sidebar and the previous/next order."""
+        lines = ["# Generated by site/build.py from PAGES; do not edit."]
+        for g in GROUPS:
+            lines += ["- title: " + quoted(g), "  collapsed: false", "  items:"]
+            lines += [
+                "    - { title: %s, url: %s }" % (quoted(nav_label(p)), quoted(site_path(p.out)))
+                for p in self.pages if p.group == g
+            ]
+        return "\n".join(lines) + "\n"
+
     def sitemap(self):
         urls = [LANDING] + [p for p in self.pages]
         rows = "\n".join("  <url><loc>%s</loc></url>" % page_url(p.out) for p in urls)
@@ -621,6 +519,8 @@ class Builder:
                 self.out_files[p.out] = self.doc_page(p).encode("utf-8")
             self.out_files[LANDING.out] = self.landing_page().encode("utf-8")
             self.out_files["404.html"] = self.not_found_page().encode("utf-8")
+            self.out_files["_config.yml"] = site_config().encode("utf-8")
+            self.out_files["_data/nav.yml"] = self.sidebar_data().encode("utf-8")
             self.out_files["sitemap.xml"] = self.sitemap().encode("utf-8")
             self.out_files["robots.txt"] = ("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE).encode("utf-8")
             self.out_files["site.webmanifest"] = MANIFEST.encode("utf-8")
@@ -693,57 +593,55 @@ MANIFEST = """{
 
 
 class PageScan(HTMLParser):
-    """Collect what the checks need from one generated HTML file."""
+    """Collect what the checks need from the body of one generated page."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.res, self.problems = set(), [], [], []
-        self.headings, self.csp, self.title, self._in_title = [], False, "", False
-        self.desc = self.canonical = self.og_image = False
+        self.headings = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if "id" in a:
             if a["id"] in self.ids:
                 self.problems.append("duplicate id %s" % a["id"])
+            if a["id"] in THEME_IDS:
+                self.problems.append("id %s is used by the theme" % a["id"])
             self.ids.add(a["id"])
         if "style" in a:
             self.problems.append("style attribute on <%s>" % tag)
         for k in a:
             if k.startswith("on"):
                 self.problems.append("event handler attribute %s on <%s>" % (k, tag))
-        if tag in ("script", "style", "iframe", "object", "embed", "form"):
+        if tag in ("script", "style", "iframe", "object", "embed", "form", "link", "meta"):
             self.problems.append("<%s> element" % tag)
         if tag == "a" and "href" in a:
             self.links.append(a["href"])
-        if tag == "img":
-            if "alt" not in a:
-                self.problems.append("img without alt: %s" % a.get("src"))
-            self.res.append(a.get("src", ""))
-        if tag == "link" and "href" in a:
-            self.res.append(a["href"])
-            if a.get("rel") == "canonical":
-                self.canonical = True
-                self.res.pop()
-        if tag == "meta":
-            if a.get("http-equiv") == "Content-Security-Policy":
-                self.csp = a.get("content") == CSP
-            if a.get("name") == "description" and a.get("content"):
-                self.desc = True
-            if a.get("property") == "og:image":
-                self.og_image = True
+        if tag == "img" and "alt" not in a:
+            self.problems.append("img without alt: %s" % a.get("src"))
+        if tag in ("img", "source", "video", "audio") and "src" in a:
+            self.res.append(a["src"])
         if re.fullmatch(r"h[1-6]", tag):
             self.headings.append(int(tag[1]))
-        if tag == "title":
-            self._in_title = True
 
-    def handle_endtag(self, tag):
-        if tag == "title":
-            self._in_title = False
 
-    def handle_data(self, data):
-        if self._in_title:
-            self.title += data
+def split_page(text):
+    """(front matter values, body) of a generated page."""
+    m = re.match(r"---\n(.*?\n)---\n(.*)\Z", text, re.S)
+    if not m:
+        return None, text
+    meta = {}
+    for line in m.group(1).splitlines():
+        key, _, value = line.partition(": ")
+        meta[key] = json.loads(value)
+    return meta, m.group(2)
+
+
+# Files of docs/ that the layouts and the settings point at (not generated).
+THEME_FILES = (
+    "_layouts/default.html", "assets/favicon.svg", "assets/og.png", "assets/css/theme.css", "assets/css/site.css",
+    "assets/js/theme.js", "assets/js/theme-init.js", "search.json",
+)
 
 
 def verify(files, root_for_assets=DOCS):
@@ -755,22 +653,30 @@ def verify(files, root_for_assets=DOCS):
     def asset_exists(path):
         return path in files or os.path.isfile(os.path.join(root_for_assets, path))
 
+    for res in THEME_FILES:
+        stats["resources"] += 1
+        if not asset_exists(res):
+            problems.append("missing theme file docs/%s" % res)
     html_files = [p for p in files if p.endswith(".html")]
     for out in html_files:
+        meta, body = split_page(files[out].decode("utf-8"))
         scan = PageScan()
-        scan.feed(files[out].decode("utf-8"))
+        scan.feed(body)
         scans[out] = scan
         stats["pages"] += 1
         for pr in scan.problems:
             problems.append("%s: %s" % (out, pr))
-        if not scan.csp:
-            problems.append("%s: missing or changed Content-Security-Policy" % out)
-        if not scan.title.strip():
+        if meta is None:
+            problems.append("%s: no front matter" % out)
+            continue
+        if not asset_exists("_layouts/%s.html" % meta.get("layout")):
+            problems.append("%s: missing layout %s" % (out, meta.get("layout")))
+        if not meta.get("title", "").strip():
             problems.append("%s: empty title" % out)
-        if not scan.desc:
-            problems.append("%s: no meta description" % out)
-        if out != "404.html" and not (scan.canonical and scan.og_image):
-            problems.append("%s: missing canonical or og:image" % out)
+        if not 0 < len(meta.get("description", "")) <= DESC_MAX:
+            problems.append("%s: description is empty or longer than %d characters" % (out, DESC_MAX))
+        if re.search(r"\{\{|\{%", body):
+            problems.append("%s: unescaped Liquid braces" % out)
         if scan.headings.count(1) != 1:
             problems.append("%s: %d h1 elements" % (out, scan.headings.count(1)))
         prev = 0
@@ -785,7 +691,7 @@ def verify(files, root_for_assets=DOCS):
             if re.match(r"^(https?:)?//|^data:", res):
                 problems.append("%s: external or data resource %s" % (out, res))
                 continue
-            target = posixpath.normpath(posixpath.join("/" if res.startswith("/") else base, res.lstrip("/"))) if not res.startswith("/") else res.lstrip("/")
+            target = res.lstrip("/") if res.startswith("/") else posixpath.normpath(posixpath.join(base, res))
             if not asset_exists(target):
                 problems.append("%s: missing resource %s" % (out, res))
         for href in scan.links:
@@ -800,8 +706,8 @@ def verify(files, root_for_assets=DOCS):
                 target = path.lstrip("/") or "index.html"
             else:
                 target = posixpath.normpath(posixpath.join(base, path))
-            if target.endswith("/"):
-                target += "index.html"
+            if path.endswith("/") and path != "/":
+                target = target.rstrip("/") + "/index.html"
             if target not in files and not os.path.isfile(os.path.join(root_for_assets, target)):
                 problems.append("%s: broken link %s" % (out, href))
                 continue
@@ -823,7 +729,8 @@ def collect_disk(root):
 
 GENERATED_ROOTS = ("index.html", "404.html", "getting-started.html", "configuration.html", "api.html",
                    "architecture.html", "design.html", "roadmap.html", "upstream.html", "security.html",
-                   "contributing.html", "license.html", "sitemap.xml", "robots.txt", "site.webmanifest")
+                   "contributing.html", "license.html", "sitemap.xml", "robots.txt", "site.webmanifest",
+                   "_config.yml", "_data/nav.yml")
 
 
 def main():
@@ -846,7 +753,12 @@ def main():
         stale = []
         for out, data in b.out_files.items():
             path = os.path.join(DOCS, out)
-            if not os.path.isfile(path) or open(path, "rb").read() != data:
+            if not os.path.isfile(path):
+                stale.append(out)
+                continue
+            with open(path, "rb") as f:
+                current = f.read()
+            if current.replace(b"\r\n", b"\n") != data.replace(b"\r\n", b"\n"):
                 stale.append(out)
         if stale:
             print("docs/ is out of date, run: python3 site/build.py\n  " + "\n  ".join(stale), file=sys.stderr)

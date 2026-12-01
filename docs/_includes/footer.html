@@ -1,0 +1,20 @@
+{%- assign lang = site.lang | default: 'tr' -%}
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-title">{% if lang == 'tr' %}Diğer projeler{% else %}More projects{% endif %}</p>
+    <ul class="family">
+      <li><a href="https://bahadirdogru.com/"><strong>bahadirdogru.com</strong><span>{% if lang == 'tr' %}Tüm projeler ve yazılar{% else %}All projects and writing{% endif %}</span></a></li>
+      {%- for s in site.data.family %}
+      {%- unless s.key == site.key %}
+      <li><a href="{{ s.url }}"><strong>{{ s.name }}</strong><span>{{ s[lang] }}</span></a></li>
+      {%- endunless %}
+      {%- endfor %}
+    </ul>
+    <div class="footer-in">
+      <p>{% if site.copyright %}{{ site.copyright }}{% else %}© {{ site.time | date: "%Y" }} <a href="https://bahadirdogru.com/" rel="author">Bahadır Doğru</a>{% endif %}{% if site.license_name %} · <a href="{{ site.license_url }}">{{ site.license_name }}</a>{% endif %}</p>
+      {%- if site.footer_note %}
+      <p class="footer-note">{{ site.footer_note }}</p>
+      {%- endif %}
+    </div>
+  </div>
+</footer>

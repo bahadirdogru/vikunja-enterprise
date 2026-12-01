@@ -1,146 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Roadmap and status - vikunja-enterprise</title>
-<meta name="description" content="What is done, what has been tested on which database, and what is still open.">
-<meta name="author" content="Bahadır Doğru">
-<link rel="canonical" href="https://vikunja.bahadirdogru.com/roadmap.html">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/docs.css">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="vikunja-enterprise">
-<meta property="og:title" content="Roadmap and status - vikunja-enterprise">
-<meta property="og:description" content="What is done, what has been tested on which database, and what is still open.">
-<meta property="og:url" content="https://vikunja.bahadirdogru.com/roadmap.html">
-<meta property="og:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="vikunja-enterprise, an independent community fork of Vikunja">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roadmap and status - vikunja-enterprise">
-<meta name="twitter:description" content="What is done, what has been tested on which database, and what is still open.">
-<meta name="twitter:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-</head>
-<body class="docs">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="vikunja-enterprise home"><img src="assets/favicon.svg" alt="" width="30" height="30">vikunja-enterprise</a>
-    <nav class="top-nav" aria-label="Main">
-      <ul>
-<li><a href="modules/index.html">Modules</a></li>
-<li><a href="getting-started.html">Get started</a></li>
-<li><a href="api.html">API</a></li>
-<li><a href="architecture.html">Architecture</a></li>
-<li><a href="roadmap.html" aria-current="page">Roadmap</a></li>
-<li><a href="upstream.html">Upstream</a></li>
-        <li><a class="gh" href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub</a></li>
-      </ul>
-    </nav>
-    <details class="menu">
-      <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
-      <nav class="menu-panel" aria-label="Site">
-        <div class="menu-group"><p class="menu-title">Site</p><ul>
-<li><a href="index.html">Home</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub repository</a></li>
-        </ul></div>
-<div class="menu-group"><p class="menu-title">Start</p><ul>
-<li><a href="getting-started.html">Getting started</a></li>
-<li><a href="configuration.html">Configuration</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Modules</p><ul>
-<li><a href="modules/index.html">Overview</a></li>
-<li><a href="modules/custom-fields.html">Custom fields</a></li>
-<li><a href="modules/workflows.html">Workflows</a></li>
-<li><a href="modules/approvals.html">Approvals</a></li>
-<li><a href="modules/automation.html">Automation</a></li>
-<li><a href="modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="modules/forms.html">Forms</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Reference</p><ul>
-<li><a href="api.html">API reference</a></li>
-<li><a href="architecture.html">Architecture</a></li>
-<li><a href="design.html">Design</a></li>
-<li><a href="roadmap.html" aria-current="page">Roadmap and status</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Project</p><ul>
-<li><a href="upstream.html">Relationship to upstream</a></li>
-<li><a href="security.html">Security</a></li>
-<li><a href="contributing.html">Contributing</a></li>
-<li><a href="license.html">License</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Design history</p><ul>
-<li><a href="enterprise/index.html">Overview</a></li>
-<li><a href="enterprise/custom-fields.html">Custom fields design</a></li>
-<li><a href="enterprise/workflow.html">Workflow design</a></li>
-<li><a href="enterprise/forms-approvals.html">Forms and approvals design</a></li>
-<li><a href="enterprise/automation.html">Automation design</a></li>
-<li><a href="enterprise/dashboards.html">Dashboards design</a></li>
-</ul></div>
-      </nav>
-    </details>
-  </div>
-</header>
-<div class="docs-layout">
-<nav class="sidebar" aria-label="Documentation">
-<p class="side-title">Start</p><ul>
-<li><a href="getting-started.html">Getting started</a></li>
-<li><a href="configuration.html">Configuration</a></li>
-</ul>
-<p class="side-title">Modules</p><ul>
-<li><a href="modules/index.html">Overview</a></li>
-<li><a href="modules/custom-fields.html">Custom fields</a></li>
-<li><a href="modules/workflows.html">Workflows</a></li>
-<li><a href="modules/approvals.html">Approvals</a></li>
-<li><a href="modules/automation.html">Automation</a></li>
-<li><a href="modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="modules/forms.html">Forms</a></li>
-</ul>
-<p class="side-title">Reference</p><ul>
-<li><a href="api.html">API reference</a></li>
-<li><a href="architecture.html">Architecture</a></li>
-<li><a href="design.html">Design</a></li>
-<li><a href="roadmap.html" aria-current="page">Roadmap and status</a></li>
-</ul>
-<p class="side-title">Project</p><ul>
-<li><a href="upstream.html">Relationship to upstream</a></li>
-<li><a href="security.html">Security</a></li>
-<li><a href="contributing.html">Contributing</a></li>
-<li><a href="license.html">License</a></li>
-</ul>
-<p class="side-title">Design history</p><ul>
-<li><a href="enterprise/index.html">Overview</a></li>
-<li><a href="enterprise/custom-fields.html">Custom fields design</a></li>
-<li><a href="enterprise/workflow.html">Workflow design</a></li>
-<li><a href="enterprise/forms-approvals.html">Forms and approvals design</a></li>
-<li><a href="enterprise/automation.html">Automation design</a></li>
-<li><a href="enterprise/dashboards.html">Dashboards design</a></li>
-</ul>
-</nav>
-<main id="main" class="doc">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li>Reference</li><li aria-current="page">Roadmap and status</li></ol></nav>
+---
+layout: "docs"
+title: "Roadmap and status"
+description: "What is done, what has been tested on which database, and what is still open."
+edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/enterprise/ROADMAP.md"
+---
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Reference <span aria-hidden="true">/</span> <b aria-current="page">Roadmap and status</b></nav>
 <h1>vikunja-enterprise roadmap</h1>
-<details class="toc-inline"><summary>On this page</summary>
-<nav aria-label="On this page"><ul>
-<li class="toc-2"><a href="#principles">Principles</a></li>
-<li class="toc-2"><a href="#status">Status</a></li>
-<li class="toc-2"><a href="#log">Log</a></li>
-<li class="toc-2"><a href="#remaining">Remaining</a></li>
-</ul></nav></details>
-<div class="prose">
 <p>vikunja-enterprise is an independent, community fork of <a href="https://github.com/go-vikunja/vikunja">Vikunja</a>
 (AGPL-3.0-or-later). It is not an official Vikunja product.</p>
-<h2 id="principles">Principles <a class="anchor" href="#principles" aria-label="Link to this section: Principles">#</a></h2>
+<h2 id="principles"><a class="anchor" href="#principles" aria-label="Link to this section: Principles">#</a>Principles</h2>
 <ul>
 <li><strong>One image, one process.</strong> A single Docker image (amd64 + arm64). No Redis
 requirement, no separate worker containers. Durable background work uses a
@@ -156,7 +24,7 @@ but are not tested and not guaranteed. Decided on 2026-11-25; entries in the
 log before that date also report MySQL 8 runs, the last on that day.</li>
 <li>Organisation / multi-tenant hierarchy is deferred until there is a real need.</li>
 </ul>
-<h2 id="status">Status <a class="anchor" href="#status" aria-label="Link to this section: Status">#</a></h2>
+<h2 id="status"><a class="anchor" href="#status" aria-label="Link to this section: Status">#</a>Status</h2>
 <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">#</th><th scope="col">Milestone</th><th scope="col">Status</th></tr></thead><tbody>
 <tr><td>0a</td><td>All features enabled without a license key</td><td>Done</td></tr>
 <tr><td>0b</td><td>Multi-arch image (amd64 + arm64) published to GHCR</td><td>Done</td></tr>
@@ -183,7 +51,7 @@ log before that date also report MySQL 8 runs, the last on that day.</li>
 <tr><td>5f</td><td>Approvals: the <code>409</code> / <code>24007</code> refusal names the target status and a pending request; the UI offers &quot;Request approval&quot;</td><td>Done</td></tr>
 <tr><td>–</td><td>Organisation / tenant layer, AI features</td><td>Deferred</td></tr>
 </tbody></table></div>
-<h2 id="log">Log <a class="anchor" href="#log" aria-label="Link to this section: Log">#</a></h2>
+<h2 id="log"><a class="anchor" href="#log" aria-label="Link to this section: Log">#</a>Log</h2>
 <ul>
 <li><p>Fork created from upstream <code>main</code> (v2.8.0-187). License gate removed
 (<code>pkg/license</code>), gating tests still pass.</p></li>
@@ -949,7 +817,7 @@ as busy is retried. The build takes 70-105 ms on a file SQLite database. <code>t
 and on PostgreSQL 18 (59 packages each, on the tree before the review fixes), <code>mage lint</code> 0 issues. Not verified: <code>test:web</code>, a look in
 the browser, the CLI path and the OpenID/LDAP paths end to end, MySQL and MariaDB.</li>
 </ul>
-<h2 id="remaining">Remaining <a class="anchor" href="#remaining" aria-label="Link to this section: Remaining">#</a></h2>
+<h2 id="remaining"><a class="anchor" href="#remaining" aria-label="Link to this section: Remaining">#</a>Remaining</h2>
 <ul>
 <li>Workflow: a save that would move or change more than 20000 tasks is
 refused (21011) and there is no tool to get below the limit: no bulk status
@@ -990,51 +858,3 @@ an array-like hit a nil-pointer panic (reported as an internal error).</li>
 another connection holds the write lock (<code>_txlock=immediate</code> would change
 that for every transaction).</li>
 </ul>
-</div>
-<p class="edit"><a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/enterprise/ROADMAP.md">Source of this page on GitHub</a></p>
-<nav class="pager" aria-label="Pages"><a class="prev" href="design.html" rel="prev"><span>Previous</span>Design</a><a class="next" href="upstream.html" rel="next"><span>Next</span>Relationship to upstream</a></nav>
-</main>
-<nav class="toc-aside" aria-label="On this page"><p class="side-title">On this page</p><ul>
-<li class="toc-2"><a href="#principles">Principles</a></li>
-<li class="toc-2"><a href="#status">Status</a></li>
-<li class="toc-2"><a href="#log">Log</a></li>
-<li class="toc-2"><a href="#remaining">Remaining</a></li>
-</ul></nav>
-</div>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-about">
-      <p><strong>vikunja-enterprise</strong> is an independent community fork of Vikunja. It is not affiliated with, endorsed by or supported by the Vikunja project. Almost all of the software is their work.</p>
-      <p>Licensed under AGPL-3.0-or-later, as upstream. This site has no scripts, cookies or trackers.</p>
-    </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <div><p class="footer-title">Project</p><ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="getting-started.html">Get started</a></li>
-        <li><a href="roadmap.html">Roadmap and status</a></li>
-        <li><a href="upstream.html">Relationship to upstream</a></li>
-      </ul></div>
-      <div><p class="footer-title">Reference</p><ul>
-        <li><a href="modules/index.html">Modules</a></li>
-        <li><a href="api.html">API</a></li>
-        <li><a href="architecture.html">Architecture</a></li>
-        <li><a href="configuration.html">Configuration</a></li>
-      </ul></div>
-      <div><p class="footer-title">Community</p><ul>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">Repository</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise/issues">Issues</a></li>
-        <li><a href="security.html">Security</a></li>
-        <li><a href="contributing.html">Contributing</a></li>
-        <li><a href="license.html">License</a></li>
-      </ul></div>
-      <div><p class="footer-title">Upstream Vikunja</p><ul>
-        <li><a href="https://github.com/go-vikunja/vikunja">Source code</a></li>
-        <li><a href="https://vikunja.io/docs/">Documentation</a></li>
-        <li><a href="https://vikunja.io/support/">Support upstream</a></li>
-      </ul></div>
-    </nav>
-    <p class="footer-by">A project by <a class="by-link" href="https://bahadirdogru.com" rel="author">Bahadır Doğru<span class="by-domain">bahadirdogru.com</span></a></p>
-  </div>
-</footer>
-</body>
-</html>

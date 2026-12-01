@@ -1,166 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Automation design - vikunja-enterprise</title>
-<meta name="description" content="Design document of the automation module.">
-<meta name="author" content="Bahadır Doğru">
-<link rel="canonical" href="https://vikunja.bahadirdogru.com/enterprise/automation.html">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="vikunja-enterprise">
-<meta property="og:title" content="Automation design - vikunja-enterprise">
-<meta property="og:description" content="Design document of the automation module.">
-<meta property="og:url" content="https://vikunja.bahadirdogru.com/enterprise/automation.html">
-<meta property="og:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="vikunja-enterprise, an independent community fork of Vikunja">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Automation design - vikunja-enterprise">
-<meta name="twitter:description" content="Design document of the automation module.">
-<meta name="twitter:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-</head>
-<body class="docs">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="../index.html" aria-label="vikunja-enterprise home"><img src="../assets/favicon.svg" alt="" width="30" height="30">vikunja-enterprise</a>
-    <nav class="top-nav" aria-label="Main">
-      <ul>
-<li><a href="../modules/index.html">Modules</a></li>
-<li><a href="../getting-started.html">Get started</a></li>
-<li><a href="../api.html">API</a></li>
-<li><a href="../architecture.html">Architecture</a></li>
-<li><a href="../roadmap.html">Roadmap</a></li>
-<li><a href="../upstream.html">Upstream</a></li>
-        <li><a class="gh" href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub</a></li>
-      </ul>
-    </nav>
-    <details class="menu">
-      <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
-      <nav class="menu-panel" aria-label="Site">
-        <div class="menu-group"><p class="menu-title">Site</p><ul>
-<li><a href="../index.html">Home</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub repository</a></li>
-        </ul></div>
-<div class="menu-group"><p class="menu-title">Start</p><ul>
-<li><a href="../getting-started.html">Getting started</a></li>
-<li><a href="../configuration.html">Configuration</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Modules</p><ul>
-<li><a href="../modules/index.html">Overview</a></li>
-<li><a href="../modules/custom-fields.html">Custom fields</a></li>
-<li><a href="../modules/workflows.html">Workflows</a></li>
-<li><a href="../modules/approvals.html">Approvals</a></li>
-<li><a href="../modules/automation.html">Automation</a></li>
-<li><a href="../modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="../modules/forms.html">Forms</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Reference</p><ul>
-<li><a href="../api.html">API reference</a></li>
-<li><a href="../architecture.html">Architecture</a></li>
-<li><a href="../design.html">Design</a></li>
-<li><a href="../roadmap.html">Roadmap and status</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Project</p><ul>
-<li><a href="../upstream.html">Relationship to upstream</a></li>
-<li><a href="../security.html">Security</a></li>
-<li><a href="../contributing.html">Contributing</a></li>
-<li><a href="../license.html">License</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Design history</p><ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="custom-fields.html">Custom fields design</a></li>
-<li><a href="workflow.html">Workflow design</a></li>
-<li><a href="forms-approvals.html">Forms and approvals design</a></li>
-<li><a href="automation.html" aria-current="page">Automation design</a></li>
-<li><a href="dashboards.html">Dashboards design</a></li>
-</ul></div>
-      </nav>
-    </details>
-  </div>
-</header>
-<div class="docs-layout">
-<nav class="sidebar" aria-label="Documentation">
-<p class="side-title">Start</p><ul>
-<li><a href="../getting-started.html">Getting started</a></li>
-<li><a href="../configuration.html">Configuration</a></li>
-</ul>
-<p class="side-title">Modules</p><ul>
-<li><a href="../modules/index.html">Overview</a></li>
-<li><a href="../modules/custom-fields.html">Custom fields</a></li>
-<li><a href="../modules/workflows.html">Workflows</a></li>
-<li><a href="../modules/approvals.html">Approvals</a></li>
-<li><a href="../modules/automation.html">Automation</a></li>
-<li><a href="../modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="../modules/forms.html">Forms</a></li>
-</ul>
-<p class="side-title">Reference</p><ul>
-<li><a href="../api.html">API reference</a></li>
-<li><a href="../architecture.html">Architecture</a></li>
-<li><a href="../design.html">Design</a></li>
-<li><a href="../roadmap.html">Roadmap and status</a></li>
-</ul>
-<p class="side-title">Project</p><ul>
-<li><a href="../upstream.html">Relationship to upstream</a></li>
-<li><a href="../security.html">Security</a></li>
-<li><a href="../contributing.html">Contributing</a></li>
-<li><a href="../license.html">License</a></li>
-</ul>
-<p class="side-title">Design history</p><ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="custom-fields.html">Custom fields design</a></li>
-<li><a href="workflow.html">Workflow design</a></li>
-<li><a href="forms-approvals.html">Forms and approvals design</a></li>
-<li><a href="automation.html" aria-current="page">Automation design</a></li>
-<li><a href="dashboards.html">Dashboards design</a></li>
-</ul>
-</nav>
-<main id="main" class="doc">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Design history</li><li aria-current="page">Automation design</li></ol></nav>
+---
+layout: "docs"
+title: "Automation design"
+description: "Design document of the automation module."
+edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/enterprise/automation.md"
+---
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Design history <span aria-hidden="true">/</span> <b aria-current="page">Automation design</b></nav>
 <h1>Automation and scripting — design</h1>
-<details class="toc-inline"><summary>On this page</summary>
-<nav aria-label="On this page"><ul>
-<li class="toc-2"><a href="#goals">Goals</a></li>
-<li class="toc-2"><a href="#model">Model</a></li>
-<li class="toc-3"><a href="#automation_rules">automation_rules</a></li>
-<li class="toc-3"><a href="#automation_events-the-outbox">automation_events (the outbox)</a></li>
-<li class="toc-3"><a href="#automation_runs">automation_runs</a></li>
-<li class="toc-3"><a href="#automation_run_steps">automation_run_steps</a></li>
-<li class="toc-3"><a href="#automation_secrets-3b">automation_secrets (3b)</a></li>
-<li class="toc-3"><a href="#code-layout">Code layout</a></li>
-<li class="toc-3"><a href="#how-the-outbox-works">How the outbox works</a></li>
-<li class="toc-2"><a href="#triggers">Triggers</a></li>
-<li class="toc-2"><a href="#conditions">Conditions</a></li>
-<li class="toc-2"><a href="#actions">Actions</a></li>
-<li class="toc-2"><a href="#scripting-3b">Scripting (3b)</a></li>
-<li class="toc-3"><a href="#globals">Globals</a></li>
-<li class="toc-3"><a href="#examples">Examples</a></li>
-<li class="toc-3"><a href="#test-run-dry-run">Test run (dry run)</a></li>
-<li class="toc-3"><a href="#http-httprequest-and-httpfetch">HTTP (http.request and http.fetch)</a></li>
-<li class="toc-3"><a href="#secrets">Secrets</a></li>
-<li class="toc-3"><a href="#security-model">Security model</a></li>
-<li class="toc-2"><a href="#safety-limits">Safety limits</a></li>
-<li class="toc-2"><a href="#api-apiv2">API (/api/v2)</a></li>
-<li class="toc-3"><a href="#time-manual-and-webhook-triggers-3d">Time, manual and webhook triggers (3d)</a></li>
-<li class="toc-2"><a href="#ui">UI</a></li>
-<li class="toc-3"><a href="#ui-status-3c-3b-scripting-ui">UI status (3c, 3b scripting UI)</a></li>
-<li class="toc-3"><a href="#ui-status-3d">UI status (3d)</a></li>
-<li class="toc-2"><a href="#what-3a-and-3b-do-and-do-not-do">What 3a and 3b do and do not do</a></li>
-<li class="toc-2"><a href="#steps">Steps</a></li>
-</ul></nav></details>
-<div class="prose">
 <p>Status: <strong>3a, 3b and 3d implemented (backend and UI).</strong> 3a: outbox, workers, rules, conditions, the
 non-script actions, run history, limits, API v2, catalog, dry run. 3b: JavaScript
 script actions and script conditions, the <code>http.request</code> action, <code>http.fetch</code> in
@@ -170,7 +15,7 @@ described under &quot;UI status (3d)&quot;. 3c (UI) is implemented (see <a href=
 workflow (their events are the most useful triggers). Where this document
 describes something that is not implemented yet it says so; the section &quot;What 3a
 and 3b do and do not do&quot; lists the differences in one place.</p>
-<h2 id="goals">Goals <a class="anchor" href="#goals" aria-label="Link to this section: Goals">#</a></h2>
+<h2 id="goals"><a class="anchor" href="#goals" aria-label="Link to this section: Goals">#</a>Goals</h2>
 <ul>
 <li>Project admins describe rules as <strong>when</strong> (trigger) → <strong>if</strong> (conditions) →
 <strong>then</strong> (actions), without code, in a visual editor.</li>
@@ -184,8 +29,8 @@ claimed by exactly one worker.</li>
 <li>Delivery is <strong>at least once</strong>. Every action step is idempotent per
 (event, rule revision, step) so a retry never performs a step twice.</li>
 </ul>
-<h2 id="model">Model <a class="anchor" href="#model" aria-label="Link to this section: Model">#</a></h2>
-<h3 id="automation_rules"><code>automation_rules</code> <a class="anchor" href="#automation_rules" aria-label="Link to this section: automation_rules">#</a></h3>
+<h2 id="model"><a class="anchor" href="#model" aria-label="Link to this section: Model">#</a>Model</h2>
+<h3 id="automation_rules"><a class="anchor" href="#automation_rules" aria-label="Link to this section: automation_rules">#</a><code>automation_rules</code></h3>
 <p>id, project_id (index), title, description, enabled, revision (int, bumped on
 every change), owner_id, trigger (json), conditions (json), actions (json),
 disabled_reason, consecutive_failures, last_run_at, last_run_status,
@@ -203,7 +48,7 @@ clears the reason. Actions can never do more than the owner could do by hand.</p
 <p>Reading and writing rules and runs needs <strong>project admin</strong>: conditions,
 templates and run errors can reveal data of users who are not allowed to see the
 whole project.</p>
-<h3 id="automation_events-the-outbox"><code>automation_events</code> (the outbox) <a class="anchor" href="#automation_events-the-outbox" aria-label="Link to this section: automation_events (the outbox)">#</a></h3>
+<h3 id="automation_events-the-outbox"><a class="anchor" href="#automation_events-the-outbox" aria-label="Link to this section: automation_events (the outbox)">#</a><code>automation_events</code> (the outbox)</h3>
 <p>id, project_id (index), task_id (null), name (e.g. <code>task.status.changed</code>),
 payload (json), depth (int), origin_run_id (null), status (<code>pending</code> |
 <code>processing</code> | <code>done</code> | <code>dead</code>), attempts, run_after, locked_until,
@@ -212,7 +57,7 @@ created.</p>
 caused them (through a transactional hook in the event dispatcher), so an
 event is never lost and never exists for a rolled back change. Only events
 of projects that have at least one enabled rule are written.</p>
-<h3 id="automation_runs"><code>automation_runs</code> <a class="anchor" href="#automation_runs" aria-label="Link to this section: automation_runs">#</a></h3>
+<h3 id="automation_runs"><a class="anchor" href="#automation_runs" aria-label="Link to this section: automation_runs">#</a><code>automation_runs</code></h3>
 <p>id, rule_id (index), rule_revision, event_id, project_id (index), task_id (null),
 status (<code>running</code> | <code>success</code> | <code>failed</code> | <code>skipped</code> | <code>aborted</code>), skip_reason,
 error, depth, started, finished. Unique on (event_id, rule_id): the row is
@@ -220,13 +65,13 @@ inserted first, which makes a delivery idempotent. <code>running</code> also cov
 that waits for a retry. <code>skipped</code> is a limit (<code>max_depth</code>, <code>rate_limit</code>,
 <code>self_trigger</code>) or a condition (<code>conditions_not_met</code>, <code>task_not_found</code>);
 <code>aborted</code> means the owner may no longer run the rule.</p>
-<h3 id="automation_run_steps"><code>automation_run_steps</code> <a class="anchor" href="#automation_run_steps" aria-label="Link to this section: automation_run_steps">#</a></h3>
+<h3 id="automation_run_steps"><a class="anchor" href="#automation_run_steps" aria-label="Link to this section: automation_run_steps">#</a><code>automation_run_steps</code></h3>
 <p>id, run_id (index), position, action_type, status (<code>success</code> | <code>failed</code>), error,
 output (text, truncated to 16 KiB), duration_ms, unique (run_id, position). The
 step row of a successful step is written in the same transaction as the work of
 the step, so a step recorded as successful has been applied exactly once; a run
 that is resumed starts at the first step that is not recorded as successful.</p>
-<h3 id="automation_secrets-3b"><code>automation_secrets</code> (3b) <a class="anchor" href="#automation_secrets-3b" aria-label="Link to this section: automation_secrets (3b)">#</a></h3>
+<h3 id="automation_secrets-3b"><a class="anchor" href="#automation_secrets-3b" aria-label="Link to this section: automation_secrets (3b)">#</a><code>automation_secrets</code> (3b)</h3>
 <p>id, project_id, name (unique per project, <code>^[A-Za-z_][A-Za-z0-9_]{0,63}$</code>),
 value, created_by_id, created / updated. A secret is a named value of a project
 (a signing key, a token, a list of user ids) that rules may use without it being
@@ -235,7 +80,7 @@ run stores (see &quot;Secrets&quot; below).</p>
 <p>Old events and runs are deleted by a daily job (<code>automation.retention</code>,
 default 30 days; 0 keeps everything). Runs that are still running are never
 deleted.</p>
-<h3 id="code-layout">Code layout <a class="anchor" href="#code-layout" aria-label="Link to this section: Code layout">#</a></h3>
+<h3 id="code-layout"><a class="anchor" href="#code-layout" aria-label="Link to this section: Code layout">#</a>Code layout</h3>
 <ul>
 <li><code>pkg/automation/spec</code> - pure data: the rule document, the catalog (triggers,
 fields, operators, actions with their parameter schemas), structural validation
@@ -255,7 +100,7 @@ the <code>Host</code> interface. It knows nothing of the database.</li>
 <code>http.fetch</code> (SSRF protection, redirects, size caps, signing).</li>
 <li><code>pkg/routes/api/v2/automation.go</code> - the routes.</li>
 </ul>
-<h3 id="how-the-outbox-works">How the outbox works <a class="anchor" href="#how-the-outbox-works" aria-label="Link to this section: How the outbox works">#</a></h3>
+<h3 id="how-the-outbox-works"><a class="anchor" href="#how-the-outbox-works" aria-label="Link to this section: How the outbox works">#</a>How the outbox works</h3>
 <ul>
 <li><code>pkg/events</code> has a generic transactional hook
 (<code>RegisterTransactionalHook</code>). <code>DispatchOnCommit(s, event)</code> calls the hooks
@@ -296,7 +141,7 @@ database error, a timeout - leaves the run <code>running</code> and the event go
 <code>pending</code> with exponential backoff (10 s, 20 s, 40 s ...) until
 <code>automation.maxattempts</code>, then the event is <code>dead</code> and the run <code>failed</code>.</li>
 </ul>
-<h2 id="triggers">Triggers <a class="anchor" href="#triggers" aria-label="Link to this section: Triggers">#</a></h2>
+<h2 id="triggers"><a class="anchor" href="#triggers" aria-label="Link to this section: Triggers">#</a>Triggers</h2>
 <p>3a implements the triggers marked with <em>(3a)</em>, 3d the time, manual and external ones
 (<em>(3d)</em>). The others need events that do not exist yet (labels, relations, moving
 between projects).</p>
@@ -317,7 +162,7 @@ between projects).</p>
 <code>task.comment_added</code>, <code>task.attachment_added</code>, <code>approval.requested</code>,
 <code>approval.resolved</code> (option <code>outcome</code>: <code>any</code>, <code>approved</code>, <code>rejected</code>,
 <code>cancelled</code>). The approval triggers see the fields of the request as
-<code>event.new.*</code> and the placeholders <code>{{event.approval.id|title|outcome}}</code>; see
+<code>event.new.*</code> and the placeholders <code>&#123;{event.approval.id|title|outcome}}</code>; see
 <a href="forms-approvals.html#approvals">forms-approvals.md</a>.</p>
 <ul>
 <li><em>completed</em> and <em>reopened</em> are <code>task.updated</code> events in which the done flag
@@ -339,7 +184,7 @@ ticker, see &quot;Time, manual and webhook triggers (3d)&quot;.</li>
 <li>Label changes only produce a generic <code>task.updated</code> without old state, so
 label triggers are not offered either.</li>
 </ul>
-<h2 id="conditions">Conditions <a class="anchor" href="#conditions" aria-label="Link to this section: Conditions">#</a></h2>
+<h2 id="conditions"><a class="anchor" href="#conditions" aria-label="Link to this section: Conditions">#</a>Conditions</h2>
 <p>A tree of <code>all</code> / <code>any</code> / <code>not</code> groups over comparisons. <code>not</code> is true when none
 of its children holds. A comparison is
 <code>{field, op, value}</code> where <code>field</code> is a built-in task field, <code>status</code>,
@@ -361,7 +206,7 @@ and new value the event knows: the task fields for updates, <code>status</code> 
 with the operators of each. A condition is evaluated once, before the first
 action; a resumed run does not evaluate it again. A condition can also be a
 script that returns a boolean (3b).</p>
-<h2 id="actions">Actions <a class="anchor" href="#actions" aria-label="Link to this section: Actions">#</a></h2>
+<h2 id="actions"><a class="anchor" href="#actions" aria-label="Link to this section: Actions">#</a>Actions</h2>
 <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Kind</th><th scope="col">Actions</th></tr></thead><tbody>
 <tr><td>Task</td><td>set a field (title, description, priority, due/start/end date — absolute or relative such as <code>+3d</code> or <code>none</code>, percent done, color) <em>(3a)</em>, set a custom field <em>(3a)</em>, mark done / reopen <em>(3a)</em>, move to project <em>(3a)</em>, duplicate, delete (to trash)</td></tr>
 <tr><td>Workflow</td><td>change status (goes through the normal transition checks, as the rule owner; a transition that requires approval creates the request and the step finishes with <code>approval requested (#id)</code>) <em>(3a)</em></td></tr>
@@ -374,8 +219,8 @@ script that returns a boolean (3b).</p>
 <tr><td>Flow</td><td>stop if a condition holds <em>(3a)</em>, <code>wait</code> (delay, 1 minute to <code>automation.waitmax</code>; stored as a scheduled event, never a sleeping goroutine) <em>(3d)</em></td></tr>
 <tr><td>Script</td><td>run JavaScript: <code>script.run</code> <em>(3b)</em></td></tr>
 </tbody></table></div>
-<p>Text parameters are templates: <code>{{task.title}}</code>, <code>{{task.identifier}}</code>,
-<code>{{task.cf.12}}</code>, <code>{{event.doer.name}}</code>, <code>{{project.title}}</code> (plus <code>task.id</code>,
+<p>Text parameters are templates: <code>&#123;{task.title}}</code>, <code>&#123;{task.identifier}}</code>,
+<code>&#123;{task.cf.12}}</code>, <code>&#123;{event.doer.name}}</code>, <code>&#123;{project.title}}</code> (plus <code>task.id</code>,
 <code>task.description</code> and <code>event.doer.username</code>). It is a plain substitution, no
 logic and no code. Unknown placeholders render empty and are reported as warnings
 in the dry run and in the output of the step. Select custom fields render the
@@ -387,7 +232,7 @@ change anything (&quot;assign a user who is assigned already&quot;) succeeds wit
 output &quot;nothing to do&quot; and writes nothing, so it causes no event. Every action
 exists as a <em>plan</em> (reads, checks, resolves templates; used by the dry run) and an
 <em>apply</em> (writes); a real run is plan followed by apply in one transaction.</p>
-<h2 id="scripting-3b">Scripting (3b) <a class="anchor" href="#scripting-3b" aria-label="Link to this section: Scripting (3b)">#</a></h2>
+<h2 id="scripting-3b"><a class="anchor" href="#scripting-3b" aria-label="Link to this section: Scripting (3b)">#</a>Scripting (3b)</h2>
 <p>Scripts run in an embedded, pure-Go JavaScript interpreter
 (<a href="https://github.com/dop251/goja">goja</a>: ECMAScript 5.1 and most of ES6 - <code>let</code>,
 <code>const</code>, arrow functions, template strings, <code>for...of</code>, destructuring, <code>Map</code>, <code>Set</code>,
@@ -412,7 +257,7 @@ always get a <strong>read-only</strong> API, even in a real run, and a shorter t
 <code>vikunja.*</code> calls that change something, <code>http.fetch</code> and <code>secrets.get</code> throw
 &quot;... is not available in a condition script&quot;.</li>
 </ul>
-<h3 id="globals">Globals <a class="anchor" href="#globals" aria-label="Link to this section: Globals">#</a></h3>
+<h3 id="globals"><a class="anchor" href="#globals" aria-label="Link to this section: Globals">#</a>Globals</h3>
 <pre class="code"><code class="language-js">event      // the trigger event: {name, task_id, project_id, doer: {id, username, name}, old, new, changed, field_id}. Frozen.
 task       // the task the rule runs for, as it is when the script starts. Frozen. null for task.deleted.
            //   {id, title, description, done, priority, percent_done, due_date, start_date, end_date, done_at,
@@ -454,7 +299,7 @@ checks the built-in actions use</strong> (it literally builds the plans of
 <code>task.add_label</code>, <code>task.add_comment</code>), <strong>as the rule owner</strong>, in the transaction of
 the step. So events caused by a script carry the origin run and depth like those of
 any action: the depth limit and the self-trigger guard apply. Text passed to
-<code>vikunja.*</code> is data: <code>{{placeholders}}</code> are <strong>not</strong> replaced.</li>
+<code>vikunja.*</code> is data: <code>&#123;{placeholders}}</code> are <strong>not</strong> replaced.</li>
 <li>Errors surface as thrown <code>Error</code>s with the typed message (&quot;Forbidden&quot;, &quot;Workflow
 requirements not met ...&quot;), so they can be caught with <code>try/catch</code>. An uncaught
 error fails the step. A failing script is a failure of the rule and is not retried;
@@ -466,7 +311,7 @@ for any action.</li>
 should not be caught and ignored: on PostgreSQL the transaction of the step is
 unusable after it.</li>
 </ul>
-<h3 id="examples">Examples <a class="anchor" href="#examples" aria-label="Link to this section: Examples">#</a></h3>
+<h3 id="examples"><a class="anchor" href="#examples" aria-label="Link to this section: Examples">#</a>Examples</h3>
 <p>When the status of a subtask becomes a done status, sum a number custom field (here
 field 12, &quot;Hours&quot;) over all subtasks into the parent. Trigger <code>task.status_changed</code>
 with <code>to_category: done</code>:</p>
@@ -485,8 +330,8 @@ action does it (<code>CHAT_TOKEN</code> and <code>CHAT_SIGNING_KEY</code> are pr
 <pre class="code"><code class="language-json">{&quot;type&quot;: &quot;http.request&quot;, &quot;params&quot;: {
   &quot;url&quot;: &quot;https://chat.example.com/hooks/vikunja&quot;,
   &quot;method&quot;: &quot;POST&quot;,
-  &quot;headers&quot;: {&quot;Authorization&quot;: &quot;Bearer {{secrets.CHAT_TOKEN}}&quot;},
-  &quot;body&quot;: &quot;{\&quot;text\&quot;: \&quot;{{event.doer.name}} created {{task.identifier}}: {{task.title}}\&quot;}&quot;,
+  &quot;headers&quot;: {&quot;Authorization&quot;: &quot;Bearer &#123;{secrets.CHAT_TOKEN}}&quot;},
+  &quot;body&quot;: &quot;{\&quot;text\&quot;: \&quot;&#123;{event.doer.name}} created &#123;{task.identifier}}: &#123;{task.title}}\&quot;}&quot;,
   &quot;secret&quot;: &quot;CHAT_SIGNING_KEY&quot;
 }}</code></pre>
 <p>Assign from a list of user ids stored in the secret <code>ASSIGNEES</code> (a JSON array such as
@@ -497,7 +342,7 @@ const pick = team[task.id % team.length];
 vikunja.assignees.add(task.id, pick);
 log(&quot;assigned&quot;, pick);
 return pick;</code></pre>
-<h3 id="test-run-dry-run">Test run (dry run) <a class="anchor" href="#test-run-dry-run" aria-label="Link to this section: Test run (dry run)">#</a></h3>
+<h3 id="test-run-dry-run"><a class="anchor" href="#test-run-dry-run" aria-label="Link to this section: Test run (dry run)">#</a>Test run (dry run)</h3>
 <p><code>POST .../automations/{rule}/test</code> runs scripts with a <strong>read-only</strong> host: <code>get</code>,
 <code>find</code>, <code>fields.get</code> and <code>log</code> work against the real data; every mutating call
 (<code>update</code>, <code>create</code>, <code>comment</code>, <code>fields.set</code>, <code>status.set</code>, <code>assignees.*</code>,
@@ -512,7 +357,7 @@ one of three implementations of the same <code>Host</code> interface (<code>live
 <code>readOnlyHost</code>) and the script cannot choose; all three share the code that builds
 the changes (<code>hostBase</code>), and only <code>liveHost</code> ever applies them. A script condition
 gets the read-only host in every mode.</p>
-<h3 id="http-httprequest-and-httpfetch">HTTP (<code>http.request</code> and <code>http.fetch</code>) <a class="anchor" href="#http-httprequest-and-httpfetch" aria-label="Link to this section: HTTP (http.request and http.fetch)">#</a></h3>
+<h3 id="http-httprequest-and-httpfetch"><a class="anchor" href="#http-httprequest-and-httpfetch" aria-label="Link to this section: HTTP (http.request and http.fetch)">#</a>HTTP (<code>http.request</code> and <code>http.fetch</code>)</h3>
 <p>Both use one code path (<code>pkg/automation/outbound</code>) and the SSRF-protected client the
 webhooks use (<code>utils.NewSSRFSafeHTTPClient</code>, built on <code>code.dny.dev/ssrf</code>): requests
 to loopback, private, link-local and cloud-metadata addresses, and to anything not
@@ -548,7 +393,7 @@ answer is a temporary failure (the step is retried with backoff up to
 header fail the run at once. The call happens inside the transaction of the step, so
 it is delivered <strong>at least once</strong>: when the commit fails after the request went out,
 the retry sends it again.</p>
-<h3 id="secrets">Secrets <a class="anchor" href="#secrets" aria-label="Link to this section: Secrets">#</a></h3>
+<h3 id="secrets"><a class="anchor" href="#secrets" aria-label="Link to this section: Secrets">#</a>Secrets</h3>
 <p>Project secrets are managed with API v2, <strong>project admin only</strong>:
 <code>GET /projects/{project}/automation-secrets</code> (names, timestamps, <code>unreadable</code>; never
 values), <code>PUT /projects/{project}/automation-secrets/{name}</code> with <code>{&quot;value&quot;: &quot;...&quot;}</code>
@@ -565,8 +410,8 @@ be decrypted any more: the API lists the secret as <code>unreadable: true</code>
 <code>secrets.get</code> throws &quot;the secret &quot;X&quot; cannot be decrypted (service.secret changed
 since it was stored): set it again&quot;, and setting it again fixes it.</li>
 <li><strong>Where they can be used</strong>: <code>secrets.get(name)</code> in scripts (not in condition scripts),
-and <code>{{secrets.NAME}}</code> <strong>only</strong> in <code>http.request</code> header values and body, plus the
-<code>secret</code> parameter. A rule that uses <code>{{secrets.NAME}}</code> anywhere else (a comment, a
+and <code>&#123;{secrets.NAME}}</code> <strong>only</strong> in <code>http.request</code> header values and body, plus the
+<code>secret</code> parameter. A rule that uses <code>&#123;{secrets.NAME}}</code> anywhere else (a comment, a
 title, a field value, the URL, a script source) is rejected when it is saved, and a
 rule that names a secret that does not exist in the project is rejected too (<code>actions[1].params.secret</code>).</li>
 <li><strong>Masking</strong>: before anything is stored - step output, step error, run error, the
@@ -581,7 +426,7 @@ none</strong>: the rules of the copy are disabled as before, with the reason
 <code>duplicated_secrets_missing</code> when they use secrets, and enabling one fails until the
 secrets exist in the new project.</li>
 </ul>
-<h3 id="security-model">Security model <a class="anchor" href="#security-model" aria-label="Link to this section: Security model">#</a></h3>
+<h3 id="security-model"><a class="anchor" href="#security-model" aria-label="Link to this section: Security model">#</a>Security model</h3>
 <p><em>Who can write scripts</em>: only project admins (creating or changing a rule needs admin
 on the project), and <code>automation.scripts.enabled = false</code> turns scripts off for the
 whole instance: rules with scripts cannot be saved (typed 400, code 22005) and
@@ -627,7 +472,7 @@ timeout (10 s). (4) <strong>External effects are not rolled back</strong> when t
 afterwards, and are delivered at least once. (5) The regexp match timeout is a
 process-wide setting of the regexp engine the interpreter uses; in the script process
 it is the timeout of the script.</p>
-<h2 id="safety-limits">Safety limits <a class="anchor" href="#safety-limits" aria-label="Link to this section: Safety limits">#</a></h2>
+<h2 id="safety-limits"><a class="anchor" href="#safety-limits" aria-label="Link to this section: Safety limits">#</a>Safety limits</h2>
 <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Limit</th><th scope="col">Default</th><th scope="col">Config</th></tr></thead><tbody>
 <tr><td>Kill switch (whole instance)</td><td>on</td><td><code>automation.enabled</code></td></tr>
 <tr><td>Scripts allowed (kill switch for scripts)</td><td>on</td><td><code>automation.scripts.enabled</code></td></tr>
@@ -752,7 +597,7 @@ needs a new notification type with a frontend renderer.</p>
 followed up to <code>maxdepth</code>) contains a run of the same rule, whichever task the
 event is about; the event is recorded as a skipped run (<code>self_trigger</code>). So a
 rule that creates tasks does not react to the tasks it created.</p>
-<h2 id="api-apiv2">API (<code>/api/v2</code>) <a class="anchor" href="#api-apiv2" aria-label="Link to this section: API (/api/v2)">#</a></h2>
+<h2 id="api-apiv2"><a class="anchor" href="#api-apiv2" aria-label="Link to this section: API (/api/v2)">#</a>API (<code>/api/v2</code>)</h2>
 <ul>
 <li><code>GET|POST /projects/{project}/automations</code>, <code>GET|PUT|DELETE
 /projects/{project}/automations/{rule}</code></li>
@@ -801,7 +646,7 @@ with the status <code>failed</code>). Retrying a run queues an event for that ru
 not touched); steps that succeeded are not executed again. 22009 the rule cannot be run (409: disabled, or no manual trigger), 22010 webhook not
 found (404), 22011 invalid signature (401), 22012 webhook rate limited (429 with
 <code>Retry-After</code>), 22013 the webhook body is not a JSON object (400).</p>
-<h3 id="time-manual-and-webhook-triggers-3d">Time, manual and webhook triggers (3d) <a class="anchor" href="#time-manual-and-webhook-triggers-3d" aria-label="Link to this section: Time, manual and webhook triggers (3d)">#</a></h3>
+<h3 id="time-manual-and-webhook-triggers-3d"><a class="anchor" href="#time-manual-and-webhook-triggers-3d" aria-label="Link to this section: Time, manual and webhook triggers (3d)">#</a>Time, manual and webhook triggers (3d)</h3>
 <p>All of these write an outbox event for <strong>one rule</strong> (<code>rule_id</code> on the event; the model
 events of the project do not reach it and it does not see theirs), so they appear in
 the run history, obey the conditions and the self-trigger guard and run as the
@@ -886,7 +731,7 @@ means 0, which turns that limit off.</li>
 <li><strong>Incoming webhook</strong> (<code>webhook.incoming</code>, option <code>secret</code>):
 <code>POST /api/v2/automation/hooks/{token}</code> with a JSON object (<code>{}</code> for none; at most
 <code>automation.webhook.maxbody</code> bytes, 413 above) starts the rule asynchronously (202).
-The body is <code>event.payload</code> for templates (<code>{{event.payload.customer.name}}</code>) and
+The body is <code>event.payload</code> for templates (<code>&#123;{event.payload.customer.name}}</code>) and
 conditions (<code>event.payload.&lt;path&gt;</code>). The token is 32 random bytes (base64url),
 returned once, in the answer that created or regenerated it (<code>webhook_token</code>,
 <code>webhook_url</code>); the database stores its SHA-256 only, and it is looked up by that
@@ -926,7 +771,7 @@ failed run in the statistics of its rule. Lowering <code>automation.waitmax</cod
 reap runs that legitimately wait for a longer wait than the new maximum, and
 <code>automation.waitmax: 0</code> turns the reaper (and the maximum wait) off.</li>
 </ul>
-<h2 id="ui">UI <a class="anchor" href="#ui" aria-label="Link to this section: UI">#</a></h2>
+<h2 id="ui"><a class="anchor" href="#ui" aria-label="Link to this section: UI">#</a>UI</h2>
 <ul>
 <li>Project settings → Automations: list with enable switch, last run status
 and time, run count; &quot;New rule&quot; starts from a small gallery of templates.</li>
@@ -936,7 +781,7 @@ with syntax highlighting and the API reference beside it; &quot;Test with a
 task&quot; shows the plan before saving.</li>
 <li>Runs: table of runs, a run opens to its steps with output and error.</li>
 </ul>
-<h3 id="ui-status-3c-3b-scripting-ui">UI status (3c, 3b scripting UI) <a class="anchor" href="#ui-status-3c-3b-scripting-ui" aria-label="Link to this section: UI status (3c, 3b scripting UI)">#</a></h3>
+<h3 id="ui-status-3c-3b-scripting-ui"><a class="anchor" href="#ui-status-3c-3b-scripting-ui" aria-label="Link to this section: UI status (3c, 3b scripting UI)">#</a>UI status (3c, 3b scripting UI)</h3>
 <p>Implemented in <code>frontend/</code>: project settings -&gt; Automations (project admins),
 rule list with enable switch, last run, a warning badge for rules the system
 disabled, duplicate and delete; starter templates (only offered when the
@@ -976,7 +821,7 @@ page.</li>
 numbers, Tab support and an error marker on the line the server reports).
 A script is only checked by the server when the rule is saved (syntax errors
 with line and column); the editor does not compile it while typing.</li>
-<li><code>{{secrets.NAME}}</code> is offered in the placeholder menu only for the <code>http.request</code>
+<li><code>&#123;{secrets.NAME}}</code> is offered in the placeholder menu only for the <code>http.request</code>
 header values and body. The catalog does not mark those places, so the list
 is a constant in <code>frontend/src/helpers/automationScript.ts</code>; the server still
 rejects the placeholder elsewhere when the rule is saved.</li>
@@ -987,7 +832,7 @@ catalog without <code>script</code>) as &quot;scripts unavailable&quot;: the scr
 script condition are not offered, existing ones are shown read-only with a note.</li>
 <li>No drag-and-drop reordering (buttons only).</li>
 </ul>
-<h3 id="ui-status-3d">UI status (3d) <a class="anchor" href="#ui-status-3d" aria-label="Link to this section: UI status (3d)">#</a></h3>
+<h3 id="ui-status-3d"><a class="anchor" href="#ui-status-3d" aria-label="Link to this section: UI status (3d)">#</a>UI status (3d)</h3>
 <p>Built in <code>frontend/</code> (generated client regenerated for the 3d routes; the catalog snapshot
 and the English and Turkish strings cover the new triggers, options, parameters, enum
 values and the error codes 22009 to 22013):</p>
@@ -1034,7 +879,7 @@ schedule or a webhook starts the rule (the server rejects it on save and the mes
 shown under the action); the list of
 rules shows no marker for the new trigger types beyond their title. Checked in a browser
 against a running server since (see the roadmap).</p>
-<h2 id="what-3a-and-3b-do-and-do-not-do">What 3a and 3b do and do not do <a class="anchor" href="#what-3a-and-3b-do-and-do-not-do" aria-label="Link to this section: What 3a and 3b do and do not do">#</a></h2>
+<h2 id="what-3a-and-3b-do-and-do-not-do"><a class="anchor" href="#what-3a-and-3b-do-and-do-not-do" aria-label="Link to this section: What 3a and 3b do and do not do">#</a>What 3a and 3b do and do not do</h2>
 <p>Implemented: everything marked <em>(3a)</em> or <em>(3b)</em> above, rules CRUD with validation against
 the catalog (<code>pkg/automation/spec</code>) and the project (ids must exist, labels and
 move targets must be usable by the saving user, scripts must compile, named secrets
@@ -1085,7 +930,7 @@ database is treated as a temporary failure and retried.</p>
 recorded still are the actions at their positions in the rule; if the rule was
 edited so that they are not, the run is <code>aborted</code> with <code>rule_changed</code> instead of
 guessing. Editing the action that failed and retrying works.</p>
-<h2 id="steps">Steps <a class="anchor" href="#steps" aria-label="Link to this section: Steps">#</a></h2>
+<h2 id="steps"><a class="anchor" href="#steps" aria-label="Link to this section: Steps">#</a>Steps</h2>
 <ul>
 <li>3a: outbox + transactional hook, workers, rules, conditions, the non-script
 actions, run history, limits, API, catalog. <strong>Done.</strong></li>
@@ -1095,74 +940,3 @@ actions, run history, limits, API, catalog. <strong>Done.</strong></li>
 wait action; notify action. <strong>Done</strong>, backend and UI (editor forms, webhook address,
 manual run, notification); templates gallery for them not started.</li>
 </ul>
-</div>
-<p class="edit"><a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/enterprise/automation.md">Source of this page on GitHub</a></p>
-<nav class="pager" aria-label="Pages"><a class="prev" href="forms-approvals.html" rel="prev"><span>Previous</span>Forms and approvals design</a><a class="next" href="dashboards.html" rel="next"><span>Next</span>Dashboards design</a></nav>
-</main>
-<nav class="toc-aside" aria-label="On this page"><p class="side-title">On this page</p><ul>
-<li class="toc-2"><a href="#goals">Goals</a></li>
-<li class="toc-2"><a href="#model">Model</a></li>
-<li class="toc-3"><a href="#automation_rules">automation_rules</a></li>
-<li class="toc-3"><a href="#automation_events-the-outbox">automation_events (the outbox)</a></li>
-<li class="toc-3"><a href="#automation_runs">automation_runs</a></li>
-<li class="toc-3"><a href="#automation_run_steps">automation_run_steps</a></li>
-<li class="toc-3"><a href="#automation_secrets-3b">automation_secrets (3b)</a></li>
-<li class="toc-3"><a href="#code-layout">Code layout</a></li>
-<li class="toc-3"><a href="#how-the-outbox-works">How the outbox works</a></li>
-<li class="toc-2"><a href="#triggers">Triggers</a></li>
-<li class="toc-2"><a href="#conditions">Conditions</a></li>
-<li class="toc-2"><a href="#actions">Actions</a></li>
-<li class="toc-2"><a href="#scripting-3b">Scripting (3b)</a></li>
-<li class="toc-3"><a href="#globals">Globals</a></li>
-<li class="toc-3"><a href="#examples">Examples</a></li>
-<li class="toc-3"><a href="#test-run-dry-run">Test run (dry run)</a></li>
-<li class="toc-3"><a href="#http-httprequest-and-httpfetch">HTTP (http.request and http.fetch)</a></li>
-<li class="toc-3"><a href="#secrets">Secrets</a></li>
-<li class="toc-3"><a href="#security-model">Security model</a></li>
-<li class="toc-2"><a href="#safety-limits">Safety limits</a></li>
-<li class="toc-2"><a href="#api-apiv2">API (/api/v2)</a></li>
-<li class="toc-3"><a href="#time-manual-and-webhook-triggers-3d">Time, manual and webhook triggers (3d)</a></li>
-<li class="toc-2"><a href="#ui">UI</a></li>
-<li class="toc-3"><a href="#ui-status-3c-3b-scripting-ui">UI status (3c, 3b scripting UI)</a></li>
-<li class="toc-3"><a href="#ui-status-3d">UI status (3d)</a></li>
-<li class="toc-2"><a href="#what-3a-and-3b-do-and-do-not-do">What 3a and 3b do and do not do</a></li>
-<li class="toc-2"><a href="#steps">Steps</a></li>
-</ul></nav>
-</div>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-about">
-      <p><strong>vikunja-enterprise</strong> is an independent community fork of Vikunja. It is not affiliated with, endorsed by or supported by the Vikunja project. Almost all of the software is their work.</p>
-      <p>Licensed under AGPL-3.0-or-later, as upstream. This site has no scripts, cookies or trackers.</p>
-    </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <div><p class="footer-title">Project</p><ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../getting-started.html">Get started</a></li>
-        <li><a href="../roadmap.html">Roadmap and status</a></li>
-        <li><a href="../upstream.html">Relationship to upstream</a></li>
-      </ul></div>
-      <div><p class="footer-title">Reference</p><ul>
-        <li><a href="../modules/index.html">Modules</a></li>
-        <li><a href="../api.html">API</a></li>
-        <li><a href="../architecture.html">Architecture</a></li>
-        <li><a href="../configuration.html">Configuration</a></li>
-      </ul></div>
-      <div><p class="footer-title">Community</p><ul>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">Repository</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise/issues">Issues</a></li>
-        <li><a href="../security.html">Security</a></li>
-        <li><a href="../contributing.html">Contributing</a></li>
-        <li><a href="../license.html">License</a></li>
-      </ul></div>
-      <div><p class="footer-title">Upstream Vikunja</p><ul>
-        <li><a href="https://github.com/go-vikunja/vikunja">Source code</a></li>
-        <li><a href="https://vikunja.io/docs/">Documentation</a></li>
-        <li><a href="https://vikunja.io/support/">Support upstream</a></li>
-      </ul></div>
-    </nav>
-    <p class="footer-by">A project by <a class="by-link" href="https://bahadirdogru.com" rel="author">Bahadır Doğru<span class="by-domain">bahadirdogru.com</span></a></p>
-  </div>
-</footer>
-</body>
-</html>

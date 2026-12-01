@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: 'tr' }}" class="hue-{{ site.hue | default: 242 }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if site.csp %}
+<meta http-equiv="Content-Security-Policy" content="{{ site.csp }}">
+{%- endif %}
+{%- if page.url == "/" or page.title == nil %}
+  {%- assign full_title = page.head_title | default: site.title %}
+{%- else %}
+  {%- assign full_title = page.title | append: " · " | append: site.title %}
+{%- endif %}
+{%- assign desc = page.description | default: site.description | strip_html | normalize_whitespace | truncate: 200 %}
+{%- assign canonical = page.url | replace: '/index.html', '/' | absolute_url %}
+<title>{{ full_title | strip_html | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+{%- if page.url != "/404.html" %}
+<link rel="canonical" href="{{ canonical }}">
+{%- endif %}
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ full_title | strip_html | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+{%- assign og = page.image | default: site.og_image %}
+{%- if og %}
+<meta property="og:image" content="{{ og | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- else %}
+<meta name="twitter:card" content="summary">
+{%- endif %}
+<link rel="icon" href="{{ site.favicon | default: '/assets/images/favicon.svg' | relative_url }}">
+{%- if site.apple_touch_icon %}
+<link rel="apple-touch-icon" href="{{ site.apple_touch_icon | relative_url }}">
+{%- endif %}
+{%- if site.manifest %}
+<link rel="manifest" href="{{ site.manifest | relative_url }}">
+{%- endif %}
+{%- if page.url == "/404.html" %}
+<meta name="robots" content="noindex">
+{%- endif %}
+{%- if page.markdown_url %}
+<link rel="alternate" type="text/markdown" href="{{ page.markdown_url }}" title="Markdown">
+{%- endif %}
+{%- if site.llms %}
+<link rel="alternate" type="text/plain" href="{{ '/llms.txt' | relative_url }}" title="llms.txt">
+{%- endif %}
+<link rel="preload" href="{{ '/assets/fonts/geist-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{%- for css in site.extra_css %}
+<link rel="stylesheet" href="{{ css | relative_url }}?v={{ site.time | date: '%s' }}">
+{%- endfor %}
+<script src="{{ '/assets/js/theme-init.js' | relative_url }}"></script>
+</head>
+<body data-copy="{{ site.ui.copy | default: 'Kopyala' }}" data-copied="{{ site.ui.copied | default: 'Kopyalandı' }}" data-empty="{{ site.ui.empty | default: 'Sonuç yok.' }}">
+<a class="skip" href="#main">{{ site.ui.skip | default: 'İçeriğe geç' }}</a>
+{% include header.html %}
+{{ content }}
+{% include footer.html %}
+<script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- for js in site.extra_js %}
+<script src="{{ js | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endfor %}
+</body>
+</html>

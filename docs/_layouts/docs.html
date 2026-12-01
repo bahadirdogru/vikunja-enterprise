@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<div class="docs{% unless site.data.nav %} no-sidebar{% endunless %}">
+  {%- if site.data.nav %}
+  <aside id="sidebar" class="sidebar">{% include sidebar.html %}</aside>
+  {%- endif %}
+  <main id="main" class="content">
+  {%- if page.raw %}
+{{ content }}
+  {%- else %}
+<article class="prose">
+{{ content }}
+</article>
+{% include pager.html %}
+  {%- endif %}
+  {%- if page.edit_url or page.markdown_url or site.docs_source %}
+  <p class="page-foot">
+    {%- if page.edit_url %}<a href="{{ page.edit_url }}">{{ site.ui.edit | default: 'GitHub’da düzenle' }}</a>
+    {%- elsif site.docs_source and page.path %}<a href="{{ site.docs_source }}{{ page.path }}">{{ site.ui.edit | default: 'GitHub’da düzenle' }}</a>{% endif %}
+    {%- if page.markdown_url %}<a href="{{ page.markdown_url }}">Markdown</a>{% endif %}
+    {%- if site.llms %}<a href="{{ '/llms.txt' | relative_url }}">llms.txt</a>{% endif %}
+  </p>
+  {%- endif %}
+  </main>
+  <nav class="toc" aria-label="{{ site.ui.toc | default: 'Bu sayfada' }}" data-title="{{ site.ui.toc | default: 'Bu sayfada' }}" hidden></nav>
+</div>

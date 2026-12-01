@@ -1,155 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Dashboards design - vikunja-enterprise</title>
-<meta name="description" content="Design document of the dashboards and reports module.">
-<meta name="author" content="Bahadır Doğru">
-<link rel="canonical" href="https://vikunja.bahadirdogru.com/enterprise/dashboards.html">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="vikunja-enterprise">
-<meta property="og:title" content="Dashboards design - vikunja-enterprise">
-<meta property="og:description" content="Design document of the dashboards and reports module.">
-<meta property="og:url" content="https://vikunja.bahadirdogru.com/enterprise/dashboards.html">
-<meta property="og:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="vikunja-enterprise, an independent community fork of Vikunja">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dashboards design - vikunja-enterprise">
-<meta name="twitter:description" content="Design document of the dashboards and reports module.">
-<meta name="twitter:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-</head>
-<body class="docs">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="../index.html" aria-label="vikunja-enterprise home"><img src="../assets/favicon.svg" alt="" width="30" height="30">vikunja-enterprise</a>
-    <nav class="top-nav" aria-label="Main">
-      <ul>
-<li><a href="../modules/index.html">Modules</a></li>
-<li><a href="../getting-started.html">Get started</a></li>
-<li><a href="../api.html">API</a></li>
-<li><a href="../architecture.html">Architecture</a></li>
-<li><a href="../roadmap.html">Roadmap</a></li>
-<li><a href="../upstream.html">Upstream</a></li>
-        <li><a class="gh" href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub</a></li>
-      </ul>
-    </nav>
-    <details class="menu">
-      <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
-      <nav class="menu-panel" aria-label="Site">
-        <div class="menu-group"><p class="menu-title">Site</p><ul>
-<li><a href="../index.html">Home</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub repository</a></li>
-        </ul></div>
-<div class="menu-group"><p class="menu-title">Start</p><ul>
-<li><a href="../getting-started.html">Getting started</a></li>
-<li><a href="../configuration.html">Configuration</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Modules</p><ul>
-<li><a href="../modules/index.html">Overview</a></li>
-<li><a href="../modules/custom-fields.html">Custom fields</a></li>
-<li><a href="../modules/workflows.html">Workflows</a></li>
-<li><a href="../modules/approvals.html">Approvals</a></li>
-<li><a href="../modules/automation.html">Automation</a></li>
-<li><a href="../modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="../modules/forms.html">Forms</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Reference</p><ul>
-<li><a href="../api.html">API reference</a></li>
-<li><a href="../architecture.html">Architecture</a></li>
-<li><a href="../design.html">Design</a></li>
-<li><a href="../roadmap.html">Roadmap and status</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Project</p><ul>
-<li><a href="../upstream.html">Relationship to upstream</a></li>
-<li><a href="../security.html">Security</a></li>
-<li><a href="../contributing.html">Contributing</a></li>
-<li><a href="../license.html">License</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Design history</p><ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="custom-fields.html">Custom fields design</a></li>
-<li><a href="workflow.html">Workflow design</a></li>
-<li><a href="forms-approvals.html">Forms and approvals design</a></li>
-<li><a href="automation.html">Automation design</a></li>
-<li><a href="dashboards.html" aria-current="page">Dashboards design</a></li>
-</ul></div>
-      </nav>
-    </details>
-  </div>
-</header>
-<div class="docs-layout">
-<nav class="sidebar" aria-label="Documentation">
-<p class="side-title">Start</p><ul>
-<li><a href="../getting-started.html">Getting started</a></li>
-<li><a href="../configuration.html">Configuration</a></li>
-</ul>
-<p class="side-title">Modules</p><ul>
-<li><a href="../modules/index.html">Overview</a></li>
-<li><a href="../modules/custom-fields.html">Custom fields</a></li>
-<li><a href="../modules/workflows.html">Workflows</a></li>
-<li><a href="../modules/approvals.html">Approvals</a></li>
-<li><a href="../modules/automation.html">Automation</a></li>
-<li><a href="../modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="../modules/forms.html">Forms</a></li>
-</ul>
-<p class="side-title">Reference</p><ul>
-<li><a href="../api.html">API reference</a></li>
-<li><a href="../architecture.html">Architecture</a></li>
-<li><a href="../design.html">Design</a></li>
-<li><a href="../roadmap.html">Roadmap and status</a></li>
-</ul>
-<p class="side-title">Project</p><ul>
-<li><a href="../upstream.html">Relationship to upstream</a></li>
-<li><a href="../security.html">Security</a></li>
-<li><a href="../contributing.html">Contributing</a></li>
-<li><a href="../license.html">License</a></li>
-</ul>
-<p class="side-title">Design history</p><ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="custom-fields.html">Custom fields design</a></li>
-<li><a href="workflow.html">Workflow design</a></li>
-<li><a href="forms-approvals.html">Forms and approvals design</a></li>
-<li><a href="automation.html">Automation design</a></li>
-<li><a href="dashboards.html" aria-current="page">Dashboards design</a></li>
-</ul>
-</nav>
-<main id="main" class="doc">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Design history</li><li aria-current="page">Dashboards design</li></ol></nav>
+---
+layout: "docs"
+title: "Dashboards design"
+description: "Design document of the dashboards and reports module."
+edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/enterprise/dashboards.md"
+---
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Design history <span aria-hidden="true">/</span> <b aria-current="page">Dashboards design</b></nav>
 <h1>Dashboards and reports — design</h1>
-<details class="toc-inline"><summary>On this page</summary>
-<nav aria-label="On this page"><ul>
-<li class="toc-2"><a href="#goals">Goals</a></li>
-<li class="toc-2"><a href="#model">Model</a></li>
-<li class="toc-3"><a href="#dashboards">dashboards</a></li>
-<li class="toc-3"><a href="#dashboard_widgets">dashboard_widgets</a></li>
-<li class="toc-2"><a href="#aggregation-api">Aggregation API</a></li>
-<li class="toc-3"><a href="#time-bucketing-and-time-zones">Time bucketing and time zones</a></li>
-<li class="toc-3"><a href="#statements-per-request">Statements per request</a></li>
-<li class="toc-2"><a href="#widgets">Widgets</a></li>
-<li class="toc-3"><a href="#dashboards-api">Dashboards API</a></li>
-<li class="toc-2"><a href="#pages">Pages</a></li>
-<li class="toc-2"><a href="#reports">Reports</a></li>
-<li class="toc-2"><a href="#deferred">Deferred</a></li>
-<li class="toc-2"><a href="#ui-status-4b">UI status (4b)</a></li>
-<li class="toc-2"><a href="#steps">Steps</a></li>
-</ul></nav></details>
-<div class="prose">
 <p>Status: step 4a (aggregation API and dashboard CRUD) and 4b (the UI) are implemented, 4c (time in status, workload and time tracking widgets, CSV export, previous period comparison) is implemented except the default dashboards. The sections below describe what is built; &quot;Deferred&quot; lists what is not.</p>
-<h2 id="goals">Goals <a class="anchor" href="#goals" aria-label="Link to this section: Goals">#</a></h2>
+<h2 id="goals"><a class="anchor" href="#goals" aria-label="Link to this section: Goals">#</a>Goals</h2>
 <ul>
 <li>A manager opens one page and sees where work stands: how much is open, what
 is late, who is loaded, how fast things get done.</li>
@@ -161,18 +19,18 @@ computed over the tasks the <strong>viewer</strong> can read, at request time.</
 <li>No new infrastructure: aggregates are plain SQL over existing tables. No
 snapshot tables in the first version.</li>
 </ul>
-<h2 id="model">Model <a class="anchor" href="#model" aria-label="Link to this section: Model">#</a></h2>
-<h3 id="dashboards"><code>dashboards</code> <a class="anchor" href="#dashboards" aria-label="Link to this section: dashboards">#</a></h3>
+<h2 id="model"><a class="anchor" href="#model" aria-label="Link to this section: Model">#</a>Model</h2>
+<h3 id="dashboards"><a class="anchor" href="#dashboards" aria-label="Link to this section: dashboards">#</a><code>dashboards</code></h3>
 <p>id, title, description, owner_id, project_id (null = personal, spans all
 projects the viewer can read; set = project dashboard, visible to everyone
 who can read the project), position, created / updated.</p>
-<h3 id="dashboard_widgets"><code>dashboard_widgets</code> <a class="anchor" href="#dashboard_widgets" aria-label="Link to this section: dashboard_widgets">#</a></h3>
+<h3 id="dashboard_widgets"><a class="anchor" href="#dashboard_widgets" aria-label="Link to this section: dashboard_widgets">#</a><code>dashboard_widgets</code></h3>
 <p>id, dashboard_id (index), type, title, config (json), x, y, w, h (grid
 cells, 12 columns), created / updated.</p>
 <p>Personal dashboards can be read and changed only by their owner. Project
 dashboards can be read by anyone who can read the project and changed by
 project admins.</p>
-<h2 id="aggregation-api">Aggregation API <a class="anchor" href="#aggregation-api" aria-label="Link to this section: Aggregation API">#</a></h2>
+<h2 id="aggregation-api"><a class="anchor" href="#aggregation-api" aria-label="Link to this section: Aggregation API">#</a>Aggregation API</h2>
 <p>One endpoint does all the counting, so widgets, future exports and scripts share it.
 <code>GET /api/v2/reports/tasks/options?project_id=</code> lists what a request may use in a scope (dimensions incl. the
 <code>cf_&lt;id&gt;</code> fields of that project, measures with their numeric fields, time fields, whether a workflow exists, limits);
@@ -262,7 +120,7 @@ invalidation.</li>
 <li><strong>Errors.</strong> Request problems are 400 with code <code>23001</code> and <code>details.param</code> naming the parameter (<code>group_by</code>,
 <code>time.from</code>, ...). Enum and range violations of the schema are 422 from the schema validation.</li>
 </ul>
-<h3 id="time-bucketing-and-time-zones">Time bucketing and time zones <a class="anchor" href="#time-bucketing-and-time-zones" aria-label="Link to this section: Time bucketing and time zones">#</a></h3>
+<h3 id="time-bucketing-and-time-zones"><a class="anchor" href="#time-bucketing-and-time-zones" aria-label="Link to this section: Time bucketing and time zones">#</a>Time bucketing and time zones</h3>
 <p>The database is never asked to truncate dates. The buckets are computed in Go in the requested IANA time zone
 (<code>time.LoadLocation</code>, so daylight saving is exact: a day can be 23 or 25 hours long and starts at local
 midnight, or at the clock change where daylight saving starts at midnight and that hour does not exist, as in
@@ -272,11 +130,11 @@ and MySQL, with no per-dialect date function and no time zone support tables. Th
 is the length of a time entry in seconds (<code>time_spent</code>). Limits: the boundaries are formatted as UTC literals
 <code>YYYY-MM-DD HH:MM:SS</code>, so second precision; the time zone is one per request (a user whose setting changes sees old
 data re-bucketed, nothing is stored); the week start is not configurable.</p>
-<h3 id="statements-per-request">Statements per request <a class="anchor" href="#statements-per-request" aria-label="Link to this section: Statements per request">#</a></h3>
+<h3 id="statements-per-request"><a class="anchor" href="#statements-per-request" aria-label="Link to this section: Statements per request">#</a>Statements per request</h3>
 <p>Without <code>group_by</code>: 1 (totals) plus 1 for a time series (plus 1 to count <code>excluded</code>). Each dimension level is one
 grouped statement, a time series on groups one more, a folded multi valued first level one more. The count never
 depends on the number of groups or tasks.</p>
-<h2 id="widgets">Widgets <a class="anchor" href="#widgets" aria-label="Link to this section: Widgets">#</a></h2>
+<h2 id="widgets"><a class="anchor" href="#widgets" aria-label="Link to this section: Widgets">#</a>Widgets</h2>
 <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Type</th><th scope="col">Shows</th><th scope="col">Config</th></tr></thead><tbody>
 <tr><td><code>number</code></td><td>one figure with optional comparison to the previous period</td><td>filter, measure, compare period</td></tr>
 <tr><td><code>bar</code> / <code>donut</code></td><td>groups</td><td>filter, group_by, measure, stacked then_by (bar)</td></tr>
@@ -290,7 +148,7 @@ depends on the number of groups or tasks.</p>
 </tbody></table></div>
 <p>Clicking a group or a bar opens the task list filtered to exactly those
 tasks.</p>
-<h3 id="dashboards-api">Dashboards API <a class="anchor" href="#dashboards-api" aria-label="Link to this section: Dashboards API">#</a></h3>
+<h3 id="dashboards-api"><a class="anchor" href="#dashboards-api" aria-label="Link to this section: Dashboards API">#</a>Dashboards API</h3>
 <ul>
 <li><code>GET /api/v2/dashboards</code> (own personal dashboards plus those of every readable project, no widgets, <code>widget_count</code>;
 filter <code>project_id</code>, <code>q</code>), <code>POST</code>, <code>GET/PUT/PATCH/DELETE /api/v2/dashboards/{dashboard}</code>.</li>
@@ -316,7 +174,7 @@ dashboards they created stay); duplicating a project copies its dashboards (owne
 <code>cf_&lt;id&gt;</code>, option ids compared to select fields and <code>status</code> ids in <code>filter</code> strings and <code>group_by</code>/<code>then_by</code>/
 <code>field</code>/<code>estimate_field</code>/<code>sort_by</code> values, and <code>project_id</code> (<code>dashboards_lifecycle.go</code>).</li>
 </ul>
-<h2 id="pages">Pages <a class="anchor" href="#pages" aria-label="Link to this section: Pages">#</a></h2>
+<h2 id="pages"><a class="anchor" href="#pages" aria-label="Link to this section: Pages">#</a>Pages</h2>
 <ul>
 <li><strong>Home dashboard</strong>: each user has a personal default dashboard reachable
 from the sidebar; the existing overview page stays as is.</li>
@@ -331,14 +189,14 @@ in views. 12-column grid, single column on phones.</li>
 no charting dependency, themeable with the existing CSS variables,
 accessible (each chart has a data table alternative).</li>
 </ul>
-<h2 id="reports">Reports <a class="anchor" href="#reports" aria-label="Link to this section: Reports">#</a></h2>
+<h2 id="reports"><a class="anchor" href="#reports" aria-label="Link to this section: Reports">#</a>Reports</h2>
 <ul>
 <li>&quot;Export&quot; on a widget or a task list widget: CSV of the underlying numbers
 or tasks.</li>
 <li>Scheduled e-mail of a dashboard (weekly summary) once the mailer is in use;
 implemented as an automation action later, not as a separate scheduler.</li>
 </ul>
-<h2 id="deferred">Deferred <a class="anchor" href="#deferred" aria-label="Link to this section: Deferred">#</a></h2>
+<h2 id="deferred"><a class="anchor" href="#deferred" aria-label="Link to this section: Deferred">#</a>Deferred</h2>
 <ul>
 <li>Not in 4a: <code>status_time</code>, <code>workload</code> and <code>time_tracking</code> have a validated config but no data endpoint (4c); CSV
 export; <code>created_vs_done</code> has no server side running open count (the client combines two reports: <code>created</code> and
@@ -346,7 +204,7 @@ export; <code>created_vs_done</code> has no server side running open count (the 
 (project ids below -1) are not a report scope; <code>include_subprojects</code> is not offered.</li>
 <li>Nested time series carry series on leaf groups only; <code>other</code> leaves have none.</li>
 </ul>
-<h2 id="ui-status-4b">UI status (4b) <a class="anchor" href="#ui-status-4b" aria-label="Link to this section: UI status (4b)">#</a></h2>
+<h2 id="ui-status-4b"><a class="anchor" href="#ui-status-4b" aria-label="Link to this section: UI status (4b)">#</a>UI status (4b)</h2>
 <p>What exists (<code>frontend/src/components/{charts,dashboards}</code>, <code>frontend/src/views/dashboards</code>):</p>
 <ul>
 <li>Pages: <code>/dashboards</code> (personal and project dashboards grouped, create, rename, delete), <code>/dashboards/:id</code> (view and
@@ -380,7 +238,7 @@ for them, so they are a per-viewer setting in the browser.</li>
 <li>The <code>line</code> chart does not offer a second dimension.</li>
 <li>Colours without an API colour come from a hash of the group's key and label (same option, same colour in every widget); the empty and folded groups are named in the user's language. In a stack over a multi valued dimension a task counts once per child, so the stack can be taller than the distinct tasks (the tooltip shows both).</li>
 </ul>
-<h2 id="steps">Steps <a class="anchor" href="#steps" aria-label="Link to this section: Steps">#</a></h2>
+<h2 id="steps"><a class="anchor" href="#steps" aria-label="Link to this section: Steps">#</a>Steps</h2>
 <ul>
 <li>4a (done): aggregation endpoint (all dimensions/measures/time, permission scoping,
 limits, cache) + dashboards/widgets CRUD + tests.</li>
@@ -390,61 +248,3 @@ drill-down.</li>
 menu and the drill-down, previous period delta on <code>number</code> widgets. Open: default dashboards created for new
 projects with a workflow.</li>
 </ul>
-</div>
-<p class="edit"><a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/enterprise/dashboards.md">Source of this page on GitHub</a></p>
-<nav class="pager" aria-label="Pages"><a class="prev" href="automation.html" rel="prev"><span>Previous</span>Automation design</a></nav>
-</main>
-<nav class="toc-aside" aria-label="On this page"><p class="side-title">On this page</p><ul>
-<li class="toc-2"><a href="#goals">Goals</a></li>
-<li class="toc-2"><a href="#model">Model</a></li>
-<li class="toc-3"><a href="#dashboards">dashboards</a></li>
-<li class="toc-3"><a href="#dashboard_widgets">dashboard_widgets</a></li>
-<li class="toc-2"><a href="#aggregation-api">Aggregation API</a></li>
-<li class="toc-3"><a href="#time-bucketing-and-time-zones">Time bucketing and time zones</a></li>
-<li class="toc-3"><a href="#statements-per-request">Statements per request</a></li>
-<li class="toc-2"><a href="#widgets">Widgets</a></li>
-<li class="toc-3"><a href="#dashboards-api">Dashboards API</a></li>
-<li class="toc-2"><a href="#pages">Pages</a></li>
-<li class="toc-2"><a href="#reports">Reports</a></li>
-<li class="toc-2"><a href="#deferred">Deferred</a></li>
-<li class="toc-2"><a href="#ui-status-4b">UI status (4b)</a></li>
-<li class="toc-2"><a href="#steps">Steps</a></li>
-</ul></nav>
-</div>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-about">
-      <p><strong>vikunja-enterprise</strong> is an independent community fork of Vikunja. It is not affiliated with, endorsed by or supported by the Vikunja project. Almost all of the software is their work.</p>
-      <p>Licensed under AGPL-3.0-or-later, as upstream. This site has no scripts, cookies or trackers.</p>
-    </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <div><p class="footer-title">Project</p><ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../getting-started.html">Get started</a></li>
-        <li><a href="../roadmap.html">Roadmap and status</a></li>
-        <li><a href="../upstream.html">Relationship to upstream</a></li>
-      </ul></div>
-      <div><p class="footer-title">Reference</p><ul>
-        <li><a href="../modules/index.html">Modules</a></li>
-        <li><a href="../api.html">API</a></li>
-        <li><a href="../architecture.html">Architecture</a></li>
-        <li><a href="../configuration.html">Configuration</a></li>
-      </ul></div>
-      <div><p class="footer-title">Community</p><ul>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">Repository</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise/issues">Issues</a></li>
-        <li><a href="../security.html">Security</a></li>
-        <li><a href="../contributing.html">Contributing</a></li>
-        <li><a href="../license.html">License</a></li>
-      </ul></div>
-      <div><p class="footer-title">Upstream Vikunja</p><ul>
-        <li><a href="https://github.com/go-vikunja/vikunja">Source code</a></li>
-        <li><a href="https://vikunja.io/docs/">Documentation</a></li>
-        <li><a href="https://vikunja.io/support/">Support upstream</a></li>
-      </ul></div>
-    </nav>
-    <p class="footer-by">A project by <a class="by-link" href="https://bahadirdogru.com" rel="author">Bahadır Doğru<span class="by-domain">bahadirdogru.com</span></a></p>
-  </div>
-</footer>
-</body>
-</html>

@@ -1,0 +1,16 @@
+{%- assign cur = page.nav_url | default: page.url -%}
+{%- for sec in site.data.nav %}
+  {%- assign open = true %}
+  {%- if sec.collapsed %}
+    {%- assign open = false %}
+    {%- for i in sec.items %}{% if i.url == cur %}{% assign open = true %}{% endif %}{% endfor %}
+  {%- endif %}
+  <details class="nav-sec"{% if open %} open{% endif %}>
+    <summary>{{ sec.title }}</summary>
+    <ul>
+    {%- for i in sec.items %}
+      <li><a href="{{ i.url }}"{% if i.url == cur %} aria-current="page"{% endif %}>{{ i.title }}</a></li>
+    {%- endfor %}
+    </ul>
+  </details>
+{%- endfor %}

@@ -1,23 +1,20 @@
 <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="notice" role="note" aria-label="Notice">
+    <div class="callout notice" role="note" aria-label="Notice">
       <strong>Not an official Vikunja product.</strong>
       <p>This is an independent community fork. It is not affiliated with, endorsed by or supported by the Vikunja project or its maintainers, so please do not ask them for help with it. Almost all of the software is their work. If Vikunja is useful to you, <a href="https://vikunja.io/support/">please support the upstream project</a>.</p>
     </div>
-    <div>
       <p class="eyebrow">Community fork · Go + Vue · AGPL-3.0</p>
-      <h1 id="hero-title">Vikunja, taken further <span class="arrow">→</span> workflows, fields, automation.</h1>
+      <h1 id="hero-title">Vikunja, taken further <span class="arrow">→</span> <span class="grad">workflows, fields, automation.</span></h1>
       <p class="lede">vikunja-enterprise keeps upstream's Go API and Vue 3 frontend and adds custom fields, workflows and approvals, automation, dashboards and forms on top.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="@getting-started.html">Get started</a>
-        <a class="btn btn-ghost" href="https://github.com/bahadirdogru/vikunja-enterprise">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.76 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        <a class="btn" href="@getting-started.html">Get started</a>
+        <a class="btn btn-outline" href="https://github.com/bahadirdogru/vikunja-enterprise">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.76 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
           View on GitHub
         </a>
       </div>
-      <pre class="cmd"><code><span class="p">$ </span>docker pull ghcr.io/bahadirdogru/vikunja-enterprise:main</code></pre>
+      <pre class="cmd"><span class="p">$ </span><code>docker pull ghcr.io/bahadirdogru/vikunja-enterprise:main</code></pre>
       <p class="byline">Built and maintained by <a class="by-link" href="https://bahadirdogru.com" rel="author">Bahadır Doğru<span class="by-domain">bahadirdogru.com</span></a></p>
-    </div>
     <figure class="shot">
       <div class="paper">
         <svg class="hero-art" viewBox="0 0 420 460" role="img" aria-labelledby="hero-art-t"><title id="hero-art-t">Schematic of the fork's ideas: a task with typed custom fields and a status, a status change passing an approval gate before Done, a When, If, Then automation rule, and a row of dashboard tiles</title>
@@ -48,20 +45,20 @@
 <text class="lbl" x="1" y="378">Dashboards over the same tasks</text>
 <rect class="f-surface s-line" x="1" y="388" width="130" height="62" rx="10"/><rect class="f-accent" x="17" y="404" width="46" height="16" rx="4"/><rect class="f-mute" x="17" y="430" width="72" height="6" rx="3" opacity=".5"/>
 <rect class="f-surface s-line" x="145" y="388" width="130" height="62" rx="10"/><g class="f-accent"><rect x="163" y="422" width="14" height="14" rx="2"/><rect x="183" y="408" width="14" height="28" rx="2"/><rect x="203" y="414" width="14" height="22" rx="2"/><rect x="223" y="402" width="14" height="34" rx="2"/><rect x="243" y="416" width="14" height="20" rx="2"/></g>
-<rect class="f-surface s-line" x="289" y="388" width="130" height="62" rx="10"/><circle cx="330" cy="419" r="16" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="330" cy="419" r="16" fill="none" stroke="var(--accent)" stroke-width="9" stroke-dasharray="62 100" transform="rotate(-90 330 419)"/><rect class="f-mute" x="360" y="408" width="44" height="6" rx="3" opacity=".5"/><rect class="f-mute" x="360" y="422" width="32" height="6" rx="3" opacity=".5"/>
+<rect class="f-surface s-line" x="289" y="388" width="130" height="62" rx="10"/><circle cx="330" cy="419" r="16" fill="none" class="ring-track" stroke-width="9"/><circle cx="330" cy="419" r="16" fill="none" class="ring-value" stroke-width="9" stroke-dasharray="62 100" transform="rotate(-90 330 419)"/><rect class="f-mute" x="360" y="408" width="44" height="6" rx="3" opacity=".5"/><rect class="f-mute" x="360" y="422" width="32" height="6" rx="3" opacity=".5"/>
 </svg>
       </div>
       <figcaption>An illustration of the concepts, not a screenshot. The modules are described below and on the <a href="@modules/index.html">module pages</a>.</figcaption>
     </figure>
-  </div>
 </section>
 
-<section class="block" id="why" aria-labelledby="why-title">
-  <div class="wrap">
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="section-head">
     <p class="kicker">Why this fork</p>
     <h2 id="why-title">An aim, in concrete terms</h2>
     <p class="intro">The aim is a copy of Vikunja that is complete and properly built in every respect up to enterprise level, true to the spirit of the original, and accessible to everyone. It is an aim, not a finished state: the <a href="#status">status section</a> says what is done and what is not.</p>
     <p class="intro">"True to the spirit of Vikunja" is meant in concrete terms, and only as far as the repository supports it:</p>
+  </div>
     <div class="grid grid-3">
       <article class="card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></div>
@@ -94,14 +91,14 @@
         <p>Upstream gates a few optional features behind a key. Here nothing reads a key or contacts a license server, so those features are simply on.</p>
       </article>
     </div>
-  </div>
 </section>
 
-<section class="block" id="modules" aria-labelledby="modules-title">
-  <div class="wrap">
+<section class="section" id="modules" aria-labelledby="modules-title">
+  <div class="section-head">
     <p class="kicker">What it adds</p>
     <h2 id="modules-title">Five modules on top of upstream</h2>
     <p class="intro">All new API routes are on <code>/api/v2</code>. The diagrams are schematic illustrations of the ideas, not screenshots.</p>
+  </div>
     <div class="grid grid-6">
       <article class="card module">
         <figure class="fig">
@@ -164,7 +161,7 @@
         <rect class="f-bg s-line" x="8" y="8" width="344" height="174" rx="8"/>
         <rect class="f-surface s-line" x="20" y="20" width="90" height="62" rx="5"/><rect class="f-accent" x="32" y="34" width="38" height="14" rx="3"/><rect class="f-mute" x="32" y="58" width="60" height="6" rx="3" opacity=".5"/>
         <rect class="f-surface s-line" x="122" y="20" width="218" height="62" rx="5"/><g class="f-accent"><rect x="136" y="56" width="16" height="14"/><rect x="160" y="42" width="16" height="28"/><rect x="184" y="48" width="16" height="22"/><rect x="208" y="34" width="16" height="36"/><rect x="232" y="46" width="16" height="24"/></g><rect class="f-mute" x="262" y="40" width="64" height="6" rx="3" opacity=".5"/><rect class="f-mute" x="262" y="54" width="44" height="6" rx="3" opacity=".5"/>
-        <rect class="f-surface s-line" x="20" y="94" width="90" height="76" rx="5"/><circle cx="65" cy="132" r="22" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="65" cy="132" r="22" fill="none" stroke="var(--accent)" stroke-width="10" stroke-dasharray="86 138" transform="rotate(-90 65 132)"/>
+        <rect class="f-surface s-line" x="20" y="94" width="90" height="76" rx="5"/><circle cx="65" cy="132" r="22" fill="none" class="ring-track" stroke-width="10"/><circle cx="65" cy="132" r="22" fill="none" class="ring-value" stroke-width="10" stroke-dasharray="86 138" transform="rotate(-90 65 132)"/>
         <rect class="f-surface s-line" x="122" y="94" width="120" height="76" rx="5"/><path class="s-accent" d="M134 152l24-22 24 8 24-30 24 14"/>
         <rect class="f-surface s-line" x="254" y="94" width="86" height="76" rx="5"/><g class="f-mute" opacity=".5"><rect x="266" y="108" width="60" height="6" rx="3"/><rect x="266" y="124" width="48" height="6" rx="3"/><rect x="266" y="140" width="56" height="6" rx="3"/><rect x="266" y="156" width="40" height="6" rx="3"/></g>
       </svg>
@@ -195,14 +192,14 @@
         <p class="more"><a href="@modules/forms.html">Module reference</a> · <a href="@enterprise/forms-approvals.html">Design document</a></p>
       </article>
     </div>
-  </div>
 </section>
 
-<section class="block" id="architecture" aria-labelledby="arch-title">
-  <div class="wrap">
+<section class="section" id="architecture" aria-labelledby="arch-title">
+  <div class="section-head">
     <p class="kicker">Architecture</p>
     <h2 id="arch-title">How it fits together</h2>
     <p class="intro">One process serves the API and the web UI. Automation events are written to a database outbox and picked up by workers in the same process; a ticker handles schedules and due dates.</p>
+  </div>
     <div class="arch">
       <svg viewBox="0 0 760 340" role="img" aria-labelledby="archt"><title id="archt">Architecture sketch: browsers, public forms and incoming webhooks reach one process containing the API and web UI, workers and a ticker; the process uses a database that holds the outbox; actions reach outgoing webhooks and notifications</title>
       <g class="t-m"><text x="14" y="30">CLIENTS</text><text x="592" y="30">OUTSIDE</text></g>
@@ -231,14 +228,14 @@
       <article class="card"><h3>Same permissions</h3><p>Reports and dashboards only count tasks the viewer can read; form submissions create the task as the form owner through the normal create path.</p></article>
       <article class="card"><h3>Same origin</h3><p>Public forms are served from <code>/forms/&lt;token&gt;</code> on the same address as the app.</p></article>
     </div>
-  </div>
 </section>
 
-<section class="block" id="upstream" aria-labelledby="upstream-title">
-  <div class="wrap">
+<section class="section" id="upstream" aria-labelledby="upstream-title">
+  <div class="section-head">
     <p class="kicker">Compared to upstream</p>
     <h2 id="upstream-title">Upstream Vikunja and this fork</h2>
     <p class="intro">The fork was created from upstream <code>main</code> (v2.8.0-187) and aims to keep its diff to upstream small so that upstream can be merged. Almost everything here is the Vikunja project's work.</p>
+  </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">Area</th><th scope="col">Upstream base</th><th scope="col">vikunja-enterprise</th></tr></thead>
@@ -257,21 +254,21 @@
         </tbody>
       </table>
     </div>
-    <p class="note">"Base" is upstream <code>main</code> at the fork point (v2.8.0-187). Upstream moves on; its own documentation is the reference for what it offers today.</p>
-    <p class="note-block">Upstream is not affiliated with, endorsed by or supported by this fork, and this fork is not supported by it. Please do not send fork problems to the upstream maintainers.</p>
+    <p class="fine">"Base" is upstream <code>main</code> at the fork point (v2.8.0-187). Upstream moves on; its own documentation is the reference for what it offers today.</p>
+    <p class="callout">Upstream is not affiliated with, endorsed by or supported by this fork, and this fork is not supported by it. Please do not send fork problems to the upstream maintainers.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="https://vikunja.io/support/">Support upstream Vikunja</a>
-      <a class="btn btn-ghost" href="https://github.com/go-vikunja/vikunja">Upstream repository</a>
-      <a class="btn btn-ghost" href="@upstream.html">How the fork relates to upstream</a>
+      <a class="btn" href="https://vikunja.io/support/">Support upstream Vikunja</a>
+      <a class="btn btn-outline" href="https://github.com/go-vikunja/vikunja">Upstream repository</a>
+      <a class="btn btn-outline" href="@upstream.html">How the fork relates to upstream</a>
     </div>
-  </div>
 </section>
 
-<section class="block" id="quick-start" aria-labelledby="qs-title">
-  <div class="wrap">
+<section class="section" id="quick-start" aria-labelledby="qs-title">
+  <div class="section-head">
     <p class="kicker">Quick start</p>
     <h2 id="qs-title">Run it with Docker</h2>
     <p class="intro">The image is built from the repository's <code>Dockerfile</code> as one binary on a <code>scratch</code> base. Replace the public URL and the secret before you run it.</p>
+  </div>
     <div class="quick">
       <input type="radio" name="qs" id="qs-sqlite" checked>
       <input type="radio" name="qs" id="qs-pg">
@@ -294,7 +291,7 @@ docker run -d --name vikunja \
   -v "$PWD/vikunja/db:/db" \
   -v "$PWD/vikunja/files:/app/vikunja/files" \
   ghcr.io/bahadirdogru/vikunja-enterprise:main</code></pre>
-          <p class="note">Without further settings the image uses SQLite at <code>/db/vikunja.db</code>, so mount <code>/db</code>. The container runs as user <code>1000</code>, so the mounted directories must be writable for that user.</p>
+          <p class="fine">Without further settings the image uses SQLite at <code>/db/vikunja.db</code>, so mount <code>/db</code>. The container runs as user <code>1000</code>, so the mounted directories must be writable for that user.</p>
         </div>
         <div class="qs-panel" id="qs-panel-pg">
           <p>Create the database and user first, then pass the connection settings. No <code>/db</code> mount is needed.</p>
@@ -312,14 +309,14 @@ docker run -d --name vikunja \
   -e VIKUNJA_DATABASE_DATABASE=vikunja \
   -v "$PWD/vikunja/files:/app/vikunja/files" \
   ghcr.io/bahadirdogru/vikunja-enterprise:main</code></pre>
-          <p class="note">For PostgreSQL, <code>database.sslmode</code> defaults to <code>disable</code>. All keys are on the <a href="@configuration.html">configuration page</a>.</p>
+          <p class="fine">For PostgreSQL, <code>database.sslmode</code> defaults to <code>disable</code>. All keys are on the <a href="@configuration.html">configuration page</a>.</p>
         </div>
         <div class="qs-panel" id="qs-panel-proxy">
           <p>Put TLS in front of the container. The per-IP limits of public forms and webhooks use the client address the router determines, so tell it which proxy to trust.</p>
 <pre class="code"><code><span class="c"># add to the docker run command of either variant</span>
   -e VIKUNJA_SERVICE_IPEXTRACTIONMETHOD=xff \
   -e VIKUNJA_SERVICE_TRUSTEDPROXIES=172.16.0.0/12 \</code></pre>
-          <p class="note"><code>xff</code> reads <code>X-Forwarded-For</code> and trusts it only from the listed CIDR ranges; the range above is an example, use your proxy's. Set <code>VIKUNJA_SERVICE_PUBLICURL</code> to the address people really use.</p>
+          <p class="fine"><code>xff</code> reads <code>X-Forwarded-For</code> and trusts it only from the listed CIDR ranges; the range above is an example, use your proxy's. Set <code>VIKUNJA_SERVICE_PUBLICURL</code> to the address people really use.</p>
         </div>
       </div>
     </div>
@@ -329,57 +326,56 @@ docker run -d --name vikunja \
       <li><b>service.secret.</b> It signs tokens. If unset, a random one is generated at every start, which invalidates all issued tokens on each restart. Encrypted project secrets of automation rules depend on it too.</li>
       <li><b>Files.</b> Attachments go to <code>/app/vikunja/files</code>.</li>
     </ul>
-    <p class="note">The <a href="@getting-started.html">getting started guide</a> also covers Docker Compose, databases, a reverse proxy, upgrading and backups. The <a href="@configuration.html">configuration page</a> lists the fork's own keys, and the <a href="https://vikunja.io/docs/installing/">upstream installation docs</a> cover everything generic.</p>
-  </div>
+    <p class="fine">The <a href="@getting-started.html">getting started guide</a> also covers Docker Compose, databases, a reverse proxy, upgrading and backups. The <a href="@configuration.html">configuration page</a> lists the fork's own keys, and the <a href="https://vikunja.io/docs/installing/">upstream installation docs</a> cover everything generic.</p>
 </section>
 
-<section class="block" id="security" aria-labelledby="security-title">
-  <div class="wrap">
+<section class="section" id="security" aria-labelledby="security-title">
+  <div class="section-head">
     <p class="kicker">Public surface</p>
     <h2 id="security-title">What is exposed, and how it is limited</h2>
     <p class="intro">Public forms and incoming webhooks are the parts of the fork that can be reached without a login. This is what the repository does about them. It is not a security audit.</p>
-    <div class="grid grid-3">
-<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Public forms</h3><ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Served from <code>/forms/&lt;token&gt;</code> on the same address as the app.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Rate limits, a honeypot, size limits, an optional submission cap and a close date.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Public attachments are off by default.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Submissions create the task as the form owner through the normal create path, so workflows and validation apply.</span></li></ul><p class="note">The per-IP limits use the address the router determines; see the reverse proxy tab above.</p></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 010-6l2-2a4 4 0 016 6l-1 1M14 10a4 4 0 010 6l-2 2a4 4 0 01-6-6l1-1"/></svg></div><h3>Webhooks, scripts and limits</h3><ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Incoming webhooks use a secret URL and an optional HMAC signature over a timestamp, the hook address and the body, with replay protection.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Outgoing <code>http.request</code> calls are signed.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>JavaScript actions run sandboxed in a child process that is killed at the timeout, with a memory limit on Linux, and can be switched off with <code>automation.scripts.enabled</code>.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Limits and kill switches are configurable.</span></li></ul><p class="note">Known gaps: the script memory limit is hard on Linux only.</p></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h3>Permissions and secrets</h3><ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Reports and dashboards only count tasks the viewer can read.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Encrypted project secrets of automation rules depend on <code>service.secret</code>.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>An unset secret is replaced by a random one at every start, which invalidates issued tokens.</span></li></ul><p class="note">For security issues in the fork's own code, see the <a href="@security.html">security page</a>.</p></article>    </div>
   </div>
+    <div class="grid grid-3">
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Public forms</h3><ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Served from <code>/forms/&lt;token&gt;</code> on the same address as the app.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Rate limits, a honeypot, size limits, an optional submission cap and a close date.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Public attachments are off by default.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Submissions create the task as the form owner through the normal create path, so workflows and validation apply.</span></li></ul><p class="fine">The per-IP limits use the address the router determines; see the reverse proxy tab above.</p></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 010-6l2-2a4 4 0 016 6l-1 1M14 10a4 4 0 010 6l-2 2a4 4 0 01-6-6l1-1"/></svg></div><h3>Webhooks, scripts and limits</h3><ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Incoming webhooks use a secret URL and an optional HMAC signature over a timestamp, the hook address and the body, with replay protection.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Outgoing <code>http.request</code> calls are signed.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>JavaScript actions run sandboxed in a child process that is killed at the timeout, with a memory limit on Linux, and can be switched off with <code>automation.scripts.enabled</code>.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Limits and kill switches are configurable.</span></li></ul><p class="fine">Known gaps: the script memory limit is hard on Linux only.</p></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h3>Permissions and secrets</h3><ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Reports and dashboards only count tasks the viewer can read.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>Encrypted project secrets of automation rules depend on <code>service.secret</code>.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span>An unset secret is replaced by a random one at every start, which invalidates issued tokens.</span></li></ul><p class="fine">For security issues in the fork's own code, see the <a href="@security.html">security page</a>.</p></article>    </div>
 </section>
 
-<section class="block" id="status" aria-labelledby="status-title">
-  <div class="wrap">
+<section class="section" id="status" aria-labelledby="status-title">
+  <div class="section-head">
     <p class="kicker">Status</p>
     <h2 id="status-title">A development fork</h2>
     <p class="intro">Read this before relying on it. The <a href="@roadmap.html">roadmap</a> is the source of truth for what is done, what has been tested, and the test results per database.</p>
+  </div>
     <div class="grid grid-3"><article class="card"><h3>Implemented</h3><ul><li>Custom fields, workflows, approvals, automation, dashboards and reports, and forms, each with backend and web UI.</li><li>No license key needed; multi-arch image published from CI.</li></ul></article><article class="card"><h3>Tested</h3><ul><li>Backend test suites pass on SQLite and on PostgreSQL 18 and 19; MySQL, MariaDB and upstream's documented minimum versions are not tested. See the roadmap for the details and the date of the last pass.</li><li>Documented database minimums come from the SQL in the code and are not tested in CI.</li></ul></article><article class="card"><h3>Not yet verified</h3><ul><li>The newest UI parts were checked in a browser; rules fired by the ticker, wait actions, signed webhook calls and the Turkish strings of those screens were not.</li><li>The arm64 image has not been started on real ARM hardware.</li><li>Several design decisions are open and listed in the roadmap.</li></ul></article></div>
     <div class="grid grid-2"><article class="card"><h3>Known gaps</h3><ul><li>Incoming webhooks without a signing secret are not signed and cannot be protected against replays.</li><li>The fork's endpoints are not exposed over MCP.</li><li>Default dashboards for new workflow projects are not created yet.</li><li>The script memory limit is hard on Linux only; scripts can be switched off with <code>automation.scripts.enabled</code>.</li></ul></article><article class="card"><h3>Deferred</h3><ul><li>Organisation and multi-tenant hierarchy.</li><li>AI features.</li></ul></article></div>
-  </div>
 </section>
 
-<section class="block" id="docs" aria-labelledby="docs-title">
-  <div class="wrap">
+<section class="section" id="docs" aria-labelledby="docs-title">
+  <div class="section-head">
     <p class="kicker">Documentation</p>
     <h2 id="docs-title">Read the documentation</h2>
     <p class="intro">Everything is written once, in Markdown in the repository, and rendered to this site. Each page links to its source on GitHub.</p>
-    <ul class="doc-grid">
-      <li><a href="@getting-started.html"><b>Getting started</b>Install with Docker, databases, reverse proxy, upgrades, backups</a></li>
-      <li><a href="@configuration.html"><b>Configuration</b>The fork's keys and their defaults</a></li>
-      <li><a href="@api.html"><b>API reference</b>Authentication, filters, errors, every endpoint the fork adds</a></li>
-      <li><a href="@architecture.html"><b>Architecture</b>How the pieces fit together, and why</a></li>
-      <li><a href="@design.html"><b>Design</b>Interface and visual design decisions</a></li>
-      <li><a href="@roadmap.html"><b>Roadmap and status</b>Done, tested and open</a></li>
-    </ul>
-    <h3 class="sub">Module guides</h3>
-    <ul class="doc-grid">
-      <li><a href="@modules/custom-fields.html"><b>Custom fields</b>Typed per-project fields on tasks</a></li>
-      <li><a href="@modules/workflows.html"><b>Workflows</b>Statuses, transitions and history</a></li>
-      <li><a href="@modules/approvals.html"><b>Approvals</b>Decisions by people, teams or fields</a></li>
-      <li><a href="@modules/automation.html"><b>Automation</b>When / If / Then rules, scripts, limits</a></li>
-      <li><a href="@modules/dashboards-reports.html"><b>Dashboards and reports</b>Widgets over task filters</a></li>
-      <li><a href="@modules/forms.html"><b>Forms</b>Public and internal forms that create tasks</a></li>
-    </ul>
-    <h3 class="sub">The project</h3>
-    <ul class="doc-grid">
-      <li><a href="@upstream.html"><b>Relationship to upstream</b>What the fork is, what it is not</a></li>
-      <li><a href="@security.html"><b>Security</b>How to report a problem</a></li>
-      <li><a href="@contributing.html"><b>Contributing</b>Conventions and how to help</a></li>
-    </ul>
   </div>
+    <div class="grid">
+      <a class="card" href="@getting-started.html"><strong>Getting started</strong> <span>Install with Docker, databases, reverse proxy, upgrades, backups</span></a>
+      <a class="card" href="@configuration.html"><strong>Configuration</strong> <span>The fork's keys and their defaults</span></a>
+      <a class="card" href="@api.html"><strong>API reference</strong> <span>Authentication, filters, errors, every endpoint the fork adds</span></a>
+      <a class="card" href="@architecture.html"><strong>Architecture</strong> <span>How the pieces fit together, and why</span></a>
+      <a class="card" href="@design.html"><strong>Design</strong> <span>Interface and visual design decisions</span></a>
+      <a class="card" href="@roadmap.html"><strong>Roadmap and status</strong> <span>Done, tested and open</span></a>
+    </div>
+    <h3 class="sub">Module guides</h3>
+    <div class="grid">
+      <a class="card" href="@modules/custom-fields.html"><strong>Custom fields</strong> <span>Typed per-project fields on tasks</span></a>
+      <a class="card" href="@modules/workflows.html"><strong>Workflows</strong> <span>Statuses, transitions and history</span></a>
+      <a class="card" href="@modules/approvals.html"><strong>Approvals</strong> <span>Decisions by people, teams or fields</span></a>
+      <a class="card" href="@modules/automation.html"><strong>Automation</strong> <span>When / If / Then rules, scripts, limits</span></a>
+      <a class="card" href="@modules/dashboards-reports.html"><strong>Dashboards and reports</strong> <span>Widgets over task filters</span></a>
+      <a class="card" href="@modules/forms.html"><strong>Forms</strong> <span>Public and internal forms that create tasks</span></a>
+    </div>
+    <h3 class="sub">The project</h3>
+    <div class="grid">
+      <a class="card" href="@upstream.html"><strong>Relationship to upstream</strong> <span>What the fork is, what it is not</span></a>
+      <a class="card" href="@security.html"><strong>Security</strong> <span>How to report a problem</span></a>
+      <a class="card" href="@contributing.html"><strong>Contributing</strong> <span>Conventions and how to help</span></a>
+    </div>
 </section>

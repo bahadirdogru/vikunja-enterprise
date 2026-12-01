@@ -1,174 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Architecture - vikunja-enterprise</title>
-<meta name="description" content="How vikunja-enterprise is built: deployment, packages, request lifecycle, data model, permissions and decisions.">
-<meta name="author" content="Bahadır Doğru">
-<link rel="canonical" href="https://vikunja.bahadirdogru.com/architecture.html">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/docs.css">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="vikunja-enterprise">
-<meta property="og:title" content="Architecture - vikunja-enterprise">
-<meta property="og:description" content="How vikunja-enterprise is built: deployment, packages, request lifecycle, data model, permissions and decisions.">
-<meta property="og:url" content="https://vikunja.bahadirdogru.com/architecture.html">
-<meta property="og:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="vikunja-enterprise, an independent community fork of Vikunja">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Architecture - vikunja-enterprise">
-<meta name="twitter:description" content="How vikunja-enterprise is built: deployment, packages, request lifecycle, data model, permissions and decisions.">
-<meta name="twitter:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-</head>
-<body class="docs">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="vikunja-enterprise home"><img src="assets/favicon.svg" alt="" width="30" height="30">vikunja-enterprise</a>
-    <nav class="top-nav" aria-label="Main">
-      <ul>
-<li><a href="modules/index.html">Modules</a></li>
-<li><a href="getting-started.html">Get started</a></li>
-<li><a href="api.html">API</a></li>
-<li><a href="architecture.html" aria-current="page">Architecture</a></li>
-<li><a href="roadmap.html">Roadmap</a></li>
-<li><a href="upstream.html">Upstream</a></li>
-        <li><a class="gh" href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub</a></li>
-      </ul>
-    </nav>
-    <details class="menu">
-      <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
-      <nav class="menu-panel" aria-label="Site">
-        <div class="menu-group"><p class="menu-title">Site</p><ul>
-<li><a href="index.html">Home</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub repository</a></li>
-        </ul></div>
-<div class="menu-group"><p class="menu-title">Start</p><ul>
-<li><a href="getting-started.html">Getting started</a></li>
-<li><a href="configuration.html">Configuration</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Modules</p><ul>
-<li><a href="modules/index.html">Overview</a></li>
-<li><a href="modules/custom-fields.html">Custom fields</a></li>
-<li><a href="modules/workflows.html">Workflows</a></li>
-<li><a href="modules/approvals.html">Approvals</a></li>
-<li><a href="modules/automation.html">Automation</a></li>
-<li><a href="modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="modules/forms.html">Forms</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Reference</p><ul>
-<li><a href="api.html">API reference</a></li>
-<li><a href="architecture.html" aria-current="page">Architecture</a></li>
-<li><a href="design.html">Design</a></li>
-<li><a href="roadmap.html">Roadmap and status</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Project</p><ul>
-<li><a href="upstream.html">Relationship to upstream</a></li>
-<li><a href="security.html">Security</a></li>
-<li><a href="contributing.html">Contributing</a></li>
-<li><a href="license.html">License</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Design history</p><ul>
-<li><a href="enterprise/index.html">Overview</a></li>
-<li><a href="enterprise/custom-fields.html">Custom fields design</a></li>
-<li><a href="enterprise/workflow.html">Workflow design</a></li>
-<li><a href="enterprise/forms-approvals.html">Forms and approvals design</a></li>
-<li><a href="enterprise/automation.html">Automation design</a></li>
-<li><a href="enterprise/dashboards.html">Dashboards design</a></li>
-</ul></div>
-      </nav>
-    </details>
-  </div>
-</header>
-<div class="docs-layout">
-<nav class="sidebar" aria-label="Documentation">
-<p class="side-title">Start</p><ul>
-<li><a href="getting-started.html">Getting started</a></li>
-<li><a href="configuration.html">Configuration</a></li>
-</ul>
-<p class="side-title">Modules</p><ul>
-<li><a href="modules/index.html">Overview</a></li>
-<li><a href="modules/custom-fields.html">Custom fields</a></li>
-<li><a href="modules/workflows.html">Workflows</a></li>
-<li><a href="modules/approvals.html">Approvals</a></li>
-<li><a href="modules/automation.html">Automation</a></li>
-<li><a href="modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="modules/forms.html">Forms</a></li>
-</ul>
-<p class="side-title">Reference</p><ul>
-<li><a href="api.html">API reference</a></li>
-<li><a href="architecture.html" aria-current="page">Architecture</a></li>
-<li><a href="design.html">Design</a></li>
-<li><a href="roadmap.html">Roadmap and status</a></li>
-</ul>
-<p class="side-title">Project</p><ul>
-<li><a href="upstream.html">Relationship to upstream</a></li>
-<li><a href="security.html">Security</a></li>
-<li><a href="contributing.html">Contributing</a></li>
-<li><a href="license.html">License</a></li>
-</ul>
-<p class="side-title">Design history</p><ul>
-<li><a href="enterprise/index.html">Overview</a></li>
-<li><a href="enterprise/custom-fields.html">Custom fields design</a></li>
-<li><a href="enterprise/workflow.html">Workflow design</a></li>
-<li><a href="enterprise/forms-approvals.html">Forms and approvals design</a></li>
-<li><a href="enterprise/automation.html">Automation design</a></li>
-<li><a href="enterprise/dashboards.html">Dashboards design</a></li>
-</ul>
-</nav>
-<main id="main" class="doc">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li>Reference</li><li aria-current="page">Architecture</li></ol></nav>
+---
+layout: "docs"
+title: "Architecture"
+description: "How vikunja-enterprise is built: deployment, packages, request lifecycle, data model, permissions and decisions."
+edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md"
+---
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Reference <span aria-hidden="true">/</span> <b aria-current="page">Architecture</b></nav>
 <h1>Architecture</h1>
-<details class="toc-inline"><summary>On this page</summary>
-<nav aria-label="On this page"><ul>
-<li class="toc-2"><a href="#system-context-and-deployment">System context and deployment</a></li>
-<li class="toc-3"><a href="#several-instances">Several instances</a></li>
-<li class="toc-2"><a href="#repository-and-package-map">Repository and package map</a></li>
-<li class="toc-2"><a href="#request-lifecycle-on-apiv2">Request lifecycle on /api/v2</a></li>
-<li class="toc-2"><a href="#data-model">Data model</a></li>
-<li class="toc-2"><a href="#permission-model">Permission model</a></li>
-<li class="toc-2"><a href="#events-and-the-automation-engine">Events and the automation engine</a></li>
-<li class="toc-2"><a href="#workflow-and-status-model">Workflow and status model</a></li>
-<li class="toc-2"><a href="#reports">Reports</a></li>
-<li class="toc-2"><a href="#public-surface">Public surface</a></li>
-<li class="toc-2"><a href="#database-portability-and-migrations">Database portability and migrations</a></li>
-<li class="toc-2"><a href="#frontend-architecture">Frontend architecture</a></li>
-<li class="toc-2"><a href="#architecture-decisions">Architecture decisions</a></li>
-<li class="toc-3"><a href="#1-the-automation-outbox-is-a-table-in-the-main-database-not-a-queue">1. The automation outbox is a table in the main database, not a queue</a></li>
-<li class="toc-3"><a href="#2-workers-run-in-the-server-process">2. Workers run in the server process</a></li>
-<li class="toc-3"><a href="#3-apiv1-is-frozen-everything-the-fork-adds-is-on-apiv2">3. /api/v1 is frozen; everything the fork adds is on /api/v2</a></li>
-<li class="toc-3"><a href="#4-statuses-are-separate-from-kanban-buckets">4. Statuses are separate from kanban buckets</a></li>
-<li class="toc-3"><a href="#5-dashboards-are-widgets-over-task-filters-with-no-snapshot-tables">5. Dashboards are widgets over task filters, with no snapshot tables</a></li>
-<li class="toc-3"><a href="#6-charts-are-hand-written-svg">6. Charts are hand-written SVG</a></li>
-<li class="toc-3"><a href="#7-rules-run-with-their-owners-permissions">7. Rules run with their owner&#x27;s permissions</a></li>
-<li class="toc-3"><a href="#8-the-frontend-uses-only-the-generated-client-and-the-query-modules">8. The frontend uses only the generated client and the query modules</a></li>
-<li class="toc-3"><a href="#9-delivery-is-at-least-once-and-steps-are-idempotent">9. Delivery is at least once, and steps are idempotent</a></li>
-<li class="toc-3"><a href="#10-claiming-uses-a-conditional-update-not-skip-locked">10. Claiming uses a conditional UPDATE, not SKIP LOCKED</a></li>
-<li class="toc-3"><a href="#11-time-buckets-are-computed-in-go">11. Time buckets are computed in Go</a></li>
-<li class="toc-3"><a href="#12-new-features-get-their-own-tables-and-upstream-tables-are-not-altered">12. New features get their own tables, and upstream tables are not altered</a></li>
-<li class="toc-3"><a href="#13-time-based-triggers-use-a-ticker-with-claims-in-the-database">13. Time-based triggers use a ticker with claims in the database</a></li>
-<li class="toc-3"><a href="#14-scripts-run-in-an-embedded-interpreter">14. Scripts run in an embedded interpreter</a></li>
-<li class="toc-3"><a href="#15-public-forms-are-token-only-and-create-tasks-as-the-form-owner">15. Public forms are token-only and create tasks as the form owner</a></li>
-<li class="toc-3"><a href="#16-project-secrets-are-encrypted-with-a-key-derived-from-servicesecret">16. Project secrets are encrypted with a key derived from service.secret</a></li>
-</ul></nav></details>
-<div class="prose">
 <p>This document describes how vikunja-enterprise is built and why. It covers the whole system, but the focus is on what the fork adds to upstream Vikunja: custom fields, workflows, approvals, automation, dashboards and reports, and forms.</p>
 <p>Where a diagram appears, the text next to it carries the same information. Where this document and the code disagree, the code is right; please report the difference.</p>
 <p>Related documents: <a href="index.html">Home</a> (overview), <a href="api.html">API reference</a> (HTTP surface), <a href="design.html">Design</a> (screens), <a href="modules/index.html">Modules</a> (one reference page per module) and <a href="roadmap.html">Roadmap and status</a> (design history and status).</p>
-<h2 id="system-context-and-deployment">System context and deployment <a class="anchor" href="#system-context-and-deployment" aria-label="Link to this section: System context and deployment">#</a></h2>
+<h2 id="system-context-and-deployment"><a class="anchor" href="#system-context-and-deployment" aria-label="Link to this section: System context and deployment">#</a>System context and deployment</h2>
 <p>Vikunja is one Go binary. The same process serves the JSON API, the single-page web app (embedded into the binary from <code>frontend/dist</code>), WebSocket notifications, the optional MCP endpoint, and the automation workers. The image built by this repository's <code>Dockerfile</code> contains that one binary on a <code>scratch</code> base and listens on port <code>3456</code>.</p>
-<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site has no scripts, so it cannot draw it. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L28">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">flowchart LR
+<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site does not draw Mermaid diagrams. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L28">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">flowchart LR
     Browser[&quot;Browser: Vue 3 single-page app&quot;]
     Clients[&quot;API clients: JWT, API tokens, CalDAV&quot;]
     Anon[&quot;Anonymous callers: public forms, incoming webhooks&quot;]
@@ -211,7 +54,7 @@
 <li><strong>Outbound traffic</strong> from automation (<code>http.request</code>, <code>http.fetch</code>) and from upstream's user webhooks goes through the same SSRF-protected HTTP client (<code>outgoingrequests.*</code>).</li>
 <li><strong>TLS</strong> is not terminated by the image. Put a reverse proxy in front and set <code>service.ipextractionmethod</code> and <code>service.trustedproxies</code>, because the per-IP limits of public forms and webhooks use the address the router determines.</li>
 </ul>
-<h3 id="several-instances">Several instances <a class="anchor" href="#several-instances" aria-label="Link to this section: Several instances">#</a></h3>
+<h3 id="several-instances"><a class="anchor" href="#several-instances" aria-label="Link to this section: Several instances">#</a>Several instances</h3>
 <p>Running several replicas against one database is possible, and the fork's engine is written for it:</p>
 <ul>
 <li>Events are claimed by a conditional <code>UPDATE</code>, so a row is processed by exactly one worker, in this process or another.</li>
@@ -219,9 +62,9 @@
 <li>Workers of a replica find events written by other replicas by polling (<code>automation.pollinterval</code>).</li>
 </ul>
 <p>What is per process and therefore only eventually consistent: the cache of which events a project's rules listen to (<code>automation.cachettl</code>, 30 s: a rule enabled on replica A can miss events written by replica B for up to that long), and the in-memory report cache (<code>reports.cachettl</code>, 30 s). Rate-limit counters follow <code>ratelimit.store</code> and <code>keyvalue.type</code>. Which replica count has actually been tested is recorded in the <a href="roadmap.html">roadmap</a>, not here.</p>
-<h2 id="repository-and-package-map">Repository and package map <a class="anchor" href="#repository-and-package-map" aria-label="Link to this section: Repository and package map">#</a></h2>
+<h2 id="repository-and-package-map"><a class="anchor" href="#repository-and-package-map" aria-label="Link to this section: Repository and package map">#</a>Repository and package map</h2>
 <p>The rule for the fork is: <strong>new features live in their own packages, files and tables, and upstream files are touched as little as possible</strong>, so that upstream can be merged. Measured with <code>git diff --name-status</code> against the commit the fork was created from, the changes in <code>pkg/</code> and <code>frontend/src/</code> are mostly added files; about 40 upstream Go files and about 40 upstream frontend files are modified, and most of those modifications are small hooks (an extra expand, a filter field, a cleanup call, a route).</p>
-<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site has no scripts, so it cannot draw it. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L88">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">flowchart TB
+<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site does not draw Mermaid diagrams. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L88">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">flowchart TB
     subgraph HTTP[&quot;HTTP layer&quot;]
         Routes[&quot;pkg/routes: Echo setup, middleware, public paths&quot;]
         V2[&quot;pkg/routes/api/v2: Huma operations&quot;]
@@ -266,9 +109,9 @@
 <tr><td>Tests</td><td><code>pkg/**/*_test.go</code>, <code>pkg/webtests</code></td><td>tests next to every added file, fixtures in <code>pkg/db/fixtures</code></td></tr>
 </tbody></table></div>
 <p><code>veans/</code> is a separate Go module and <code>desktop/</code> is GPL-licensed; neither is touched by the fork.</p>
-<h2 id="request-lifecycle-on-apiv2">Request lifecycle on /api/v2 <a class="anchor" href="#request-lifecycle-on-apiv2" aria-label="Link to this section: Request lifecycle on /api/v2">#</a></h2>
+<h2 id="request-lifecycle-on-apiv2"><a class="anchor" href="#request-lifecycle-on-apiv2" aria-label="Link to this section: Request lifecycle on /api/v2">#</a>Request lifecycle on /api/v2</h2>
 <p><code>/api/v2</code> is built with <a href="https://huma.rocks">Huma</a> on top of Echo. Every operation is registered with <code>huma.Operation</code> in <code>pkg/routes/api/v2/</code>, and the OpenAPI document is generated from the Go types.</p>
-<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site has no scripts, so it cannot draw it. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L142">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">sequenceDiagram
+<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site does not draw Mermaid diagrams. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L142">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">sequenceDiagram
     participant C as Client
     participant E as Echo middleware
     participant H as Huma operation
@@ -304,10 +147,10 @@
 <li><strong>Reads</strong> send an <code>ETag</code> and honour <code>If-None-Match</code> where the operation says so; PATCH operations are synthesised by Huma's AutoPatch from a GET and a PUT on the same path.</li>
 </ol>
 <p>Routes are registered by <code>init()</code> functions through <code>AddRouteRegistrar</code>, so a new resource file is picked up without editing a central list.</p>
-<h2 id="data-model">Data model <a class="anchor" href="#data-model" aria-label="Link to this section: Data model">#</a></h2>
+<h2 id="data-model"><a class="anchor" href="#data-model" aria-label="Link to this section: Data model">#</a>Data model</h2>
 <p>The fork adds 24 tables and changes no upstream table: where it needs per-task data it uses a table keyed by <code>task_id</code> instead of a new column on <code>tasks</code> (see decision 12). Five of the fork's own tables (<code>workflow_transitions</code>, <code>task_status_history</code>, <code>forms</code>, <code>automation_events</code>, <code>automation_rules</code>) were extended by later fork migrations with <code>partialSync</code>.</p>
 <p>First diagram: custom fields, workflows and approvals.</p>
-<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site has no scripts, so it cannot draw it. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L188">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">erDiagram
+<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site does not draw Mermaid diagrams. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L188">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">erDiagram
     projects ||--o{ custom_fields : &quot;has&quot;
     custom_fields ||--o{ custom_field_options : &quot;has&quot;
     tasks ||--o{ task_custom_field_values : &quot;has&quot;
@@ -325,7 +168,7 @@
     approval_requests ||--o{ approval_approvers : &quot;decided by&quot;
     users ||--o{ approval_approvers : &quot;is&quot;</code></pre></figure>
 <p>Second diagram: automation, forms and dashboards.</p>
-<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site has no scripts, so it cannot draw it. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L210">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">erDiagram
+<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site does not draw Mermaid diagrams. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L210">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">erDiagram
     projects ||--o{ automation_rules : &quot;has&quot;
     projects ||--o{ automation_secrets : &quot;has&quot;
     projects ||--o{ automation_events : &quot;outbox&quot;
@@ -350,9 +193,9 @@
 <li><code>automation_events.task_id</code>, <code>rule_id</code>, <code>origin_run_id</code>, and <code>approval_requests.transition_id</code>, <code>from_status_id</code>, <code>to_status_id</code> are nullable or zero where the concept does not apply (an event without a task, an ad-hoc approval).</li>
 <li>Status history keeps the status titles (<code>from_title</code>, <code>to_title</code>) so it stays readable after a status or a whole workflow is deleted.</li>
 </ul>
-<h2 id="permission-model">Permission model <a class="anchor" href="#permission-model" aria-label="Link to this section: Permission model">#</a></h2>
+<h2 id="permission-model"><a class="anchor" href="#permission-model" aria-label="Link to this section: Permission model">#</a>Permission model</h2>
 <p>Nothing the fork adds has its own permission logic. Everything goes through the model's <code>Can*</code> methods, which are built on the project rights upstream already has: <strong>read</strong>, <strong>write</strong> and <strong>admin</strong> on a project, derived from direct shares, team shares, parent projects, ownership and link shares.</p>
-<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site has no scripts, so it cannot draw it. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L242">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">flowchart TB
+<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site does not draw Mermaid diagrams. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L242">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">flowchart TB
     Req[&quot;Request with an identity&quot;] --&gt; Kind{&quot;Which identity&quot;}
     Kind --&gt;|&quot;User JWT&quot;| User[&quot;User: project rights from owner, user shares, team shares, parents&quot;]
     Kind --&gt;|&quot;API token&quot;| Tok[&quot;User rights, narrowed to the token scopes&quot;]
@@ -384,9 +227,9 @@
 <li><strong>Link shares</strong> are not users. They can read what the share allows, never see approvals, never change dashboards, never administer forms, and cannot use the time tracking report.</li>
 <li><strong>Existence does not leak.</strong> Unknown form tokens, webhook tokens that are disabled or have another trigger, and a custom field id of an unreadable project all answer the same error as an unknown id.</li>
 </ul>
-<h2 id="events-and-the-automation-engine">Events and the automation engine <a class="anchor" href="#events-and-the-automation-engine" aria-label="Link to this section: Events and the automation engine">#</a></h2>
+<h2 id="events-and-the-automation-engine"><a class="anchor" href="#events-and-the-automation-engine" aria-label="Link to this section: Events and the automation engine">#</a>Events and the automation engine</h2>
 <p>Upstream already dispatches domain events (<code>TaskCreatedEvent</code>, <code>TaskUpdatedEvent</code>, ...) in process after a transaction commits, through <code>events.DispatchOnCommit</code> and <code>DispatchPending</code>. The fork adds new events (<code>task.status.changed</code>, <code>task.custom-field-value.updated</code>, <code>custom-field.created|updated|deleted</code>, <code>approval.requested|decided|resolved</code>, <code>form.submitted</code>) and one new mechanism, the <strong>transactional hook</strong>.</p>
-<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site has no scripts, so it cannot draw it. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L282">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">flowchart LR
+<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site does not draw Mermaid diagrams. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L282">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">flowchart LR
     Change[&quot;Model change in a transaction&quot;] --&gt; Disp[&quot;events.DispatchOnCommit(session, event)&quot;]
     Disp --&gt; Hook[&quot;Transactional hook: outboxHook&quot;]
     Hook --&gt; Row[&quot;INSERT automation_events row, same transaction&quot;]
@@ -401,7 +244,7 @@
 <p><strong>Claiming and locking.</strong> A row is claimed with <code>UPDATE ... SET status = &#x27;processing&#x27;, locked_until = ?, attempts = attempts + 1 WHERE id = ? AND status = &#x27;pending&#x27;</code> and used only when exactly one row changed. There is no <code>SKIP LOCKED</code>, so the same SQL runs on SQLite, MySQL and PostgreSQL, and two workers (in this process or another replica) never get the same row. Rows left in <code>processing</code> past <code>locked_until</code> go back to <code>pending</code>, or become <code>dead</code> when their attempts are used up; the lock is renewed before every rule of the event because each run has its own timeout. A worker that has nothing to recover does not write at all, because an idle write would take SQLite's write lock on every poll.</p>
 <p><strong>At least once, idempotent.</strong> Delivery is at least once. A run row is inserted first under a unique index on (event, rule), which makes a redelivery find the existing run. The row of a successful step is written in the same transaction as the step's work, so a step recorded as successful was applied exactly once, and a resumed run starts at the first step not recorded as successful. A failure that will repeat (a permission or workflow rejection, an invalid value, a vanished task) fails the run at once; anything else (a database error, a timeout) leaves the run <code>running</code> and puts the event back with exponential backoff (10 s, 20 s, 40 s, ...) until <code>automation.maxattempts</code>, after which the event is <code>dead</code> and the run <code>failed</code>. A run that is resumed checks that the steps it recorded still are the actions at their positions; if the rule was edited so that they are not, the run is aborted with <code>rule_changed</code>.</p>
 <p><strong>The runner.</strong> For one event and one rule the runner: matches the trigger; creates the run; checks the depth, the self-trigger guard, the per-rule rate limit and the owner; evaluates the conditions once, before the first action (a resumed run does not evaluate them again); then executes the actions as steps. Each step runs in its own session with its own timeout (<code>automation.steptimeout</code>), under the run timeout (<code>automation.runtimeout</code>). Every action exists as a <em>plan</em> (reads, checks, resolves templates; used by the dry run) and an <em>apply</em> (writes); a real step is plan followed by apply in one transaction. On SQLite a step begins with a no-op write to its run row, so concurrent steps wait for each other instead of failing on the first write after a read.</p>
-<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site has no scripts, so it cannot draw it. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L305">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">sequenceDiagram
+<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site does not draw Mermaid diagrams. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L305">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">sequenceDiagram
     participant U as Person or system
     participant M as Model and handler
     participant OB as automation_events
@@ -437,7 +280,7 @@
 <li><em>The outbound marker.</em> Every request the engine sends carries the header <code>X-Vikunja-Automation-Depth</code>; the server answers every <code>/api/v1</code> and <code>/api/v2</code> request that carries it with <code>508 Loop Detected</code>, so a rule cannot call the task API or the webhook endpoint of its own instance with any address or token. <code>http.request</code> and <code>http.fetch</code> also refuse URLs that look like this server's webhook endpoints. A reverse proxy that strips the header, or a second hop through an external service that calls back without it, is outside what the guard can see.</li>
 </ol>
 <p><strong>Limits and kill switches.</strong> <code>automation.enabled</code> turns off recording and running for the instance; <code>automation.scripts.enabled</code> turns off scripts. The numeric limits (actions per run, step and run timeout, per-rule rate limit, retries, consecutive failures before a rule is disabled, wait caps, ticker caps, script limits) are tabulated in the <a href="modules/automation.html#limits-and-safety">automation module page</a>. Scripts run in an embedded pure-Go JavaScript interpreter (goja), a fresh one per run, with no file system, process, timers or network except <code>http.fetch</code>. The interpreter runs in a child process (the same binary, on Linux <code>/proc/self/exe</code>, re-executed with <code>VIKUNJA_AUTOMATION_SCRIPT_PROCESS=1</code> and an otherwise empty environment) that has to identify itself with the server's build, that the server kills half a second after the script timeout, that ends itself a second later or when the server is gone, and that has a hard memory limit on Linux (<code>automation.scripts.maxmemory</code>); its host calls come back over a pipe, are checked against the run's limits again and are answered in the step's transaction. At most <code>automation.workers</code> + 2 script processes live at a time (dry runs and checks share two, one per project). Messages are bounded both ways (4 MiB from the child, 8 MiB to it, estimated before encoding). Processes are pooled after a success or an ordinary exception when their memory is back to what a new process has. Blame is default-deny once a process got the script; failures before that are temporary and do not count against the rule, nor does a SIGKILL the server did not send. The child is not a sandbox: it runs as the server's user and is reused across projects; the checks against it are about protocol robustness and resource bounds.</p>
-<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site has no scripts, so it cannot draw it. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L346">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">sequenceDiagram
+<figure class="diagram"><figcaption>Diagram, shown as its Mermaid source. This site does not draw Mermaid diagrams. <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md#L346">View the rendered diagram on GitHub</a>.</figcaption><pre><code class="language-mermaid">sequenceDiagram
     participant S as External sender
     participant RT as Router and Huma
     participant A as ReceiveWebhook
@@ -455,7 +298,7 @@
     A-&gt;&gt;DB: insert targeted event for this rule only
     A--&gt;&gt;S: 202 queued
     W-&gt;&gt;DB: claim event, run the rule with event.payload</code></pre></figure>
-<h2 id="workflow-and-status-model">Workflow and status model <a class="anchor" href="#workflow-and-status-model" aria-label="Link to this section: Workflow and status model">#</a></h2>
+<h2 id="workflow-and-status-model"><a class="anchor" href="#workflow-and-status-model" aria-label="Link to this section: Workflow and status model">#</a>Workflow and status model</h2>
 <p>A status is <strong>not</strong> a kanban bucket. The status is a property of the task and the same in every view; a bucket is how one kanban view groups tasks. A project without a workflow behaves exactly like upstream.</p>
 <ul>
 <li>A project has at most one workflow (<code>workflows.project_id</code> is unique) with statuses (<code>open</code>, <code>in_progress</code>, <code>done</code>, <code>cancelled</code> categories, exactly one initial), and transitions between pairs of statuses. With <code>restrict_transitions</code> off every change is allowed and the transition rows only carry extra rules; with it on only listed transitions are allowed.</li>
@@ -466,7 +309,7 @@
 <li><strong>Approvals as gated transitions.</strong> A transition with <code>requires_approval</code> runs all other checks first. It then does not move the task: it creates, or returns, a pending approval request (<code>POST /tasks/{task}/status</code> answers <code>202</code>). When the request is approved, the same function runs again as the requester with only the approval requirement bypassed; if something no longer holds, the request is <code>cancelled</code> with a machine-readable reason and the status does not change. Callers that change the status as a side effect (the done checkbox, bulk updates, a task created done) are refused with <code>409</code> and code <code>24007</code>, create nothing, and the response says whether a request can be made. System transitions (re-opening a repeating task, the move after a rejection, removing a status) never ask. Concurrency is handled by taking the write lock of the request first and using conditional updates on <code>status = pending</code>, so two approvers deciding at once, or a decision racing a cancel, serialize and the loser gets <code>409</code> / <code>24002</code>.</li>
 <li><strong>Moving a task to another project</strong> resets its status to that project's initial status (or none), keeps history, and applies the same checks to a task that is done when it arrives.</li>
 </ul>
-<h2 id="reports">Reports <a class="anchor" href="#reports" aria-label="Link to this section: Reports">#</a></h2>
+<h2 id="reports"><a class="anchor" href="#reports" aria-label="Link to this section: Reports">#</a>Reports</h2>
 <p><code>POST /api/v2/reports/tasks</code> and its siblings aggregate tasks; dashboards are widgets whose configs hold report requests.</p>
 <ul>
 <li><strong>Scope and permissions.</strong> The set of tasks is the one the task list would show the viewer (<code>readableTasksQuery</code> with the shared filter conversion), so the filter syntax, including <code>status</code>, <code>status_category</code> and <code>cf_&lt;id&gt;</code>, is the one people know from views.</li>
@@ -476,7 +319,7 @@
 <li><strong>Cache.</strong> Results are cached in memory per authenticated identity and normalized request for <code>reports.cachettl</code> (30 s), at most 256 entries, with no invalidation. <code>reports.cachettl: 0</code> disables it.</li>
 <li><strong>Known gaps</strong> (the response size is unbounded in groups x children x buckets; the time tracking report builds <code>IN</code> lists from task ids) are listed in the <a href="roadmap.html">roadmap</a>.</li>
 </ul>
-<h2 id="public-surface">Public surface <a class="anchor" href="#public-surface" aria-label="Link to this section: Public surface">#</a></h2>
+<h2 id="public-surface"><a class="anchor" href="#public-surface" aria-label="Link to this section: Public surface">#</a>Public surface</h2>
 <p>Almost everything in <code>/api/v2</code> needs authentication. The unauthenticated additions of the fork are small and each is bounded:</p>
 <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Endpoint</th><th scope="col">Credential</th><th scope="col">How it is bounded</th></tr></thead><tbody>
 <tr><td><code>GET /forms/{token}</code>, <code>GET /forms/{token}/logo</code>, <code>POST /forms/{token}/submissions</code>, <code>POST /forms/{token}/submissions/multipart</code></td><td>The unguessable form token. A request that sends an <code>Authorization</code> header is authenticated like any other (optional auth), which is how forms for signed-in users share the route.</td><td>A per-IP request floor per minute (<code>forms.public.requestratelimit</code>, router middleware); per-IP and per-form submission limits per hour, counted in the database from a salted IP hash so they hold across replicas; a honeypot; JSON body size (<code>forms.maxbodysize</code>); attachments off for public forms unless <code>forms.public.attachments</code>; file count and size limits; a maximum number of submissions enforced with one conditional <code>UPDATE</code> inside the submission transaction; a close date; <code>forms.enabled</code> and <code>forms.public.enabled</code> kill switches.</td></tr>
@@ -484,7 +327,7 @@
 </tbody></table></div>
 <p>What an anonymous form submitter can do: read one form's definition (title, description, shown fields with their options, success behaviour, file limits; never the project, owner, count, hidden fields or defaults) and create one task per accepted submission, as the form owner, in the form's project, with the fields the form asks for and the presets the admin chose. They cannot choose where the task goes, set hidden fields, see the task or its id, or learn how many submissions exist. Every text they send is escaped, sanitized by an allow-list or stored as plain text. The routes set no cookies and use no CSRF token because nothing depends on ambient credentials; <code>application/json</code> is required, so a cross-site HTML form cannot post to the JSON endpoint.</p>
 <p>The other public paths (<code>/info</code>, <code>/health</code>, the OpenAPI document, the docs page, login and registration) are upstream's.</p>
-<h2 id="database-portability-and-migrations">Database portability and migrations <a class="anchor" href="#database-portability-and-migrations" aria-label="Link to this section: Database portability and migrations">#</a></h2>
+<h2 id="database-portability-and-migrations"><a class="anchor" href="#database-portability-and-migrations" aria-label="Link to this section: Database portability and migrations">#</a>Database portability and migrations</h2>
 <p>Every query and migration of the fork is written to run on all three engines. The fork tests and supports SQLite and PostgreSQL; MySQL and MariaDB are kept compatible by the rules below but are not tested and not guaranteed. The documented minimum versions (from <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/.agents/docs/databases.md">.agents/docs/databases.md</a>) are MySQL 8.0, MariaDB 10.2, PostgreSQL 9.5 and SQLite 3.25. They come from hand-written SQL in the code, not from a startup check, and CI tests only the newest versions. Which databases the fork's own suites have been run on is recorded in the <a href="roadmap.html">roadmap</a>.</p>
 <p>Rules the fork follows:</p>
 <ul>
@@ -493,7 +336,7 @@
 <li>SQLite is a file in WAL mode. A transaction that reads and then writes fails at once when another connection holds the write lock, and <code>busy_timeout</code> cannot fix that, so every automation step begins with a write; a genuinely busy database is a temporary failure and is retried. The roadmap lists the broader SQLite locking behaviour as an open decision.</li>
 <li><strong>Migrations.</strong> The fork's migrations are <code>pkg/migration/20261122120000.go</code> to <code>20261128100000.go</code>. Each declares only what it adds. A plain <code>tx.Sync</code> is used only for brand-new tables, because xorm's <code>Sync</code> drops every index and constraint the struct does not declare; changes to existing tables use <code>partialSync</code>, which preserves them, and a new unique index on an existing table is created explicitly. Time columns are <code>time.Time</code>. Each brand-new-table migration has a <code>Rollback</code> that drops its tables. See the <code>migration</code> skill in <code>.agents/skills/migration/SKILL.md</code>.</li>
 </ul>
-<h2 id="frontend-architecture">Frontend architecture <a class="anchor" href="#frontend-architecture" aria-label="Link to this section: Frontend architecture">#</a></h2>
+<h2 id="frontend-architecture"><a class="anchor" href="#frontend-architecture" aria-label="Link to this section: Frontend architecture">#</a>Frontend architecture</h2>
 <p>The web client is Vue 3 and TypeScript, built with Vite, in <code>frontend/</code>. State is Pinia for session and configuration and TanStack Query for server data; routing is vue-router; internationalization is vue-i18n. The styling base is Bulma (via <code>bulma-css-variables</code>) with CSS custom properties; Tailwind utilities exist with a <code>tw</code> prefix.</p>
 <ul>
 <li><strong>API access goes only through the generated client</strong> in <code>frontend/src/client/generated</code> and the query modules in <code>frontend/src/client/queries</code>. The client is generated from the OpenAPI document of the Go code (<code>mage generate:frontend-client</code>), so the frontend and backend share types. Importing <code>axios</code> or the legacy <code>models</code>, <code>modelTypes</code> or <code>services</code> paths is a lint error. Each feature has a query module (<code>customFields.ts</code>, <code>workflow.ts</code>, <code>approvals.ts</code>, <code>automation.ts</code>, <code>automationSecrets.ts</code>, <code>dashboards.ts</code>, <code>reports.ts</code>, <code>reportWidgets.ts</code>, <code>forms.ts</code>) with a key factory, query options, mutation options and thin hooks. See <a href="api.html#the-generated-frontend-client">API.md</a>.</li>
@@ -504,174 +347,101 @@
 <li><strong>i18n.</strong> The English source is <code>frontend/src/i18n/lang/en.json</code> (and <code>pkg/i18n/lang/en.json</code> for the API). The fork's strings are also translated into Turkish in <code>tr-TR.json</code>, kept in the repository. Other languages are synced from Crowdin, so the fork's new strings appear in English there until translated. A unit test checks the translation keys of the automation catalog against <code>en.json</code> and <code>tr-TR.json</code>.</li>
 <li><strong>Styling and layout decisions</strong> are in <a href="design.html">Design</a>.</li>
 </ul>
-<h2 id="architecture-decisions">Architecture decisions <a class="anchor" href="#architecture-decisions" aria-label="Link to this section: Architecture decisions">#</a></h2>
+<h2 id="architecture-decisions"><a class="anchor" href="#architecture-decisions" aria-label="Link to this section: Architecture decisions">#</a>Architecture decisions</h2>
 <p>Each decision states the context, what was decided, and the consequences including the trade-offs. They are drawn from the design documents in <code>docs/enterprise/</code> and from the code.</p>
-<h3 id="1-the-automation-outbox-is-a-table-in-the-main-database-not-a-queue">1. The automation outbox is a table in the main database, not a queue <a class="anchor" href="#1-the-automation-outbox-is-a-table-in-the-main-database-not-a-queue" aria-label="Link to this section: 1. The automation outbox is a table in the main database, not a queue">#</a></h3>
+<h3 id="1-the-automation-outbox-is-a-table-in-the-main-database-not-a-queue"><a class="anchor" href="#1-the-automation-outbox-is-a-table-in-the-main-database-not-a-queue" aria-label="Link to this section: 1. The automation outbox is a table in the main database, not a queue">#</a>1. The automation outbox is a table in the main database, not a queue</h3>
 <ul>
 <li><strong>Context.</strong> Automation needs durable, at-least-once delivery of events that must not exist for a rolled back change and must not be lost when a change commits. The project's principle is one image and one process, with no Redis requirement.</li>
 <li><strong>Decision.</strong> Events are rows in <code>automation_events</code>, inserted by a transactional hook in the same transaction as the change that caused them.</li>
 <li><strong>Consequences.</strong> No new infrastructure, and atomicity with the change comes for free. The cost is database load (polling, an extra insert per relevant change), a polling delay for events written by other replicas (<code>automation.pollinterval</code>), and a gap for code paths that commit their own sessions (cron jobs, CalDAV, importers), where a failed outbox insert is only logged.</li>
 </ul>
-<h3 id="2-workers-run-in-the-server-process">2. Workers run in the server process <a class="anchor" href="#2-workers-run-in-the-server-process" aria-label="Link to this section: 2. Workers run in the server process">#</a></h3>
+<h3 id="2-workers-run-in-the-server-process"><a class="anchor" href="#2-workers-run-in-the-server-process" aria-label="Link to this section: 2. Workers run in the server process">#</a>2. Workers run in the server process</h3>
 <ul>
 <li><strong>Context.</strong> Rules must run when events happen, and operators should not have to deploy a second component.</li>
 <li><strong>Decision.</strong> <code>automation.workers</code> goroutines and a ticker start with the server (<code>automation.Init</code>).</li>
 <li><strong>Consequences.</strong> Simple deployment and shutdown (a run interrupted by shutdown is resumed by another process when its lock expires). Automation shares CPU and memory with the API, so a heavy rule competes with requests; the limits and the kill switches exist for that reason. Scripts are the exception: they run in child processes (decision 14) with a cap on their number, so a script cannot hold a worker much past its timeout (plus the host call in flight) or, on Linux, exhaust the server's memory.</li>
 </ul>
-<h3 id="3-apiv1-is-frozen-everything-the-fork-adds-is-on-apiv2">3. <code>/api/v1</code> is frozen; everything the fork adds is on <code>/api/v2</code> <a class="anchor" href="#3-apiv1-is-frozen-everything-the-fork-adds-is-on-apiv2" aria-label="Link to this section: 3. /api/v1 is frozen; everything the fork adds is on /api/v2">#</a></h3>
+<h3 id="3-apiv1-is-frozen-everything-the-fork-adds-is-on-apiv2"><a class="anchor" href="#3-apiv1-is-frozen-everything-the-fork-adds-is-on-apiv2" aria-label="Link to this section: 3. /api/v1 is frozen; everything the fork adds is on /api/v2">#</a>3. <code>/api/v1</code> is frozen; everything the fork adds is on <code>/api/v2</code></h3>
 <ul>
 <li><strong>Context.</strong> Upstream is moving to a Huma-based <code>/api/v2</code> with a generated OpenAPI document and a generated client; <code>/api/v1</code> is supported but does not grow.</li>
 <li><strong>Decision.</strong> Every new route of the fork is a v2 operation. v1 is touched only for bug fixes and ports.</li>
 <li><strong>Consequences.</strong> The fork's routes are typed, documented in OpenAPI, and available to the generated client. They are not available on v1, and v1 clients (including anything built against the old frontend services) cannot use them. The fork's v2 operations are not exposed over MCP unless added to the allow-list, and none is.</li>
 </ul>
-<h3 id="4-statuses-are-separate-from-kanban-buckets">4. Statuses are separate from kanban buckets <a class="anchor" href="#4-statuses-are-separate-from-kanban-buckets" aria-label="Link to this section: 4. Statuses are separate from kanban buckets">#</a></h3>
+<h3 id="4-statuses-are-separate-from-kanban-buckets"><a class="anchor" href="#4-statuses-are-separate-from-kanban-buckets" aria-label="Link to this section: 4. Statuses are separate from kanban buckets">#</a>4. Statuses are separate from kanban buckets</h3>
 <ul>
 <li><strong>Context.</strong> Upstream knows <code>done</code> and a kanban bucket, which belongs to one view. A project needs real statuses that are the same in every view and have rules.</li>
 <li><strong>Decision.</strong> A status is a property of the task (<code>task_statuses</code>), with its own workflow, transitions and history. A kanban view can opt into a status mode in which columns are statuses; there are no stored buckets and a column's bucket id is the negated status id.</li>
 <li><strong>Consequences.</strong> Statuses work in lists, tables, filters, reports and automation, not only on boards, and manual kanban views keep working unchanged. The cost is a second concept next to buckets, a derived bucket list, negative bucket ids that some code must understand, and extra rejection codes for bucket management in status views.</li>
 </ul>
-<h3 id="5-dashboards-are-widgets-over-task-filters-with-no-snapshot-tables">5. Dashboards are widgets over task filters, with no snapshot tables <a class="anchor" href="#5-dashboards-are-widgets-over-task-filters-with-no-snapshot-tables" aria-label="Link to this section: 5. Dashboards are widgets over task filters, with no snapshot tables">#</a></h3>
+<h3 id="5-dashboards-are-widgets-over-task-filters-with-no-snapshot-tables"><a class="anchor" href="#5-dashboards-are-widgets-over-task-filters-with-no-snapshot-tables" aria-label="Link to this section: 5. Dashboards are widgets over task filters, with no snapshot tables">#</a>5. Dashboards are widgets over task filters, with no snapshot tables</h3>
 <ul>
 <li><strong>Context.</strong> A dashboard must never show more than its viewer may read, and should use the vocabulary people already know.</li>
 <li><strong>Decision.</strong> A widget stores a filter and display options. Every number is computed at request time over the tasks the viewer can read, using the task list's own query builder. There are no stored aggregates.</li>
 <li><strong>Consequences.</strong> There is one permission implementation, and numbers are always current. The cost is query load at request time (mitigated by a short in-memory cache with no invalidation), no history of past values, and the need for hard bounds on groups, buckets and rows. Status-time and &quot;created vs done&quot; are computed from existing history and dates.</li>
 </ul>
-<h3 id="6-charts-are-hand-written-svg">6. Charts are hand-written SVG <a class="anchor" href="#6-charts-are-hand-written-svg" aria-label="Link to this section: 6. Charts are hand-written SVG">#</a></h3>
+<h3 id="6-charts-are-hand-written-svg"><a class="anchor" href="#6-charts-are-hand-written-svg" aria-label="Link to this section: 6. Charts are hand-written SVG">#</a>6. Charts are hand-written SVG</h3>
 <ul>
 <li><strong>Context.</strong> A charting library adds a dependency, a bundle size and its own theming and accessibility story.</li>
 <li><strong>Decision.</strong> Bar, stacked and grouped bar, donut, line and number tile are small Vue components over plain SVG, themed with the existing CSS variables, with a tooltip on hover and focus, an <code>aria-label</code> per mark and a hidden data table.</li>
 <li><strong>Consequences.</strong> No dependency, consistent theming and dark mode, and control over accessibility. The cost is that every chart feature is code to maintain and there are only the chart types that were written.</li>
 </ul>
-<h3 id="7-rules-run-with-their-owners-permissions">7. Rules run with their owner's permissions <a class="anchor" href="#7-rules-run-with-their-owners-permissions" aria-label="Link to this section: 7. Rules run with their owner&#x27;s permissions">#</a></h3>
+<h3 id="7-rules-run-with-their-owners-permissions"><a class="anchor" href="#7-rules-run-with-their-owners-permissions" aria-label="Link to this section: 7. Rules run with their owner&#x27;s permissions">#</a>7. Rules run with their owner's permissions</h3>
 <ul>
 <li><strong>Context.</strong> A rule acts without a person in the loop; it must not become a way to exceed one's rights.</li>
 <li><strong>Decision.</strong> The saving admin becomes the owner; every action runs through the normal model functions as the owner; the owner is re-checked at run time and the rule is disabled when the owner is gone or no longer an admin.</li>
 <li><strong>Consequences.</strong> Actions can never do more than the owner could by hand, and there is no special automation permission to audit. The trade-offs: a rule silently stops working (it is disabled with a reason) when its owner's rights change, and a project admin who writes scripts can read that project's secrets.</li>
 </ul>
-<h3 id="8-the-frontend-uses-only-the-generated-client-and-the-query-modules">8. The frontend uses only the generated client and the query modules <a class="anchor" href="#8-the-frontend-uses-only-the-generated-client-and-the-query-modules" aria-label="Link to this section: 8. The frontend uses only the generated client and the query modules">#</a></h3>
+<h3 id="8-the-frontend-uses-only-the-generated-client-and-the-query-modules"><a class="anchor" href="#8-the-frontend-uses-only-the-generated-client-and-the-query-modules" aria-label="Link to this section: 8. The frontend uses only the generated client and the query modules">#</a>8. The frontend uses only the generated client and the query modules</h3>
 <ul>
 <li><strong>Context.</strong> Hand-written service classes and models drift from the API.</li>
 <li><strong>Decision.</strong> The client is generated from the OpenAPI document; feature code goes through typed query modules; legacy imports are lint errors; <code>mage check:frontend-client</code> verifies the generated output is current and reproducible.</li>
 <li><strong>Consequences.</strong> Types follow the backend, and the cache rules are uniform. The cost is that every API change requires regenerating and committing the client, and that bootstrap calls are the documented exceptions.</li>
 </ul>
-<h3 id="9-delivery-is-at-least-once-and-steps-are-idempotent">9. Delivery is at least once, and steps are idempotent <a class="anchor" href="#9-delivery-is-at-least-once-and-steps-are-idempotent" aria-label="Link to this section: 9. Delivery is at least once, and steps are idempotent">#</a></h3>
+<h3 id="9-delivery-is-at-least-once-and-steps-are-idempotent"><a class="anchor" href="#9-delivery-is-at-least-once-and-steps-are-idempotent" aria-label="Link to this section: 9. Delivery is at least once, and steps are idempotent">#</a>9. Delivery is at least once, and steps are idempotent</h3>
 <ul>
 <li><strong>Context.</strong> Exactly-once is not available across a database transaction and an external side effect.</li>
 <li><strong>Decision.</strong> A unique (event, rule) run row and a unique (run, position) step row, written in the step's transaction, make a redelivery or a retry skip what already succeeded.</li>
 <li><strong>Consequences.</strong> Internal effects happen once. External effects (an HTTP request) are not rolled back if the step fails afterwards, and are sent again when the commit fails after the request went out, so receivers must tolerate duplicates.</li>
 </ul>
-<h3 id="10-claiming-uses-a-conditional-update-not-skip-locked">10. Claiming uses a conditional UPDATE, not <code>SKIP LOCKED</code> <a class="anchor" href="#10-claiming-uses-a-conditional-update-not-skip-locked" aria-label="Link to this section: 10. Claiming uses a conditional UPDATE, not SKIP LOCKED">#</a></h3>
+<h3 id="10-claiming-uses-a-conditional-update-not-skip-locked"><a class="anchor" href="#10-claiming-uses-a-conditional-update-not-skip-locked" aria-label="Link to this section: 10. Claiming uses a conditional UPDATE, not SKIP LOCKED">#</a>10. Claiming uses a conditional UPDATE, not <code>SKIP LOCKED</code></h3>
 <ul>
 <li><strong>Context.</strong> Several workers and replicas must never process the same event, on three databases whose minimum versions differ.</li>
 <li><strong>Decision.</strong> <code>UPDATE ... WHERE id = ? AND status = &#x27;pending&#x27;</code>, used only when one row changed.</li>
 <li><strong>Consequences.</strong> The same SQL on every engine and no dependency on newer syntax. Contention costs wasted attempts rather than blocking, and the claim batch is one event so that a lock covers one run timeout.</li>
 </ul>
-<h3 id="11-time-buckets-are-computed-in-go">11. Time buckets are computed in Go <a class="anchor" href="#11-time-buckets-are-computed-in-go" aria-label="Link to this section: 11. Time buckets are computed in Go">#</a></h3>
+<h3 id="11-time-buckets-are-computed-in-go"><a class="anchor" href="#11-time-buckets-are-computed-in-go" aria-label="Link to this section: 11. Time buckets are computed in Go">#</a>11. Time buckets are computed in Go</h3>
 <ul>
 <li><strong>Context.</strong> Date truncation differs per database and time zone support tables are not available everywhere.</li>
 <li><strong>Decision.</strong> Bucket boundaries are computed in the requested time zone in Go and passed to the query as <code>CASE WHEN</code> expressions.</li>
 <li><strong>Consequences.</strong> Daylight saving is exact and no dialect function is needed. Boundaries are formatted at second precision, there is one time zone per request, the week starts on Monday and is not configurable.</li>
 </ul>
-<h3 id="12-new-features-get-their-own-tables-and-upstream-tables-are-not-altered">12. New features get their own tables, and upstream tables are not altered <a class="anchor" href="#12-new-features-get-their-own-tables-and-upstream-tables-are-not-altered" aria-label="Link to this section: 12. New features get their own tables, and upstream tables are not altered">#</a></h3>
+<h3 id="12-new-features-get-their-own-tables-and-upstream-tables-are-not-altered"><a class="anchor" href="#12-new-features-get-their-own-tables-and-upstream-tables-are-not-altered" aria-label="Link to this section: 12. New features get their own tables, and upstream tables are not altered">#</a>12. New features get their own tables, and upstream tables are not altered</h3>
 <ul>
 <li><strong>Context.</strong> Upstream should stay mergeable.</li>
 <li><strong>Decision.</strong> Per-task fork data lives in separate tables keyed by task id (<code>task_statuses</code>, <code>task_custom_field_values</code>, <code>automation_task_origins</code>), and new columns appear only on the fork's own tables, added with <code>partialSync</code>.</li>
 <li><strong>Consequences.</strong> Upstream migrations and models rarely conflict with the fork. The cost is joins, extra queries to load embedded data (done in a fixed number of queries per page), and lifecycle code in a few upstream paths (project duplicate, purge, task move) to keep the fork's rows consistent.</li>
 </ul>
-<h3 id="13-time-based-triggers-use-a-ticker-with-claims-in-the-database">13. Time-based triggers use a ticker with claims in the database <a class="anchor" href="#13-time-based-triggers-use-a-ticker-with-claims-in-the-database" aria-label="Link to this section: 13. Time-based triggers use a ticker with claims in the database">#</a></h3>
+<h3 id="13-time-based-triggers-use-a-ticker-with-claims-in-the-database"><a class="anchor" href="#13-time-based-triggers-use-a-ticker-with-claims-in-the-database" aria-label="Link to this section: 13. Time-based triggers use a ticker with claims in the database">#</a>13. Time-based triggers use a ticker with claims in the database</h3>
 <ul>
 <li><strong>Context.</strong> Schedule, overdue and due-soon cannot be driven by model events, and several replicas must not fire twice.</li>
 <li><strong>Decision.</strong> Every process ticks; a firing is claimed in the same transaction that writes the events, by a conditional update of <code>last_fired_at</code> or by the unique (rule, task) marker.</li>
 <li><strong>Consequences.</strong> Replicas coordinate through the database only. The cost is a tick resolution (30 s by default, cron has one-minute resolution), arming logic so that existing late tasks do not fire, caps per tick, and a separate loop-guard story for tasks created by rules.</li>
 </ul>
-<h3 id="14-scripts-run-in-an-embedded-interpreter">14. Scripts run in an embedded interpreter <a class="anchor" href="#14-scripts-run-in-an-embedded-interpreter" aria-label="Link to this section: 14. Scripts run in an embedded interpreter">#</a></h3>
+<h3 id="14-scripts-run-in-an-embedded-interpreter"><a class="anchor" href="#14-scripts-run-in-an-embedded-interpreter" aria-label="Link to this section: 14. Scripts run in an embedded interpreter">#</a>14. Scripts run in an embedded interpreter</h3>
 <ul>
 <li><strong>Context.</strong> Some rules need logic that building blocks cannot express.</li>
 <li><strong>Decision.</strong> JavaScript through goja, a fresh interpreter per run, frozen read-only globals, an API that calls the same plans and permission checks as the actions, and hard limits (wall clock, API calls, HTTP requests, response and log sizes, call stack, memory). The interpreter runs in a child process of the server: the same binary re-executed with a marker variable (the <code>init</code> of <code>pkg/automation/script</code> turns any binary that imports it into the script process, so the scratch container image and the test binaries need nothing else), JSON over stdin/stdout, killed half a second after the script timeout, an address-space limit on Linux, a watchdog in the child (it exits after the deadline or when its parent is gone; the scheduler preempts the native call, so it runs with <code>GOMAXPROCS=1</code> too; a CPU-time rlimit was rejected because the Go runtime ignores <code>SIGXCPU</code>), a hello with the build, sequence numbers and a line limit checked before buffering. goja checks its interrupt only between JavaScript instructions, so a single native call (an array built-in over <code>{length: 2**53 - 1}</code>, a huge allocation, <code>eval</code> of a huge source) could otherwise hold a worker forever or end the server with a fatal out-of-memory error; wrapping the built-ins was rejected because the class is open-ended (every built-in that loops over a length, iterators, <code>apply</code>, the parser, big integers). Processes are pooled (one per worker plus one) and reused only after a success or an ordinary exception and only when the next script gets the memory of a new process (the Go runtime keeps its address space, so a process that grew is retired). Live processes are capped at workers + 2, so dry runs cannot take a worker's process. Sandboxing the child (another user, seccomp, namespaces) was not done: an interpreter escape is a compromise of the server.</li>
 <li><strong>Consequences.</strong> No external runtime and no escape to Go objects. About 0.7 ms of overhead per script with a pooled process, about 25 ms to start one. The hard memory limit exists on Linux only; on macOS, the BSDs and Windows a script is still killed at its deadline. The Go runtime takes part of the limit: at 256 MiB a script gets about 190 MiB in one typed array. A worker is held at most for the timeout plus half a second plus the host call in flight. A script that waits holds its step's transaction open. Secrets are protected from display, not from the script author, which is why writing scripts needs project admin and why <code>automation.scripts.enabled</code> exists.</li>
 </ul>
-<h3 id="15-public-forms-are-token-only-and-create-tasks-as-the-form-owner">15. Public forms are token-only and create tasks as the form owner <a class="anchor" href="#15-public-forms-are-token-only-and-create-tasks-as-the-form-owner" aria-label="Link to this section: 15. Public forms are token-only and create tasks as the form owner">#</a></h3>
+<h3 id="15-public-forms-are-token-only-and-create-tasks-as-the-form-owner"><a class="anchor" href="#15-public-forms-are-token-only-and-create-tasks-as-the-form-owner" aria-label="Link to this section: 15. Public forms are token-only and create tasks as the form owner">#</a>15. Public forms are token-only and create tasks as the form owner</h3>
 <ul>
 <li><strong>Context.</strong> Anyone with a link must be able to submit without an account, and the result must obey workflows and validation.</li>
 <li><strong>Decision.</strong> The form token is the credential; submissions go through the normal task create path as the owner, in one transaction; the public response never contains project data.</li>
 <li><strong>Consequences.</strong> Workflows, field validation and automation apply to submissions. Abuse is bounded by limits rather than prevented by identity, and a form disables itself when its owner loses write access. Several open points (per-IP limits count full IPv6 addresses, hourly limits are check-then-insert) are listed in the roadmap.</li>
 </ul>
-<h3 id="16-project-secrets-are-encrypted-with-a-key-derived-from-servicesecret">16. Project secrets are encrypted with a key derived from <code>service.secret</code> <a class="anchor" href="#16-project-secrets-are-encrypted-with-a-key-derived-from-servicesecret" aria-label="Link to this section: 16. Project secrets are encrypted with a key derived from service.secret">#</a></h3>
+<h3 id="16-project-secrets-are-encrypted-with-a-key-derived-from-servicesecret"><a class="anchor" href="#16-project-secrets-are-encrypted-with-a-key-derived-from-servicesecret" aria-label="Link to this section: 16. Project secrets are encrypted with a key derived from service.secret">#</a>16. Project secrets are encrypted with a key derived from <code>service.secret</code></h3>
 <ul>
 <li><strong>Context.</strong> Rules need credentials (signing keys, tokens) that must not be shown anywhere.</li>
 <li><strong>Decision.</strong> AES-256-GCM per value, key derived with HKDF-SHA256 from <code>service.secret</code>, with the project id and name authenticated; values are write-only in the API and masked in everything a run stores.</li>
 <li><strong>Consequences.</strong> No extra key to manage. Changing <code>service.secret</code> makes every secret unreadable until it is set again (the API lists them as <code>unreadable</code>), and there is no rotation or versioning beyond the <code>v1:</code> prefix.</li>
 </ul>
-</div>
-<p class="edit"><a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/ARCHITECTURE.md">Source of this page on GitHub</a></p>
-<nav class="pager" aria-label="Pages"><a class="prev" href="api.html" rel="prev"><span>Previous</span>API reference</a><a class="next" href="design.html" rel="next"><span>Next</span>Design</a></nav>
-</main>
-<nav class="toc-aside" aria-label="On this page"><p class="side-title">On this page</p><ul>
-<li class="toc-2"><a href="#system-context-and-deployment">System context and deployment</a></li>
-<li class="toc-3"><a href="#several-instances">Several instances</a></li>
-<li class="toc-2"><a href="#repository-and-package-map">Repository and package map</a></li>
-<li class="toc-2"><a href="#request-lifecycle-on-apiv2">Request lifecycle on /api/v2</a></li>
-<li class="toc-2"><a href="#data-model">Data model</a></li>
-<li class="toc-2"><a href="#permission-model">Permission model</a></li>
-<li class="toc-2"><a href="#events-and-the-automation-engine">Events and the automation engine</a></li>
-<li class="toc-2"><a href="#workflow-and-status-model">Workflow and status model</a></li>
-<li class="toc-2"><a href="#reports">Reports</a></li>
-<li class="toc-2"><a href="#public-surface">Public surface</a></li>
-<li class="toc-2"><a href="#database-portability-and-migrations">Database portability and migrations</a></li>
-<li class="toc-2"><a href="#frontend-architecture">Frontend architecture</a></li>
-<li class="toc-2"><a href="#architecture-decisions">Architecture decisions</a></li>
-<li class="toc-3"><a href="#1-the-automation-outbox-is-a-table-in-the-main-database-not-a-queue">1. The automation outbox is a table in the main database, not a queue</a></li>
-<li class="toc-3"><a href="#2-workers-run-in-the-server-process">2. Workers run in the server process</a></li>
-<li class="toc-3"><a href="#3-apiv1-is-frozen-everything-the-fork-adds-is-on-apiv2">3. /api/v1 is frozen; everything the fork adds is on /api/v2</a></li>
-<li class="toc-3"><a href="#4-statuses-are-separate-from-kanban-buckets">4. Statuses are separate from kanban buckets</a></li>
-<li class="toc-3"><a href="#5-dashboards-are-widgets-over-task-filters-with-no-snapshot-tables">5. Dashboards are widgets over task filters, with no snapshot tables</a></li>
-<li class="toc-3"><a href="#6-charts-are-hand-written-svg">6. Charts are hand-written SVG</a></li>
-<li class="toc-3"><a href="#7-rules-run-with-their-owners-permissions">7. Rules run with their owner&#x27;s permissions</a></li>
-<li class="toc-3"><a href="#8-the-frontend-uses-only-the-generated-client-and-the-query-modules">8. The frontend uses only the generated client and the query modules</a></li>
-<li class="toc-3"><a href="#9-delivery-is-at-least-once-and-steps-are-idempotent">9. Delivery is at least once, and steps are idempotent</a></li>
-<li class="toc-3"><a href="#10-claiming-uses-a-conditional-update-not-skip-locked">10. Claiming uses a conditional UPDATE, not SKIP LOCKED</a></li>
-<li class="toc-3"><a href="#11-time-buckets-are-computed-in-go">11. Time buckets are computed in Go</a></li>
-<li class="toc-3"><a href="#12-new-features-get-their-own-tables-and-upstream-tables-are-not-altered">12. New features get their own tables, and upstream tables are not altered</a></li>
-<li class="toc-3"><a href="#13-time-based-triggers-use-a-ticker-with-claims-in-the-database">13. Time-based triggers use a ticker with claims in the database</a></li>
-<li class="toc-3"><a href="#14-scripts-run-in-an-embedded-interpreter">14. Scripts run in an embedded interpreter</a></li>
-<li class="toc-3"><a href="#15-public-forms-are-token-only-and-create-tasks-as-the-form-owner">15. Public forms are token-only and create tasks as the form owner</a></li>
-<li class="toc-3"><a href="#16-project-secrets-are-encrypted-with-a-key-derived-from-servicesecret">16. Project secrets are encrypted with a key derived from service.secret</a></li>
-</ul></nav>
-</div>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-about">
-      <p><strong>vikunja-enterprise</strong> is an independent community fork of Vikunja. It is not affiliated with, endorsed by or supported by the Vikunja project. Almost all of the software is their work.</p>
-      <p>Licensed under AGPL-3.0-or-later, as upstream. This site has no scripts, cookies or trackers.</p>
-    </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <div><p class="footer-title">Project</p><ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="getting-started.html">Get started</a></li>
-        <li><a href="roadmap.html">Roadmap and status</a></li>
-        <li><a href="upstream.html">Relationship to upstream</a></li>
-      </ul></div>
-      <div><p class="footer-title">Reference</p><ul>
-        <li><a href="modules/index.html">Modules</a></li>
-        <li><a href="api.html">API</a></li>
-        <li><a href="architecture.html">Architecture</a></li>
-        <li><a href="configuration.html">Configuration</a></li>
-      </ul></div>
-      <div><p class="footer-title">Community</p><ul>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">Repository</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise/issues">Issues</a></li>
-        <li><a href="security.html">Security</a></li>
-        <li><a href="contributing.html">Contributing</a></li>
-        <li><a href="license.html">License</a></li>
-      </ul></div>
-      <div><p class="footer-title">Upstream Vikunja</p><ul>
-        <li><a href="https://github.com/go-vikunja/vikunja">Source code</a></li>
-        <li><a href="https://vikunja.io/docs/">Documentation</a></li>
-        <li><a href="https://vikunja.io/support/">Support upstream</a></li>
-      </ul></div>
-    </nav>
-    <p class="footer-by">A project by <a class="by-link" href="https://bahadirdogru.com" rel="author">Bahadır Doğru<span class="by-domain">bahadirdogru.com</span></a></p>
-  </div>
-</footer>
-</body>
-</html>

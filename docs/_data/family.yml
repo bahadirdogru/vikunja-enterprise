@@ -1,0 +1,31 @@
+# bahadirdogru.com ailesi. Bu dosya her depoda aynıdır; yeni bir site eklenince hepsinde güncellenir.
+- key: bdhtml2pdf
+  name: bdhtml2pdf
+  url: https://bdhtml2pdf.bahadirdogru.com/
+  tr: HTML ve JavaScript’ten tarayıcısız vektör PDF
+  en: HTML and JavaScript to vector PDF, without a browser
+- key: vikunja
+  name: vikunja-enterprise
+  url: https://vikunja.bahadirdogru.com/
+  tr: İş akışı, onay ve formlar eklenmiş Vikunja çatalı
+  en: Vikunja fork with workflows, approvals and forms
+- key: s3manager
+  name: S3MANAGER
+  url: https://s3manager.bahadirdogru.com/
+  tr: S3 uyumlu depolama için masaüstü dosya yöneticisi
+  en: Desktop file manager for S3-compatible storage
+- key: netsis
+  name: Netsis Dokümantasyonu
+  url: https://netsis.bahadirdogru.com/
+  tr: Netsis veritabanı şeması ve NetOpenX başvurusu
+  en: Netsis ERP database schema and NetOpenX reference (Turkish)
+- key: tsoft
+  name: T-Soft Dokümantasyonu
+  url: https://tsoft.bahadirdogru.com/
+  tr: T-Soft API ve tema kodlama başvurusu
+  en: T-Soft e-commerce API and theming reference (Turkish)
+- key: quark
+  name: quark
+  url: https://quark.bahadirdogru.com/
+  tr: Kısa kodları hesaplayan, kendi sunucunuzda bağlantı kısaltıcı
+  en: Self-hosted URL shortener that computes its short codes

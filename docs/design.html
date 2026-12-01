@@ -1,153 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Design - vikunja-enterprise</title>
-<meta name="description" content="User interface and visual design decisions of the fork&#x27;s features.">
-<meta name="author" content="Bahadır Doğru">
-<link rel="canonical" href="https://vikunja.bahadirdogru.com/design.html">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/docs.css">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="vikunja-enterprise">
-<meta property="og:title" content="Design - vikunja-enterprise">
-<meta property="og:description" content="User interface and visual design decisions of the fork&#x27;s features.">
-<meta property="og:url" content="https://vikunja.bahadirdogru.com/design.html">
-<meta property="og:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="vikunja-enterprise, an independent community fork of Vikunja">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Design - vikunja-enterprise">
-<meta name="twitter:description" content="User interface and visual design decisions of the fork&#x27;s features.">
-<meta name="twitter:image" content="https://vikunja.bahadirdogru.com/assets/og.png">
-</head>
-<body class="docs">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="vikunja-enterprise home"><img src="assets/favicon.svg" alt="" width="30" height="30">vikunja-enterprise</a>
-    <nav class="top-nav" aria-label="Main">
-      <ul>
-<li><a href="modules/index.html">Modules</a></li>
-<li><a href="getting-started.html">Get started</a></li>
-<li><a href="api.html">API</a></li>
-<li><a href="architecture.html">Architecture</a></li>
-<li><a href="roadmap.html">Roadmap</a></li>
-<li><a href="upstream.html">Upstream</a></li>
-        <li><a class="gh" href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub</a></li>
-      </ul>
-    </nav>
-    <details class="menu">
-      <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
-      <nav class="menu-panel" aria-label="Site">
-        <div class="menu-group"><p class="menu-title">Site</p><ul>
-<li><a href="index.html">Home</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">GitHub repository</a></li>
-        </ul></div>
-<div class="menu-group"><p class="menu-title">Start</p><ul>
-<li><a href="getting-started.html">Getting started</a></li>
-<li><a href="configuration.html">Configuration</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Modules</p><ul>
-<li><a href="modules/index.html">Overview</a></li>
-<li><a href="modules/custom-fields.html">Custom fields</a></li>
-<li><a href="modules/workflows.html">Workflows</a></li>
-<li><a href="modules/approvals.html">Approvals</a></li>
-<li><a href="modules/automation.html">Automation</a></li>
-<li><a href="modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="modules/forms.html">Forms</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Reference</p><ul>
-<li><a href="api.html">API reference</a></li>
-<li><a href="architecture.html">Architecture</a></li>
-<li><a href="design.html" aria-current="page">Design</a></li>
-<li><a href="roadmap.html">Roadmap and status</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Project</p><ul>
-<li><a href="upstream.html">Relationship to upstream</a></li>
-<li><a href="security.html">Security</a></li>
-<li><a href="contributing.html">Contributing</a></li>
-<li><a href="license.html">License</a></li>
-</ul></div>
-<div class="menu-group"><p class="menu-title">Design history</p><ul>
-<li><a href="enterprise/index.html">Overview</a></li>
-<li><a href="enterprise/custom-fields.html">Custom fields design</a></li>
-<li><a href="enterprise/workflow.html">Workflow design</a></li>
-<li><a href="enterprise/forms-approvals.html">Forms and approvals design</a></li>
-<li><a href="enterprise/automation.html">Automation design</a></li>
-<li><a href="enterprise/dashboards.html">Dashboards design</a></li>
-</ul></div>
-      </nav>
-    </details>
-  </div>
-</header>
-<div class="docs-layout">
-<nav class="sidebar" aria-label="Documentation">
-<p class="side-title">Start</p><ul>
-<li><a href="getting-started.html">Getting started</a></li>
-<li><a href="configuration.html">Configuration</a></li>
-</ul>
-<p class="side-title">Modules</p><ul>
-<li><a href="modules/index.html">Overview</a></li>
-<li><a href="modules/custom-fields.html">Custom fields</a></li>
-<li><a href="modules/workflows.html">Workflows</a></li>
-<li><a href="modules/approvals.html">Approvals</a></li>
-<li><a href="modules/automation.html">Automation</a></li>
-<li><a href="modules/dashboards-reports.html">Dashboards and reports</a></li>
-<li><a href="modules/forms.html">Forms</a></li>
-</ul>
-<p class="side-title">Reference</p><ul>
-<li><a href="api.html">API reference</a></li>
-<li><a href="architecture.html">Architecture</a></li>
-<li><a href="design.html" aria-current="page">Design</a></li>
-<li><a href="roadmap.html">Roadmap and status</a></li>
-</ul>
-<p class="side-title">Project</p><ul>
-<li><a href="upstream.html">Relationship to upstream</a></li>
-<li><a href="security.html">Security</a></li>
-<li><a href="contributing.html">Contributing</a></li>
-<li><a href="license.html">License</a></li>
-</ul>
-<p class="side-title">Design history</p><ul>
-<li><a href="enterprise/index.html">Overview</a></li>
-<li><a href="enterprise/custom-fields.html">Custom fields design</a></li>
-<li><a href="enterprise/workflow.html">Workflow design</a></li>
-<li><a href="enterprise/forms-approvals.html">Forms and approvals design</a></li>
-<li><a href="enterprise/automation.html">Automation design</a></li>
-<li><a href="enterprise/dashboards.html">Dashboards design</a></li>
-</ul>
-</nav>
-<main id="main" class="doc">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li>Reference</li><li aria-current="page">Design</li></ol></nav>
+---
+layout: "docs"
+title: "Design"
+description: "User interface and visual design decisions of the fork's features."
+edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/DESIGN.md"
+---
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Reference <span aria-hidden="true">/</span> <b aria-current="page">Design</b></nav>
 <h1>Design</h1>
-<details class="toc-inline"><summary>On this page</summary>
-<nav aria-label="On this page"><ul>
-<li class="toc-2"><a href="#principles">Principles</a></li>
-<li class="toc-2"><a href="#foundations-tokens-dark-mode-layout-i18n-accessibility">Foundations: tokens, dark mode, layout, i18n, accessibility</a></li>
-<li class="toc-2"><a href="#custom-fields">Custom fields</a></li>
-<li class="toc-2"><a href="#workflows">Workflows</a></li>
-<li class="toc-2"><a href="#approvals">Approvals</a></li>
-<li class="toc-2"><a href="#automation">Automation</a></li>
-<li class="toc-2"><a href="#dashboards-and-reports">Dashboards and reports</a></li>
-<li class="toc-2"><a href="#forms">Forms</a></li>
-<li class="toc-2"><a href="#empty-loading-and-error-states">Empty, loading and error states</a></li>
-<li class="toc-2"><a href="#security-relevant-ux">Security-relevant UX</a></li>
-<li class="toc-2"><a href="#browser-verification">Browser verification</a></li>
-</ul></nav></details>
-<div class="prose">
 <p>This document records the user interface and visual design decisions of vikunja-enterprise: how the fork's screens are structured, which patterns they follow, and why. It is about the web client in <code>frontend/</code>. How the system is built is in <a href="architecture.html">Architecture</a>; the HTTP surface is in <a href="api.html">API reference</a>; behaviour and data are in the <a href="modules/index.html">module pages</a>.</p>
 <p>The sketches below are schematic. They show structure, not appearance, and they are not screenshots.</p>
-<h2 id="principles">Principles <a class="anchor" href="#principles" aria-label="Link to this section: Principles">#</a></h2>
+<h2 id="principles"><a class="anchor" href="#principles" aria-label="Link to this section: Principles">#</a>Principles</h2>
 <ol>
 <li><strong>Follow the patterns that already exist.</strong> The fork inherits Vikunja's interface and adds to it rather than redesigning it. New settings go on project settings pages next to the existing ones, task properties go in the task detail's property list, new filter fields go into the existing filter input, new notifications use the existing notification list, and new dialogs use the existing modal. A person who knows Vikunja should find the new screens where they expect them.</li>
 <li><strong>Reuse the building blocks.</strong> Buttons (<code>BaseButton</code>), checkboxes, modal, dropdown, popup, cards, avatars, pagination and the <code>Loading</code> and <code>Nothing</code> states in <code>components/base</code> and <code>components/misc</code> are used instead of one-off versions. Styling uses the existing custom properties, not hard-coded colours (the one deliberate exception, the accent colour of a public form, is described below).</li>
@@ -156,7 +17,7 @@
 <li><strong>Never lose work silently.</strong> Editors with a draft (workflow, form builder, automation rule) ask before leaving with unsaved changes. Dashboards show whether the layout is saved, saving or failed.</li>
 <li><strong>Secrets are shown once, destructive things are confirmed.</strong> See <a href="#security-relevant-ux">Security-relevant UX</a>.</li>
 </ol>
-<h2 id="foundations-tokens-dark-mode-layout-i18n-accessibility">Foundations: tokens, dark mode, layout, i18n, accessibility <a class="anchor" href="#foundations-tokens-dark-mode-layout-i18n-accessibility" aria-label="Link to this section: Foundations: tokens, dark mode, layout, i18n, accessibility">#</a></h2>
+<h2 id="foundations-tokens-dark-mode-layout-i18n-accessibility"><a class="anchor" href="#foundations-tokens-dark-mode-layout-i18n-accessibility" aria-label="Link to this section: Foundations: tokens, dark mode, layout, i18n, accessibility">#</a>Foundations: tokens, dark mode, layout, i18n, accessibility</h2>
 <p><strong>Tokens.</strong> Colours, shadows and spacing come from CSS custom properties defined in <code>frontend/src/styles/custom-properties/</code> (<code>colors.scss</code>, <code>shadows.scss</code>), documented in <code>frontend/src/styles/README.md</code>. The base is Bulma (through <code>bulma-css-variables</code>), mapped to semantic tokens such as <code>--primary</code>, <code>--text</code>, <code>--text-light</code>, <code>--grey-*</code>, <code>--card-border-color</code> and <code>--site-background</code>. Component styles are scoped to their <code>.vue</code> file; global styles are limited to the material in <code>styles/</code>. The fork's components use logical properties (<code>inset-inline-start</code>, <code>block-size</code>) so right-to-left languages work, as in upstream. Tailwind utilities exist with a <code>tw</code> prefix and are not the main styling mechanism.</p>
 <p><strong>Dark mode.</strong> The <code>useColorScheme</code> composable reads the user's <code>color_schema</code> setting (<code>auto</code>, <code>light</code> or <code>dark</code>; <code>auto</code> follows <code>prefers-color-scheme</code>) and toggles a <code>dark</code> class on the <code>html</code> element. The grey scale is reversed under <code>.dark</code> in <code>colors.scss</code>, so every component that uses tokens is themed for free. Charts, badges and the dashboard grid use tokens (<code>--grey-200</code> for grid lines, <code>--text-light</code> for axis text) and therefore follow. Colours that come from the data (a status colour, an option colour, a form accent) are the exception; see the sections below. The standalone public form page has no logged-in user, so it follows <code>prefers-color-scheme</code> directly.</p>
 <p><strong>Responsiveness.</strong> Desktop layouts use side-by-side panels; narrow layouts stack. The dashboard grid is 12 columns and becomes one column at 768 px and below. The form builder shows its live preview beside the editor at the desktop breakpoint and below it on narrow screens. The public form page is mobile first and was checked down to 320 px width. Dialogs and tables are the existing, already responsive components.</p>
@@ -169,7 +30,7 @@
 <li>Status and category badges carry an icon as well as a colour, so category is not conveyed by colour alone.</li>
 </ul>
 <p>Accessibility has been designed in, not audited: no automated or manual audit against WCAG is recorded in the repository, and the claims above are limited to what the code does.</p>
-<h2 id="custom-fields">Custom fields <a class="anchor" href="#custom-fields" aria-label="Link to this section: Custom fields">#</a></h2>
+<h2 id="custom-fields"><a class="anchor" href="#custom-fields" aria-label="Link to this section: Custom fields">#</a>Custom fields</h2>
 <p>Custom fields appear in four places.</p>
 <pre class="code"><code class="language-text">Project settings &gt; Custom fields            Task detail                          Table view / kanban card
 +----------------------------------+        +-------------------------------+    +------------------+
@@ -187,7 +48,7 @@
 <li><strong>Columns and card fields are opt-in.</strong> The Columns menu of a table view lists the project's custom fields under their own heading, off by default; a kanban view has a &quot;Card fields&quot; menu. The choice is stored in the browser (<code>localStorage</code>, per project or per view), not on the server, because it is a display preference. The view asks for <code>expand=custom_fields</code> only while at least one is shown.</li>
 <li><strong>Filter input shows names, not ids.</strong> The filter input accepts and shows the field name (<code>Budget &gt; 100</code>) and the option title (<code>Stage in Review</code>), and sends <code>cf_&lt;id&gt;</code> and option ids. Names with spaces or punctuation are double quoted; built-in names such as <code>done</code> and <code>priority</code> always win unless quoted; the field name is suggested after one typed character, option titles after the operator of a select field, users after the operator of a user field. Saved filters keep the id form, so renaming a field does not break them. When two fields share a name, each gets its project title appended. The rationale: people should not have to know ids, and stored data should not break on a rename.</li>
 </ul>
-<h2 id="workflows">Workflows <a class="anchor" href="#workflows" aria-label="Link to this section: Workflows">#</a></h2>
+<h2 id="workflows"><a class="anchor" href="#workflows" aria-label="Link to this section: Workflows">#</a>Workflows</h2>
 <p>The workflow editor is in project settings (project admins). Without a workflow the page says what a workflow is and offers &quot;Enable workflow&quot;, which pre-fills To do (initial), In progress and Done in the user's language. Everything is edited as one draft and saved with one request, so partial states are never stored.</p>
 <pre class="code"><code class="language-text">Workflow editor                                          Transition rules (opens on a ticked cell)
 +-----------------------------------------------+        +-----------------------------------+
@@ -211,7 +72,7 @@
 <li><strong>Filter input</strong> accepts <code>status</code> and <code>status_category</code>, suggests status titles and the four category names, shows ids as titles and sends titles as ids.</li>
 </ul>
 <p><strong>Why a status is not a bucket in the UI.</strong> Status mode is an option of a kanban view, not a replacement: manual boards keep working and keep their buckets, and a status is visible wherever a task is, not only on a board.</p>
-<h2 id="approvals">Approvals <a class="anchor" href="#approvals" aria-label="Link to this section: Approvals">#</a></h2>
+<h2 id="approvals"><a class="anchor" href="#approvals" aria-label="Link to this section: Approvals">#</a>Approvals</h2>
 <pre class="code"><code class="language-text">Task detail                                              Approvals page  (/approvals)
 +---------------------------------------------+          +------------------------------------+
 | Approval requested: Send to print           |          | [ Waiting for me | Requested by me | History ]
@@ -229,7 +90,7 @@
 <li><strong>Refused plain &quot;done&quot;.</strong> When a checkbox in a list row asks for done and the transition needs approval, the server answers <code>409</code> with code <code>24007</code>. The client rolls back the optimistic change (the checkbox goes back) and shows a message naming the status with the action &quot;Request approval&quot;; if a request is already pending the message says so and offers to open the task. The design choice is that nothing changes silently: no request is created as a side effect of a failed update.</li>
 <li><strong>Approvals page</strong> (<code>/approvals</code>, sidebar entry with a count badge): waiting for me, requested by me, history, with a project filter, paging and approve or reject in the first tab. The badge refreshes on window focus, when an <code>approval.*</code> notification arrives over the WebSocket, and by polling every minute without a socket.</li>
 </ul>
-<h2 id="automation">Automation <a class="anchor" href="#automation" aria-label="Link to this section: Automation">#</a></h2>
+<h2 id="automation"><a class="anchor" href="#automation" aria-label="Link to this section: Automation">#</a>Automation</h2>
 <p>Project settings, Automations (project admins). The page has a rule list and a Secrets section.</p>
 <pre class="code"><code class="language-text">Rule list                                                  Rule editor (When / If / Then)
 +--------------------------------------------------+       +---------------------------------------------+
@@ -248,7 +109,7 @@ Runs of a rule                                             | THEN   1. [ Set fie
 <li><strong>Three stacked blocks: When, If, Then.</strong> The structure mirrors the rule document (a trigger, a condition tree, an ordered list of actions) and the sentence a person would say. Nothing in the layout implies code.</li>
 <li><strong>Generated from the server catalog.</strong> The trigger and action pickers, the options and parameters, the condition fields and the operators of each come from <code>GET /api/v2/automations/catalog</code>. One generic renderer per parameter kind (string, text, template, number, duration, enum, user, users, team, label, status, custom field, project, secret, map, code, condition) draws the control. Custom fields of the project appear as condition fields. This is why a new action or trigger needs no UI work, and why the catalog's translation keys are checked against the English and Turkish files by a unit test.</li>
 <li><strong>Conditions</strong> are a nested builder of all, any and not groups over comparisons; operators are those valid for the field's kind; &quot;is empty&quot; operators hide the value input.</li>
-<li><strong>Actions</strong> are an ordered list of cards with move, duplicate and remove (buttons; there is no drag-and-drop reordering). Text parameters accept <code>{{placeholders}}</code> through a placeholder menu; <code>{{secrets.NAME}}</code> is offered only for <code>http.request</code> header values and body.</li>
+<li><strong>Actions</strong> are an ordered list of cards with move, duplicate and remove (buttons; there is no drag-and-drop reordering). Text parameters accept <code>&#123;{placeholders}}</code> through a placeholder menu; <code>&#123;{secrets.NAME}}</code> is offered only for <code>http.request</code> header values and body.</li>
 <li><strong>Time triggers.</strong> The schedule trigger has a cron input with presets (hourly, daily, weekly, monthly), a check in the browser that mirrors the server's parser, and a note that times are in the server's time zone. Overdue and due soon show a hint that tasks that are already overdue or inside the window when the rule is created or enabled do not fire. Wait takes a duration of at least one minute.</li>
 <li><strong>Scripts.</strong> A code editor with line numbers, a Tab key that indents, an error marker on the line the server reports (the server compiles the script on save, the editor does not compile while typing), a collapsible and filterable API reference that inserts at the cursor, example snippets and a collapsible limits table. When scripts are switched off on the instance, the script action and condition are not offered and existing ones are shown read-only with a note.</li>
 <li><strong>Dry run.</strong> &quot;Test with a task&quot; shows the plan: which conditions held, what each action would do, warnings for placeholders that do not resolve, and for scripts the &quot;would call&quot; lines and <code>log()</code> output in a monospace box. It tests only the saved rule, so the editor asks to save first and disables the test for a changed draft.</li>
@@ -258,7 +119,7 @@ Runs of a rule                                             | THEN   1. [ Set fie
 <li><strong>Secrets section.</strong> Names, timestamps, an &quot;unreadable&quot; badge, add, replace and delete with a confirmation. A value is typed into a password input, cleared after the request, and never fetched or logged.</li>
 <li><strong>Disabled-by-system badge.</strong> A rule disabled by the system shows a warning badge with the reason in words, so a rule that stopped is noticed.</li>
 </ul>
-<h2 id="dashboards-and-reports">Dashboards and reports <a class="anchor" href="#dashboards-and-reports" aria-label="Link to this section: Dashboards and reports">#</a></h2>
+<h2 id="dashboards-and-reports"><a class="anchor" href="#dashboards-and-reports" aria-label="Link to this section: Dashboards and reports">#</a>Dashboards and reports</h2>
 <pre class="code"><code class="language-text">/dashboards/:id  (view mode)                         Widget editor (side panel)
 +------------------------------------------------+   +------------------------------+
 | Title    [Edit] [+ Widget]   saved / saving / !|   | Type gallery &gt; form from the |
@@ -281,7 +142,7 @@ Runs of a rule                                             | THEN   1. [ Set fie
 <li><strong>Export.</strong> CSV from the widget menu and from the drill-down panel. Previous-period comparison on number widgets shows a delta against the same elapsed share of the previous period.</li>
 <li><strong>Per-viewer display options.</strong> Bar direction, stacking and legend are stored in the browser, not in the widget, because widget configs are decoded strictly and have no room for them.</li>
 </ul>
-<h2 id="forms">Forms <a class="anchor" href="#forms" aria-label="Link to this section: Forms">#</a></h2>
+<h2 id="forms"><a class="anchor" href="#forms" aria-label="Link to this section: Forms">#</a>Forms</h2>
 <p>Forms are built by project admins (project settings, Forms) and used from a standalone page.</p>
 <pre class="code"><code class="language-text">Form builder (project settings)                                   Public form page  /forms/:token
 +------------------------------------+-----------------------+   +------------------------------+
@@ -303,7 +164,7 @@ Runs of a rule                                             | THEN   1. [ Set fie
 <li><strong>Public page.</strong> A route with <code>meta.standalone</code>, rendered without header, sidebar or the login layout; it loads the definition without credentials. Fields are native inputs chosen by kind (radios or checkboxes up to six options, selects above, stars as radio inputs, range, date or date-time input, a textarea with a counter near the maximum length, a file picker that honours the limits). Dates without a time are sent as noon in the viewer's time zone. Success shows the message or a default, &quot;submit another&quot; resets the form, and a redirect (http or https only) shows the target host and goes after four seconds. Failure states each have their own screen: not found, closed, full or disabled (with the form title), login required (a button that returns to the form after login), forbidden, rate limited (with the retry time) and network errors.</li>
 <li><strong>Branding and accent colour.</strong> The page shows the brand name and logo and can hide the &quot;Powered by Vikunja&quot; footer. The accent colour is <code>#rrggbb</code>, validated in the builder and on the server. The page cannot just change one variable, because <code>--primary</code> and its derived colours are resolved on <code>:root</code>; instead <code>accentStyle</code> converts the accent to hue, saturation and lightness and emits every derived variable already resolved (<code>--primary</code>, <code>--primary-light</code>, <code>--primary-dark</code>, <code>--link</code>, <code>--link-hover</code>) on the form container. <strong>Contrast:</strong> the text on buttons is chosen from the accent's relative luminance, black above a luminance of 0.4 and white otherwise (<code>--fp-button-text</code>). That guarantees readable button text; it does not check the accent against the page background, so a very light accent can give low-contrast links and outlines on a light page. An invalid or empty accent leaves the normal theme untouched.</li>
 </ul>
-<h2 id="empty-loading-and-error-states">Empty, loading and error states <a class="anchor" href="#empty-loading-and-error-states" aria-label="Link to this section: Empty, loading and error states">#</a></h2>
+<h2 id="empty-loading-and-error-states"><a class="anchor" href="#empty-loading-and-error-states" aria-label="Link to this section: Empty, loading and error states">#</a>Empty, loading and error states</h2>
 <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Place</th><th scope="col">Empty</th><th scope="col">Loading</th><th scope="col">Error</th></tr></thead><tbody>
 <tr><td>Workflow editor</td><td>Explains workflows, offers &quot;Enable workflow&quot;</td><td>The shared loading component</td><td>A 404 from the workflow route is treated as &quot;no workflow&quot; and renders nothing extra</td></tr>
 <tr><td>Task status row</td><td>Not shown without a workflow</td><td>-</td><td>Typed errors become plain messages; unmet requirements open the status dialog</td></tr>
@@ -315,7 +176,7 @@ Runs of a rule                                             | THEN   1. [ Set fie
 <tr><td>Approvals page</td><td>An empty tab</td><td>Loading component</td><td>Request errors as toasts; a decision racing another shows the <code>409</code> message</td></tr>
 </tbody></table></div>
 <p>Failed queries toast through a global handler unless the consumer renders its own error state. A request that fails because the session or API base changed mid-request is ignored rather than shown.</p>
-<h2 id="security-relevant-ux">Security-relevant UX <a class="anchor" href="#security-relevant-ux" aria-label="Link to this section: Security-relevant UX">#</a></h2>
+<h2 id="security-relevant-ux"><a class="anchor" href="#security-relevant-ux" aria-label="Link to this section: Security-relevant UX">#</a>Security-relevant UX</h2>
 <ul>
 <li><strong>Secrets are shown once.</strong> The incoming webhook address is returned only by the request that creates or regenerates it; the editor shows it once with a copy button and a warning, and it is kept only in the component, never in a query cache (the save and the address request use <code>useSecretMutation</code>), never logged. Automation secret values are write-only: password input, cleared after the request, never fetched. Form tokens are visible to project admins (they can read forms) but can be regenerated.</li>
 <li><strong>Confirmations on destructive or link-breaking actions.</strong> Deleting a form, a secret, a rule, a dashboard, disabling a workflow, creating a new form link or webhook address, and cancelling an approval each ask first. Leaving an editor with unsaved changes asks.</li>
@@ -324,61 +185,6 @@ Runs of a rule                                             | THEN   1. [ Set fie
 <li><strong>Little traffic from the public form page.</strong> A logged-out visitor sends only the instance <code>/info</code> the app always loads, the definition, and later the submission.</li>
 <li><strong>Abuse protection stays out of the way.</strong> The honeypot is invisible to people and assistive technology; a rate-limit answer shows the retry time.</li>
 </ul>
-<h2 id="browser-verification">Browser verification <a class="anchor" href="#browser-verification" aria-label="Link to this section: Browser verification">#</a></h2>
+<h2 id="browser-verification"><a class="anchor" href="#browser-verification" aria-label="Link to this section: Browser verification">#</a>Browser verification</h2>
 <p>The newest parts of the interface were exercised in a real browser (Chromium, through the Playwright specs in <code>frontend/tests/e2e/forms/form-branding.spec.ts</code>, <code>frontend/tests/e2e/dashboards/dashboard-widgets.spec.ts</code> and <code>frontend/tests/e2e/automation/automation-triggers-actions.spec.ts</code>), with screenshots reviewed at desktop width, at 390 px and in dark mode: form branding in the builder and on the public page, the time in status, workload and tracked time widgets, the previous-period comparison, CSV export, and the automation editor for the schedule, overdue, due soon, manual and incoming webhook triggers and the wait, create task and notify actions, including the manual run dialog and the <code>automation.notify</code> notification. That pass found and fixed four defects: unreadable link and button text for some accent colours on the public form, durations shown as bare seconds on chart axes, a widget preview that sent the previous type's configuration, and a wrapping accent swatch in the builder.</p>
 <p>Still not verified, as the <a href="roadmap.html">roadmap</a> records: schedule, overdue and due-soon rules fired by the ticker and the continuation after a wait were not driven through the browser; the webhook signature header, the workload estimate field and a server-side validation error in the form builder were not exercised; the screens were checked in English only; the form builder's live preview does not show the accent colour; and no accessibility audit has been done. Earlier parts were exercised at the time they were built; the roadmap log lists what was and was not covered each time.</p>
-</div>
-<p class="edit"><a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/DESIGN.md">Source of this page on GitHub</a></p>
-<nav class="pager" aria-label="Pages"><a class="prev" href="architecture.html" rel="prev"><span>Previous</span>Architecture</a><a class="next" href="roadmap.html" rel="next"><span>Next</span>Roadmap and status</a></nav>
-</main>
-<nav class="toc-aside" aria-label="On this page"><p class="side-title">On this page</p><ul>
-<li class="toc-2"><a href="#principles">Principles</a></li>
-<li class="toc-2"><a href="#foundations-tokens-dark-mode-layout-i18n-accessibility">Foundations: tokens, dark mode, layout, i18n, accessibility</a></li>
-<li class="toc-2"><a href="#custom-fields">Custom fields</a></li>
-<li class="toc-2"><a href="#workflows">Workflows</a></li>
-<li class="toc-2"><a href="#approvals">Approvals</a></li>
-<li class="toc-2"><a href="#automation">Automation</a></li>
-<li class="toc-2"><a href="#dashboards-and-reports">Dashboards and reports</a></li>
-<li class="toc-2"><a href="#forms">Forms</a></li>
-<li class="toc-2"><a href="#empty-loading-and-error-states">Empty, loading and error states</a></li>
-<li class="toc-2"><a href="#security-relevant-ux">Security-relevant UX</a></li>
-<li class="toc-2"><a href="#browser-verification">Browser verification</a></li>
-</ul></nav>
-</div>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-about">
-      <p><strong>vikunja-enterprise</strong> is an independent community fork of Vikunja. It is not affiliated with, endorsed by or supported by the Vikunja project. Almost all of the software is their work.</p>
-      <p>Licensed under AGPL-3.0-or-later, as upstream. This site has no scripts, cookies or trackers.</p>
-    </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <div><p class="footer-title">Project</p><ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="getting-started.html">Get started</a></li>
-        <li><a href="roadmap.html">Roadmap and status</a></li>
-        <li><a href="upstream.html">Relationship to upstream</a></li>
-      </ul></div>
-      <div><p class="footer-title">Reference</p><ul>
-        <li><a href="modules/index.html">Modules</a></li>
-        <li><a href="api.html">API</a></li>
-        <li><a href="architecture.html">Architecture</a></li>
-        <li><a href="configuration.html">Configuration</a></li>
-      </ul></div>
-      <div><p class="footer-title">Community</p><ul>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise">Repository</a></li>
-        <li><a href="https://github.com/bahadirdogru/vikunja-enterprise/issues">Issues</a></li>
-        <li><a href="security.html">Security</a></li>
-        <li><a href="contributing.html">Contributing</a></li>
-        <li><a href="license.html">License</a></li>
-      </ul></div>
-      <div><p class="footer-title">Upstream Vikunja</p><ul>
-        <li><a href="https://github.com/go-vikunja/vikunja">Source code</a></li>
-        <li><a href="https://vikunja.io/docs/">Documentation</a></li>
-        <li><a href="https://vikunja.io/support/">Support upstream</a></li>
-      </ul></div>
-    </nav>
-    <p class="footer-by">A project by <a class="by-link" href="https://bahadirdogru.com" rel="author">Bahadır Doğru<span class="by-domain">bahadirdogru.com</span></a></p>
-  </div>
-</footer>
-</body>
-</html>
