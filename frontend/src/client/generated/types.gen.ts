@@ -5862,6 +5862,10 @@ export type TimeEntry = {
      */
     start_time?: string;
     /**
+     * The attached task with its details. Omitted when there is no task or the caller cannot read it.
+     */
+    readonly task?: Task;
+    /**
      * The task this entry is attached to; 0 means none. At most one of task_id / project_id may be set. On update, omitting both keeps the current container; sending either replaces it.
      */
     task_id?: number;
@@ -5912,6 +5916,10 @@ export type TimeEntryReadBody = {
      * When the tracked time started.
      */
     start_time?: string;
+    /**
+     * The attached task with its details. Omitted when there is no task or the caller cannot read it.
+     */
+    readonly task?: Task;
     /**
      * The task this entry is attached to; 0 means none. At most one of task_id / project_id may be set. On update, omitting both keeps the current container; sending either replaces it.
      */
