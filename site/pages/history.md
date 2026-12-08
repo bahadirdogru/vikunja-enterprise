@@ -9,3 +9,4 @@ These are the design documents the modules were built from. They keep the histor
 | [Forms and approvals](../../docs/enterprise/forms-approvals.md) | [Forms](../../docs/modules/forms.md) and [Approvals](../../docs/modules/approvals.md) |
 | [Automation](../../docs/enterprise/automation.md) | [Automation](../../docs/modules/automation.md) |
 | [Dashboards](../../docs/enterprise/dashboards.md) | [Dashboards and reports](../../docs/modules/dashboards-reports.md) |
+| [Enterprise theme](../../docs/enterprise/theme.md) | [Calm interface](../../DESIGN.md#calm-interface) |

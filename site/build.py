@@ -143,6 +143,8 @@ PAGES = [
          "Design document of the automation module.", [F("docs/enterprise/automation.md")]),
     Page("enterprise/dashboards.html", "Dashboards design", "Design history",
          "Design document of the dashboards and reports module.", [F("docs/enterprise/dashboards.md")]),
+    Page("enterprise/theme.html", "Enterprise theme design", "Design history",
+         "Design document of the enterprise theme: reference products, palette, mechanism.", [F("docs/enterprise/theme.md")]),
 ]
 
 LANDING = Page(

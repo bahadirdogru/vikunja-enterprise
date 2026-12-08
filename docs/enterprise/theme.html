@@ -1,0 +1,74 @@
+---
+layout: "docs"
+title: "Enterprise theme design"
+description: "Design document of the enterprise theme: reference products, palette, mechanism."
+edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/enterprise/theme.md"
+---
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Design history <span aria-hidden="true">/</span> <b aria-current="page">Enterprise theme design</b></nav>
+<h1>Enterprise theme</h1>
+<p>Design document for the fork's own visual theme. It turns the <a href="../design.html#calm-interface">calm interface</a> (rules about <em>where</em> colour and weight go) into a theme with its own palette, type and surfaces (<em>which</em> colours and <em>what</em> they look like), so vikunja-enterprise looks like one product and not like upstream Vikunja with a quieter coat.</p>
+<p>The work goes in steps. Each step is recorded here with what was compared, what was decided and how it was checked.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col">Content</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><td>1</td><td>Reference: monday.com, Notion and Trello, palettes and approaches, from their own sources</td><td>Done</td></tr>
+<tr><td>2</td><td>Palette: neutrals, brand, signal and data colours for light and dark</td><td>Open</td></tr>
+<tr><td>3</td><td>Type, spacing, radius, elevation</td><td>Open</td></tr>
+<tr><td>4</td><td>Mechanism: <code>calm_ui</code> becomes a theme choice, tokens in the existing layer</td><td>Open</td></tr>
+<tr><td>5</td><td>Components and screens on the new tokens</td><td>Open</td></tr>
+<tr><td>6</td><td>Verification (unit, bundle, screenshots, contrast) and rollout</td><td>Open</td></tr>
+</tbody></table></div>
+<h2 id="1-reference"><a class="anchor" href="#1-reference" aria-label="Link to this section: 1. Reference">#</a>1. Reference</h2>
+<h3 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section: Sources">#</a>Sources</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Product</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><td>monday.com</td><td><code>monday-ui-style</code> 0.26.2 (npm), the token stylesheet of monday's design system Vibe; light theme from the <code>:root, .light-app-theme, .default-app-theme</code> block of <code>dist/index.css</code></td><td>Official package</td></tr>
+<tr><td>Trello</td><td><code>@atlaskit/tokens</code> 20.15.0 (npm), <code>atlassian-light</code> theme; Trello uses the Atlassian Design System tokens (Atlassian, <a href="https://developer.atlassian.com/cloud/trello/power-ups/color-theme-compliance/using-atlassian-design-tokens">Using Atlassian design tokens</a>)</td><td>Official package</td></tr>
+<tr><td>Notion</td><td>No published tokens. Values from widely used third-party references (<a href="https://matthiasfrank.de/en/notion-colors/">Matthias Frank</a>, <a href="https://thomasfrank.notion.site/Color-Reference-0877519165f34930ad1fe53071e54155">Thomas Frank's colour reference</a>); they differ by a few values from each other and from the current app</td><td>To be verified</td></tr>
+</tbody></table></div>
+<p>Packages were read on 2026-12-08. Values below are the light theme unless stated.</p>
+<h3 id="palettes"><a class="anchor" href="#palettes" aria-label="Link to this section: Palettes">#</a>Palettes</h3>
+<p><strong>Text and surfaces</strong></p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Role</th><th scope="col">monday.com</th><th scope="col">Trello (Atlassian)</th><th scope="col">Notion</th></tr></thead><tbody>
+<tr><td>Text</td><td><code>#323338</code></td><td><code>#292A2E</code></td><td><code>#37352F</code> (warm)</td></tr>
+<tr><td>Secondary text</td><td><code>#676879</code></td><td><code>#505258</code> (subtle), <code>#6B6E76</code> (subtlest)</td><td><code>#9B9A97</code> (gray)</td></tr>
+<tr><td>Page</td><td><code>#FFFFFF</code></td><td><code>#FFFFFF</code> (surface)</td><td><code>#FFFFFF</code></td></tr>
+<tr><td>Sunken / app background</td><td><code>#F6F7FB</code> (cool)</td><td><code>#F8F8F8</code> (sunken)</td><td><code>#F7F6F3</code> (sidebar, to be verified)</td></tr>
+<tr><td>Border</td><td><code>#D0D4E4</code> (layout), <code>#C3C6D4</code> (ui)</td><td><code>#0B120E24</code> (14 % black, alpha)</td><td><code>#E9E9E7</code> (to be verified)</td></tr>
+</tbody></table></div>
+<p><strong>Brand and interaction</strong></p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Role</th><th scope="col">monday.com</th><th scope="col">Trello (Atlassian)</th><th scope="col">Notion</th></tr></thead><tbody>
+<tr><td>Primary</td><td><code>#0073EA</code></td><td><code>#1868DB</code> (brand bold, link)</td><td>Black text on white; blue <code>#2383E2</code> only for links and selection (to be verified)</td></tr>
+<tr><td>Primary hover</td><td><code>#0060B9</code></td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p><strong>Status (signal) colours</strong></p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Meaning</th><th scope="col">monday.com</th><th scope="col">Trello (Atlassian)</th><th scope="col">Notion</th></tr></thead><tbody>
+<tr><td>Success / done</td><td><code>#00854D</code> (positive), status &quot;Done&quot; <code>#00C875</code></td><td><code>#4C6B1F</code> text, <code>#5B7F24</code> bold</td><td>Green text <code>#0F7B6C</code></td></tr>
+<tr><td>Warning</td><td><code>#FFCB00</code></td><td><code>#9E4C00</code> text, <code>#FBC828</code> bold</td><td>Yellow text <code>#DFAB01</code></td></tr>
+<tr><td>Danger / stuck</td><td><code>#D83A52</code> (negative), status &quot;Stuck&quot; <code>#DF2F4A</code></td><td><code>#AE2E24</code> text, <code>#C9372C</code> bold</td><td>Red text <code>#E03E3E</code></td></tr>
+<tr><td>Working / in progress</td><td>status &quot;Working on it&quot; <code>#FDAB3D</code></td><td>—</td><td>Orange text <code>#D9730D</code></td></tr>
+</tbody></table></div>
+<p><strong>Data colours (labels, tags, options)</strong></p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Product</th><th scope="col">Approach</th></tr></thead><tbody>
+<tr><td>monday.com</td><td>Saturated, filled status cells: the colour <em>is</em> the value (&quot;Done&quot; green, &quot;Working on it&quot; orange, &quot;Stuck&quot; red, plus a large named palette: <code>#9D50DD</code> purple, <code>#579BFC</code> bright blue, <code>#FFCB00</code> egg yolk, …)</td></tr>
+<tr><td>Trello</td><td>Labels from Atlassian accent tokens in <em>subtler</em> tints with dark text: blue <code>#CFE1FD</code>, green <code>#BAF3DB</code>, red <code>#FFD5D2</code>, yellow <code>#F5E989</code>, purple <code>#EED7FC</code>, orange <code>#FCE4A6</code>, gray <code>#DDDEE1</code>; 30 label colours since the palette was expanded for colour-blind accessibility, and a colour-blind mode (<a href="https://www.atlassian.com/blog/trello/20-new-trello-label-colors">Atlassian blog</a>)</td></tr>
+<tr><td>Notion</td><td>Pairs of a muted text colour and a pale background per colour (gray <code>#9B9A97</code>/<code>#EBECED</code>, brown <code>#64473A</code>/<code>#E9E5E3</code>, orange <code>#D9730D</code>/<code>#FAEBDD</code>, yellow <code>#DFAB01</code>/<code>#FBF3DB</code>, red <code>#E03E3E</code>/<code>#FBE4E4</code>, …); the default is no colour</td></tr>
+</tbody></table></div>
+<p><strong>Type and shape</strong></p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">monday.com</th><th scope="col">Trello (Atlassian)</th><th scope="col">Notion</th></tr></thead><tbody>
+<tr><td>Typeface</td><td>Figtree (then Roboto, Noto per script)</td><td>Atlassian Sans, then the system UI stack</td><td>System UI stack (to be verified)</td></tr>
+<tr><td>Radius</td><td>4 px small, 8 px medium</td><td>Tokenised (shape theme)</td><td>Small, about 3–4 px (to be verified)</td></tr>
+</tbody></table></div>
+<h3 id="approaches"><a class="anchor" href="#approaches" aria-label="Link to this section: Approaches">#</a>Approaches</h3>
+<ul>
+<li><strong>monday.com: colour as data.</strong> Status columns are filled cells in saturated colours and the board is read by scanning colour. It works because the colours are a small, fixed status vocabulary set by the team. The chrome around it (sidebar, headers) is grey on a cool <code>#F6F7FB</code> background with one blue for actions.</li>
+<li><strong>Trello: cards on a canvas.</strong> The board background is the user's choice (photo or colour); cards are white, raised surfaces; labels are pale tints with dark text after the accessibility change, with a colour-blind mode. Semantic colours come from a token system with explicit emphasis levels (subtlest → boldest), each with light and dark values.</li>
+<li><strong>Notion: document first.</strong> Black text on white, warm greys, very little chrome. Colour is opt-in per block or tag, always as a pale background with muted text; the default is no colour.</li>
+</ul>
+<h3 id="what-the-enterprise-theme-takes-from-each"><a class="anchor" href="#what-the-enterprise-theme-takes-from-each" aria-label="Link to this section: What the enterprise theme takes from each">#</a>What the enterprise theme takes from each</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Decision</th><th scope="col">From</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>Neutral chrome on a slightly cool app background, white working surfaces</td><td>monday.com, Trello</td><td>Separates navigation from work without shadows</td></tr>
+<tr><td>Labels and options as pale tints with dark text (or the calm dot), never saturated fills</td><td>Trello, Notion</td><td>Readable, accessible, many colours without noise</td></tr>
+<tr><td>Saturated colour only for a small, fixed status vocabulary (overdue, today, done, failed)</td><td>monday.com, applied narrowly</td><td>The calm rule: colour means something</td></tr>
+<tr><td>Every colour as a token with a light and a dark value and an emphasis level</td><td>Atlassian (Trello)</td><td>Dark mode and contrast by construction</td></tr>
+<tr><td>Default is no colour</td><td>Notion</td><td>Normal is invisible</td></tr>
+<tr><td>One brand blue for interaction</td><td>all three</td><td>Predictable affordance</td></tr>
+</tbody></table></div>
+<p>Steps 2–6 turn this into tokens and rules.</p>
