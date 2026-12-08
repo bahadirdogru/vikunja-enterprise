@@ -3973,5 +3973,16 @@
       "redirectNow": "Go there now",
       "another": "Submit another response"
     }
+  },
+  "calm": {
+    "sections": {
+      "overdue": "Overdue",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "week": "Next 7 days",
+      "later": "Later",
+      "none": "No due date",
+      "approvals": "approval request waits for you | approval requests wait for you"
+    }
   }
 }

@@ -3973,5 +3973,16 @@
 			"redirectNow": "Şimdi git",
 			"another": "Bir yanıt daha gönder"
 		}
+	},
+	"calm": {
+		"sections": {
+			"overdue": "Gecikmiş",
+			"today": "Bugün",
+			"tomorrow": "Yarın",
+			"week": "Önümüzdeki 7 gün",
+			"later": "Daha sonra",
+			"none": "Bitiş tarihi yok",
+			"approvals": "onay talebi seni bekliyor | onay talebi seni bekliyor"
+		}
 	}
 }

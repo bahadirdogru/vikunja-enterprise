@@ -78,8 +78,14 @@
 			<LlamaCool class="llama-cool" />
 		</template>
 
+		<CalmTaskSections
+			v-if="hasTasks && calmUi"
+			:tasks="tasks"
+			:mode="showAll ? 'buckets' : 'days'"
+			@taskUpdated="updateTasks"
+		/>
 		<Card
-			v-if="hasTasks"
+			v-else-if="hasTasks"
 			:padding="false"
 			class="has-overflow"
 			:has-content="false"
@@ -132,6 +138,8 @@ import {useTasks} from '@/composables/useTasks'
 import {useDelayedLoading} from '@/composables/useDelayedLoading'
 import type {TaskScope} from '@/client/queries/tasks'
 import {PERMISSIONS} from '@/constants/permissions'
+import CalmTaskSections from '@/components/calm/CalmTaskSections.vue'
+import {useCalmEnabled} from '@/composables/useCalmUi'
 
 const props = withDefaults(defineProps<{
 	dateFrom?: Date | string,
@@ -166,6 +174,7 @@ const taskQuery = useTasks(
 	{enabled: () => authStore.authenticated && taskScope.value !== null},
 )
 const tasks = taskQuery.tasks
+const calmUi = useCalmEnabled()
 const showNothingToDo = ref<boolean>(false)
 
 
