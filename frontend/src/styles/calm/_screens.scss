@@ -108,3 +108,25 @@ html.calm {
 		}
 	}
 }
+
+html.calm {
+	// Task detail: properties without a value recede until the list is hovered
+	// or focused (Things shows only what is set). They keep their place, so the
+	// list does not jump under the pointer, and stay reachable by keyboard.
+	.property-list .property:not(.is-set) {
+		opacity: .4;
+		transition: opacity $transition;
+	}
+
+	.property-list:hover .property:not(.is-set),
+	.property-list:focus-within .property:not(.is-set) {
+		opacity: 1;
+	}
+
+	// Touch screens have no hover: keep every property fully visible there.
+	@media (hover: none) {
+		.property-list .property:not(.is-set) {
+			opacity: 1;
+		}
+	}
+}

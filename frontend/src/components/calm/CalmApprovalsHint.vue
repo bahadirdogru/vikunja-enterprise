@@ -39,6 +39,10 @@ const count = computed(() => result.data.value ?? 0)
 	border-radius: 8px;
 	background: var(--white);
 	box-shadow: 0 0 0 1px var(--grey-200), inset 3px 0 0 var(--calm-warning, var(--warning-dark));
+
+	[dir='rtl'] & {
+		box-shadow: 0 0 0 1px var(--grey-200), inset -3px 0 0 var(--calm-warning, var(--warning-dark));
+	}
 	color: var(--grey-900);
 	font-weight: 500;
 

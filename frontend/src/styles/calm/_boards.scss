@@ -73,3 +73,9 @@ html.calm {
 		fill: var(--grey-900);
 	}
 }
+
+// The task colour edge is on the start side: the right in right-to-left layouts
+// (`dir` is set on <html> itself, so it is part of the root selector).
+html.calm[dir='rtl'] .kanban-card.has-custom-background-color {
+	box-shadow: inset -3px 0 0 var(--task-color, var(--calm-line)), 0 0 0 1px var(--calm-line);
+}
