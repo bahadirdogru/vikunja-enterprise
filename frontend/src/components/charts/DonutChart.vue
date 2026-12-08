@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed, ref, useId} from 'vue'
+import {useCalmClass} from '@/composables/useCalmUi'
 
 import {donutArcs, formatNumber, assignColors, groupKeyId, groupLabel, type ChartGroup, type ChartSelection} from '@/helpers/charts'
 import ChartLegend, {type LegendItem} from './ChartLegend.vue'
@@ -44,8 +45,9 @@ const tooltip = ref<TooltipState | null>(null)
 const activeIndex = ref<number | null>(null)
 const plot = ref<HTMLElement | null>(null)
 
+const calmUi = useCalmClass()
 const lbl = (group: ChartGroup) => groupLabel(group, t)
-const colors = computed(() => assignColors(props.groups))
+const colors = computed(() => assignColors(props.groups, calmUi.value))
 const sum = computed(() => props.groups.reduce((s, g) => s + Math.max(0, g.value), 0))
 // Beside the legend when there is room, above it otherwise.
 const sideBySide = computed(() => size.value.width >= 440 && size.value.width > size.value.height * 1.2)

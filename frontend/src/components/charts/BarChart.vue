@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed, ref, useId} from 'vue'
+import {useCalmClass} from '@/composables/useCalmUi'
 
 import {
 	bandScale,
@@ -64,13 +65,14 @@ const nested = computed(() => model.value.keys.length > 0)
 const horizontal = computed(() => props.orientation === 'horizontal')
 const legendVisible = computed(() => props.showLegend ?? nested.value)
 
+const calmUi = useCalmClass()
 const lbl = (group: ChartGroup) => groupLabel(group, t)
 const colorById = computed(() => {
 	const children = model.value.keys.map(k => model.value.labels.get(k)!)
-	const colors = assignColors(children)
+	const colors = assignColors(children, calmUi.value)
 	return new Map(model.value.keys.map((key, i) => [key, colors[i]!]))
 })
-const groupColors = computed(() => assignColors(props.groups))
+const groupColors = computed(() => assignColors(props.groups, calmUi.value))
 
 function childColor(id: string): string {
 	return colorById.value.get(id) ?? 'var(--grey-400)'

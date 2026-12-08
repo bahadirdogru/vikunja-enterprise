@@ -1,5 +1,7 @@
 // Pure geometry and formatting for the SVG charts. No Vue, no DOM.
 
+import {calmOrdinalColors} from '@/helpers/calm/chartColors'
+
 export type ChartPoint = {
 	bucket: string
 	start?: string
@@ -87,7 +89,15 @@ function hashString(text: string): number {
 // Colours for the groups of one chart, parallel to the input. The API colour wins, "other" and "none" are neutral. The
 // rest take a palette slot from a hash of what they are (key and label), not of where they are in the list, so the same
 // option has the same colour in every widget whatever the sizes; clashes inside one chart move on to the next free slot.
-export function assignColors(groups: ChartGroup[]): string[] {
+// With the calm interface on, ordinal groups (priority) take a ramp instead
+// (helpers/calm/chartColors.ts, DESIGN.md § Calm interface).
+export function assignColors(groups: ChartGroup[], calm = false): string[] {
+	if (calm) {
+		const ordinal = calmOrdinalColors(groups, NEUTRAL_COLOR)
+		if (ordinal !== null) {
+			return ordinal
+		}
+	}
 	const colors: string[] = groups.map(group => {
 		if (group.other) {
 			return NEUTRAL_COLOR
