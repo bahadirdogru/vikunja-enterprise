@@ -13,3 +13,6 @@
 @import "tasks";
 @import "boards";
 @import "screens";
+
+// The enterprise theme builds on the calm rules (docs/enterprise/theme.md).
+@import "../enterprise/index";

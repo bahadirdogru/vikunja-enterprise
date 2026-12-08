@@ -12,7 +12,7 @@ edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/ent
 <tr><td>1</td><td>Reference: monday.com, Notion and Trello, palettes and approaches, from their own sources</td><td>Done</td></tr>
 <tr><td>2</td><td>Palette: neutrals, brand, signal and data colours for light and dark</td><td>Done</td></tr>
 <tr><td>3</td><td>Type, spacing, radius, elevation</td><td>Done</td></tr>
-<tr><td>4</td><td>Mechanism: <code>calm_ui</code> becomes a theme choice, tokens in the existing layer</td><td>Open</td></tr>
+<tr><td>4</td><td>Mechanism: <code>calm_ui</code> becomes a theme choice, tokens in the existing layer</td><td>Done</td></tr>
 <tr><td>5</td><td>Components and screens on the new tokens</td><td>Open</td></tr>
 <tr><td>6</td><td>Verification (unit, bundle, screenshots, contrast) and rollout</td><td>Open</td></tr>
 </tbody></table></div>
@@ -139,3 +139,19 @@ edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/ent
 <tr><td>Overlay</td><td><code>0 8px 24px rgb(16 24 40 / 14%)</code> + hairline</td><td><code>0 8px 24px rgb(0 0 0 / 50%)</code> + hairline</td><td>Dropdowns, popups, dialogs, bottom sheets</td></tr>
 </tbody></table></div>
 <p>Upstream's <code>--shadow-xs</code> … <code>--shadow-lg</code> on cards and buttons are replaced by &quot;flat&quot; under the theme; buttons have no shadow.</p>
+<h2 id="4-mechanism"><a class="anchor" href="#4-mechanism" aria-label="Link to this section: 4. Mechanism">#</a>4. Mechanism</h2>
+<p><strong>Setting.</strong> The calm checkbox becomes a choice, <em>Interface theme</em>, in Settings &gt; General &gt; Appearance, stored as <code>frontend_settings.ui_theme</code>:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Value</th><th scope="col">Classes on <code>&lt;html&gt;</code></th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td><code>enterprise</code> (default)</td><td><code>calm theme-enterprise</code></td><td>Calm rules + enterprise palette, type and surfaces</td></tr>
+<tr><td><code>calm</code></td><td><code>calm</code></td><td>Calm rules on upstream's palette (what was live before the theme)</td></tr>
+<tr><td><code>upstream</code></td><td>—</td><td>Upstream Vikunja</td></tr>
+</tbody></table></div>
+<p>A user who had turned the calm interface off (<code>calm_ui: false</code>) and has not chosen a theme gets <code>upstream</code>, so nobody's choice is lost. Unknown values fall back the same way. The rule is one pure function, <code>resolveUiTheme</code> in <code>helpers/calm/uiTheme.ts</code>, with unit tests.</p>
+<p><strong>Tokens.</strong> <code>frontend/src/styles/enterprise/</code> holds the <code>--ent-*</code> tokens of § 2–3 under <code>html.theme-enterprise</code> (light) and <code>html.theme-enterprise.dark</code>. It is imported from the calm layer's index, so the theme adds <strong>no line to an upstream file</strong> beyond what the calm layer already has. Three kinds of mapping:</p>
+<ul>
+<li>Upstream colours that are built from parts (<code>--primary-h/-s/-l</code>, <code>--danger-…</code>, <code>--success-…</code>) get the parts of the enterprise values, so every use of <code>--primary</code>, <code>--danger</code> and <code>--success</code> follows; <code>--warning-dark</code>, <code>--site-background</code>, <code>--text</code> and <code>--text-light</code> are set directly.</li>
+<li>The calm tokens (<code>--calm-text</code>, <code>--calm-meta</code>, …) point at the enterprise tokens, so every calm rule takes the enterprise palette without being repeated.</li>
+<li><code>Button.vue</code> fixes its text colour to white on the button itself; the theme sets it to <code>--ent-on-brand</code> on <code>.button</code>, which is dark on the light dark-mode brand (contrast 6.30, § 2).</li>
+</ul>
+<p><strong>Upstream files touched by this step:</strong> <code>helpers/userSettings.ts</code> (the <code>ui_theme</code> type, one line) and <code>views/user/settings/GeneralSettingsForm.vue</code> (the checkbox becomes a select; the <code>calm</code> string is replaced by <code>theme</code> and <code>themes</code> in both languages). Everything else is in fork-owned files.</p>
+<p><strong>Checked:</strong> <code>resolveUiTheme</code> and <code>themeClasses</code> unit tests (with the existing calm helpers, 16 tests); the settings, helper, chart and task view suites (99 files, 1676 tests); <code>vue-tsc</code>, ESLint, Stylelint.</p>

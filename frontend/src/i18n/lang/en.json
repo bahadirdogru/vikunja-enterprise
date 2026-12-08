@@ -419,7 +419,12 @@
       },
       "appearance": {
         "title": "Color Scheme",
-        "calm": "Calm interface: colour only where something needs attention",
+        "theme": "Interface theme",
+        "themes": {
+          "enterprise": "Enterprise",
+          "calm": "Calm (Vikunja colours)",
+          "upstream": "Vikunja"
+        },
         "colorScheme": {
           "light": "Light",
           "system": "System",

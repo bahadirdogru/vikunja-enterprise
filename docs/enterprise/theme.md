@@ -9,7 +9,7 @@ The work goes in steps. Each step is recorded here with what was compared, what 
 | 1 | Reference: monday.com, Notion and Trello, palettes and approaches, from their own sources | Done |
 | 2 | Palette: neutrals, brand, signal and data colours for light and dark | Done |
 | 3 | Type, spacing, radius, elevation | Done |
-| 4 | Mechanism: `calm_ui` becomes a theme choice, tokens in the existing layer | Open |
+| 4 | Mechanism: `calm_ui` becomes a theme choice, tokens in the existing layer | Done |
 | 5 | Components and screens on the new tokens | Open |
 | 6 | Verification (unit, bundle, screenshots, contrast) and rollout | Open |
 
@@ -176,4 +176,26 @@ Upper case is not used for any text, including buttons, table headers and badges
 | Overlay | `0 8px 24px rgb(16 24 40 / 14%)` + hairline | `0 8px 24px rgb(0 0 0 / 50%)` + hairline | Dropdowns, popups, dialogs, bottom sheets |
 
 Upstream's `--shadow-xs` … `--shadow-lg` on cards and buttons are replaced by "flat" under the theme; buttons have no shadow.
+
+## 4. Mechanism
+
+**Setting.** The calm checkbox becomes a choice, *Interface theme*, in Settings > General > Appearance, stored as `frontend_settings.ui_theme`:
+
+| Value | Classes on `<html>` | Result |
+|---|---|---|
+| `enterprise` (default) | `calm theme-enterprise` | Calm rules + enterprise palette, type and surfaces |
+| `calm` | `calm` | Calm rules on upstream's palette (what was live before the theme) |
+| `upstream` | — | Upstream Vikunja |
+
+A user who had turned the calm interface off (`calm_ui: false`) and has not chosen a theme gets `upstream`, so nobody's choice is lost. Unknown values fall back the same way. The rule is one pure function, `resolveUiTheme` in `helpers/calm/uiTheme.ts`, with unit tests.
+
+**Tokens.** `frontend/src/styles/enterprise/` holds the `--ent-*` tokens of § 2–3 under `html.theme-enterprise` (light) and `html.theme-enterprise.dark`. It is imported from the calm layer's index, so the theme adds **no line to an upstream file** beyond what the calm layer already has. Three kinds of mapping:
+
+- Upstream colours that are built from parts (`--primary-h/-s/-l`, `--danger-…`, `--success-…`) get the parts of the enterprise values, so every use of `--primary`, `--danger` and `--success` follows; `--warning-dark`, `--site-background`, `--text` and `--text-light` are set directly.
+- The calm tokens (`--calm-text`, `--calm-meta`, …) point at the enterprise tokens, so every calm rule takes the enterprise palette without being repeated.
+- `Button.vue` fixes its text colour to white on the button itself; the theme sets it to `--ent-on-brand` on `.button`, which is dark on the light dark-mode brand (contrast 6.30, § 2).
+
+**Upstream files touched by this step:** `helpers/userSettings.ts` (the `ui_theme` type, one line) and `views/user/settings/GeneralSettingsForm.vue` (the checkbox becomes a select; the `calm` string is replaced by `theme` and `themes` in both languages). Everything else is in fork-owned files.
+
+**Checked:** `resolveUiTheme` and `themeClasses` unit tests (with the existing calm helpers, 16 tests); the settings, helper, chart and task view suites (99 files, 1676 tests); `vue-tsc`, ESLint, Stylelint.
 

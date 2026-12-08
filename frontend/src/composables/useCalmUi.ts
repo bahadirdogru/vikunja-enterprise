@@ -1,23 +1,33 @@
-// Calm interface (fork): toggles the `calm` class on <html> from the user's
-// `calm_ui` frontend setting. All calm styles live in styles/calm and are
-// scoped under `html.calm`, so turning the setting off restores upstream's look.
+// Fork: the interface theme (docs/enterprise/theme.md § 4). Sets `calm` and
+// `theme-enterprise` on <html> from the user's `ui_theme` frontend setting.
+// The calm rules live in styles/calm, the enterprise tokens in styles/enterprise,
+// both scoped under those classes, so the "upstream" theme is upstream's look.
 import {computed, ref, watchEffect} from 'vue'
 import {createSharedComposable, useMutationObserver} from '@vueuse/core'
 
 import {useAuthStore} from '@/stores/auth'
+import {resolveUiTheme, themeClasses} from '@/helpers/calm/uiTheme'
 
 export const CLASS_CALM = 'calm'
+export const CLASS_ENTERPRISE = 'theme-enterprise'
 
-// Whether the calm interface is on for the current user (default: on).
-export function useCalmEnabled() {
+export function useUiTheme() {
 	const authStore = useAuthStore()
-	return computed(() => authStore.settings.frontend_settings?.calm_ui !== false)
+	return computed(() => resolveUiTheme(authStore.settings.frontend_settings))
+}
+
+// Whether the calm rules are on for the current user.
+export function useCalmEnabled() {
+	const theme = useUiTheme()
+	return computed(() => themeClasses(theme.value).calm)
 }
 
 export const useCalmUi = createSharedComposable(() => {
-	const enabled = useCalmEnabled()
+	const theme = useUiTheme()
 	watchEffect(() => {
-		document.documentElement.classList.toggle(CLASS_CALM, enabled.value)
+		const classes = themeClasses(theme.value)
+		document.documentElement.classList.toggle(CLASS_CALM, classes.calm)
+		document.documentElement.classList.toggle(CLASS_ENTERPRISE, classes.enterprise)
 	})
 })
 

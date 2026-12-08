@@ -1,0 +1,90 @@
+// Enterprise tokens. Light first, then dark (`.dark` is set on <html> by
+// useColorScheme). Upstream builds --primary, --danger, --warning and --success
+// from -h/-s/-l parts, so redefining the parts recolours every use of them.
+
+html.theme-enterprise {
+	--ent-bg: #f6f7f9;
+	--ent-surface: #fff;
+	--ent-sunken: #eff1f4;
+	--ent-chip: #eef0f3;
+	--ent-border: #e1e4ea;
+	--ent-border-strong: #c5cbd5;
+	--ent-text: #1f2329;
+	--ent-text-secondary: #5a6170;
+	--ent-text-tertiary: #666d7b;
+	--ent-brand: #1f63d6;
+	--ent-brand-hover: #1a54b6;
+	--ent-on-brand: #fff;
+	--ent-danger: #c2352b;
+	--ent-warning: #a35200;
+	--ent-success: #1e7148;
+
+	--ent-font: "Open Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", roboto, sans-serif;
+	--ent-radius-sm: 4px;
+	--ent-radius-md: 8px;
+	--ent-shadow-flat: 0 0 0 1px var(--ent-border);
+	--ent-shadow-raised: 0 0 0 1px var(--ent-border), 0 1px 2px rgb(16 24 40 / 6%);
+	--ent-shadow-overlay: 0 0 0 1px var(--ent-border), 0 8px 24px rgb(16 24 40 / 14%);
+
+	// Upstream colours from the palette (hsl parts of the hex values above).
+	--primary-h: 217.7deg;
+	--primary-s: 74.7%;
+	--primary-l: 48%;
+	--danger-h: 4deg;
+	--danger-s: 63.7%;
+	--danger-l: 46.5%;
+	--success-h: 150.4deg;
+	--success-s: 58%;
+	--success-l: 28%;
+	--warning-dark: var(--ent-warning);
+	--site-background: var(--ent-bg);
+	--text: var(--ent-text);
+	--text-light: var(--ent-text-secondary);
+
+	// The calm tokens read from the enterprise palette.
+	--calm-text: var(--ent-text);
+	--calm-meta: var(--ent-text-secondary);
+	--calm-faint: var(--ent-text-tertiary);
+	--calm-line: var(--ent-border);
+	--calm-chip: var(--ent-chip);
+	--calm-surface: var(--ent-surface);
+	--calm-danger: var(--ent-danger);
+	--calm-warning: var(--ent-warning);
+	--calm-radius: var(--ent-radius-md);
+}
+
+html.theme-enterprise.dark {
+	--ent-bg: #14161a;
+	--ent-surface: #1c1f25;
+	--ent-sunken: #101215;
+	--ent-chip: #262a31;
+	--ent-border: #2b3039;
+	--ent-border-strong: #3a404b;
+	--ent-text: #e7e9ed;
+	--ent-text-secondary: #aab0bc;
+	--ent-text-tertiary: #8f96a3;
+	--ent-brand: #5b95f5;
+	--ent-brand-hover: #7aa8f7;
+	--ent-on-brand: #0b1220;
+	--ent-danger: #f2766b;
+	--ent-warning: #f0a64a;
+	--ent-success: #5bc68d;
+	--ent-shadow-raised: 0 0 0 1px var(--ent-border), 0 1px 2px rgb(0 0 0 / 40%);
+	--ent-shadow-overlay: 0 0 0 1px var(--ent-border), 0 8px 24px rgb(0 0 0 / 50%);
+
+	--primary-h: 217.4deg;
+	--primary-s: 88.5%;
+	--primary-l: 65.9%;
+	--danger-h: 4.9deg;
+	--danger-s: 83.9%;
+	--danger-l: 68.4%;
+	--success-h: 148deg;
+	--success-s: 48.4%;
+	--success-l: 56.7%;
+}
+
+// Button.vue fixes its text colour to white on the button itself; in dark mode
+// the enterprise brand is light, so filled buttons take the dark on-brand text.
+html.theme-enterprise .button {
+	--button-text-color: var(--ent-on-brand);
+}

@@ -419,7 +419,12 @@
 			},
 			"appearance": {
 				"title": "Renk Teması",
-				"calm": "Sade görünüm: renk yalnızca dikkat isteyen yerlerde",
+				"theme": "Arayüz teması",
+				"themes": {
+					"enterprise": "Enterprise",
+					"calm": "Sade (Vikunja renkleri)",
+					"upstream": "Vikunja"
+				},
 				"colorScheme": {
 					"light": "Açık",
 					"system": "Sistemle aynı",

@@ -192,10 +192,15 @@
 					:options="colorSchemeOptions"
 				/>
 			</FormField>
-			<FormCheckbox
-				v-model="settings.frontend_settings.calm_ui"
-				:label="$t('user.settings.appearance.calm')"
-			/>
+			<FormField
+				:label="$t('user.settings.appearance.theme')"
+				layout="two-col"
+			>
+				<FormSelect
+					v-model="uiTheme"
+					:options="uiThemeOptions"
+				/>
+			</FormField>
 			<FormField
 				:label="$t('user.settings.quickAddMagic.title')"
 				layout="two-col"
@@ -353,6 +358,7 @@ import {isDesktopApp} from '@/helpers/desktopAuth'
 import ShortcutRecorder from '@/components/misc/ShortcutRecorder.vue'
 import Reminders from '@/components/tasks/partials/Reminders.vue'
 import {REMINDER_PERIOD_RELATIVE_TO_TYPES} from '@/types/IReminderPeriodRelativeTo'
+import {resolveUiTheme, UI_THEMES, type UiTheme} from '@/helpers/calm/uiTheme'
 
 const props = defineProps<{
 	initialSettings: DeepReadonly<UserSettings>
@@ -450,6 +456,13 @@ const timeTrackingEnabled = computed(() => configStore.isProFeatureEnabled(PRO_F
 const seed = createUserSettingsDraft(props.initialSettings)
 const savedSettings = ref(seed)
 const settings = ref(createUserSettingsDraft(seed))
+
+// Fork: interface theme (docs/enterprise/theme.md § 4).
+const uiTheme = computed({
+	get: () => resolveUiTheme(settings.value.frontend_settings),
+	set: (value: UiTheme) => { settings.value.frontend_settings.ui_theme = value },
+})
+const uiThemeOptions = computed(() => UI_THEMES.map(value => ({value, label: t(`user.settings.appearance.themes.${value}`)})))
 
 const quickAddDefaultReminders = computed({
 	get: () => taskRemindersFromSettings(settings.value.frontend_settings.quick_add_default_reminders),

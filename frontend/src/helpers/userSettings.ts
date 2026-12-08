@@ -30,6 +30,7 @@ export interface FrontendSettings {
 	show_kanban_card_updated: boolean
 	show_last_viewed: boolean
 	calm_ui: boolean
+	ui_theme?: 'enterprise' | 'calm' | 'upstream' | null
 	sidebar_width: number | null
 	comment_sort_order: 'asc' | 'desc'
 	filter_editor_mode: 'simple' | 'advanced'
