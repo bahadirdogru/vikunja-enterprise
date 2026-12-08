@@ -6,6 +6,7 @@
 			'not-so-high': priority > priorities.LOW && priority < priorities.HIGH,
 			'high-priority': priority >= priorities.HIGH
 		}"
+		:data-priority="priority"
 		class="priority-label"
 	>
 		<span class="icon">

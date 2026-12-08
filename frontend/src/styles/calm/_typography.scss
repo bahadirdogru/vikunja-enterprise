@@ -1,0 +1,27 @@
+// One typeface (Open Sans, already shipped) for headings and text. Hierarchy
+// comes from size and weight, not from a second, decorative font.
+html.calm {
+	h1, h2, h3, h4, h5, h6 {
+		font-family: $family-sans-serif;
+		font-weight: 600 !important;
+		letter-spacing: -.01em;
+		color: var(--calm-text);
+	}
+
+	// Places where upstream sets the decorative font ($vikunja-font) directly.
+	.title,
+	.project-card .project-title,
+	.input.title,
+	.top-menu .menu-list li,
+	.username,
+	.bottom-sheet__title,
+	.notifications .head,
+	.timeunit-month {
+		font-family: $family-sans-serif;
+	}
+
+	// Page greeting on the overview: a quiet heading, not a banner.
+	.content.has-text-centered > h2 {
+		font-size: 1.5rem;
+	}
+}

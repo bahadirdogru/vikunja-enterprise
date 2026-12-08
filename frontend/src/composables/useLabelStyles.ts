@@ -16,6 +16,7 @@ export function useLabelStyles() {
 		return {
 			'background': color || 'var(--grey-200)',
 			'color': color ? getTextColor(color) : 'var(--grey-800)',
+			'--label-color': color || 'var(--grey-400)',
 		}
 	}
 

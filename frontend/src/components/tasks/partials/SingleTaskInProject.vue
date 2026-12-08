@@ -8,6 +8,7 @@
 			class="task loader-container single-task"
 			tabindex="-1"
 			:data-is-overdue="isOverdue || undefined"
+			:data-due-today="isDueToday(task.due_date, task.done, now) || undefined"
 			@click="openTaskDetail"
 			@keyup.enter="openTaskDetail"
 		>
@@ -219,6 +220,7 @@
 
 <script lang="ts">
 import type {InjectionKey} from 'vue'
+import {isDueToday} from '@/helpers/calm/dueState'
 
 // Subtasks form a DAG: without dedup, a task shared by several parents renders once per path.
 const MAX_SUBTASK_DEPTH = 5

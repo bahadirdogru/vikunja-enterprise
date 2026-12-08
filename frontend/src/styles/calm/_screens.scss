@@ -1,0 +1,76 @@
+// Screen-level rules that are not about a single component.
+html.calm {
+	// Project cards: the colour edge stays, shadow becomes a hairline.
+	.project-card {
+		box-shadow: 0 0 0 1px var(--calm-line);
+		border-radius: var(--calm-radius);
+	}
+
+	// Cards (lists, settings, dashboards): hairline instead of drop shadow.
+	.card {
+		box-shadow: 0 0 0 1px var(--calm-line);
+		border-radius: var(--calm-radius);
+	}
+
+	// Table view: headers are labels, not shouted.
+	.project-table th,
+	.table th {
+		text-transform: none;
+		font-weight: 600;
+		color: var(--calm-meta);
+		font-size: .8125rem;
+	}
+}
+
+html.calm {
+	// "Done" is a state, not an alarm: quiet text with a check, no green block.
+	.is-done {
+		background: transparent;
+		color: var(--calm-meta);
+		font-weight: 500;
+		padding: 0;
+		text-align: start;
+
+		&::before {
+			content: '✓ ';
+			color: var(--success);
+		}
+	}
+
+	// Table view: the title is text that happens to be clickable.
+	.project-table td a {
+		color: var(--calm-text);
+
+		&:hover {
+			color: var(--primary);
+		}
+	}
+}
+
+html.calm {
+	// Task detail: property and section icons are wayfinding, not accents.
+	// Upstream paints the icon of a set property in the primary colour.
+	.property.is-set dt svg,
+	.property dt svg,
+	h3 > .icon,
+	h3 > svg {
+		color: var(--calm-faint);
+	}
+}
+
+html.calm {
+	// Workflow status: a neutral chip; the status colour tints only the icon.
+	.workflow-status-badge {
+		background: var(--calm-chip) !important;
+		color: var(--grey-700) !important;
+
+		.workflow-status-badge__icon {
+			color: var(--status-color, var(--calm-meta));
+		}
+	}
+
+	// Dashboard widgets: the filter behind a widget is shown on hover only.
+	.widget-card:not(:hover, :focus-within) .widget-card__subtitle {
+		visibility: hidden;
+	}
+}

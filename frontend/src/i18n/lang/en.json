@@ -419,6 +419,7 @@
       },
       "appearance": {
         "title": "Color Scheme",
+        "calm": "Calm interface: colour only where something needs attention",
         "colorScheme": {
           "light": "Light",
           "system": "System",

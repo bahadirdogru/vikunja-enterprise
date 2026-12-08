@@ -29,6 +29,7 @@ export interface FrontendSettings {
 	always_show_bucket_task_count: boolean
 	show_kanban_card_updated: boolean
 	show_last_viewed: boolean
+	calm_ui: boolean
 	sidebar_width: number | null
 	comment_sort_order: 'asc' | 'desc'
 	filter_editor_mode: 'simple' | 'advanced'
@@ -89,6 +90,7 @@ export function defaultFrontendSettings(): FrontendSettings {
 		always_show_bucket_task_count: false,
 		show_kanban_card_updated: false,
 		show_last_viewed: true,
+		calm_ui: true,
 		sidebar_width: null,
 		comment_sort_order: 'asc',
 		filter_editor_mode: 'simple',

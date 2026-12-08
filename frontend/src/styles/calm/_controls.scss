@@ -1,0 +1,61 @@
+// Buttons speak in sentence case. One filled (primary) button per area;
+// the rest are quiet.
+html.calm {
+	.button {
+		text-transform: none;
+		font-weight: 600;
+		font-size: .875rem;
+		letter-spacing: 0;
+		box-shadow: none;
+		border-radius: var(--calm-radius);
+
+		&:hover {
+			box-shadow: none;
+		}
+	}
+
+	// Labels: neutral chip, the label colour as a small dot.
+	.tag:not(.search-result) {
+		background: var(--calm-chip) !important;
+		color: var(--grey-700) !important;
+		font-size: .75rem;
+		font-weight: 500;
+		border-radius: 999px;
+		gap: .35rem;
+
+		&::before {
+			content: '';
+			inline-size: .5rem;
+			block-size: .5rem;
+			border-radius: 50%;
+			background: var(--label-color, var(--calm-faint));
+			flex-shrink: 0;
+		}
+	}
+
+	// Priority: only urgent (4) and do-now (5) are shown, as words without an
+	// icon. Lower priorities are the normal case and carry no signal.
+	.priority-label {
+		.icon {
+			display: none;
+		}
+
+		&[data-priority='1'],
+		&[data-priority='2'],
+		&[data-priority='3'] {
+			// Kanban cards add Bulma's `is-inline-flex` (display with !important).
+			display: none !important;
+		}
+
+		&[data-priority='4'] {
+			color: var(--calm-warning);
+		}
+
+		&[data-priority='5'] {
+			color: var(--calm-danger);
+		}
+
+		font-size: .75rem;
+		font-weight: 600;
+	}
+}

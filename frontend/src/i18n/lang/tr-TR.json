@@ -419,6 +419,7 @@
 			},
 			"appearance": {
 				"title": "Renk Teması",
+				"calm": "Sade görünüm: renk yalnızca dikkat isteyen yerlerde",
 				"colorScheme": {
 					"light": "Açık",
 					"system": "Sistemle aynı",

@@ -8,9 +8,10 @@
 			'has-light-text': !colorIsDark(color),
 			'has-custom-background-color': color ?? undefined,
 		}"
-		:style="{'background-color': color ?? undefined}"
+		:style="{'background-color': color ?? undefined, '--task-color': color ?? undefined}"
 		:data-task-id="task.id"
 		:data-is-overdue="isOverdue || undefined"
+		:data-due-today="isDueToday(task.due_date, task.done, now) || undefined"
 		@click.exact="openTaskDetail()"
 		@click.ctrl="() => toggleTaskDone(task)"
 		@click.meta="() => toggleTaskDone(task)"
@@ -205,6 +206,7 @@ import {useProjects} from '@/composables/useProjects'
 import {useDelayedLoading} from '@/composables/useDelayedLoading'
 import {TASK_REPEAT_MODES} from '@/types/IRepeatMode'
 import {useAuthStore} from '@/stores/auth'
+import {isDueToday} from '@/helpers/calm/dueState'
 
 const props = withDefaults(defineProps<{
 	task: TaskResponse,

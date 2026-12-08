@@ -1,0 +1,15 @@
+// Calm interface (fork). One rule set on top of upstream's styles, enabled by
+// the `calm` class on <html> (useCalmUi, user setting `calm_ui`).
+// Principles and screen rules: DESIGN.md § Calm interface.
+//
+// Why a layer and not edits: upstream components stay untouched, so merging
+// upstream/main does not conflict. Every rule is scoped under `html.calm`;
+// `!important` is used only where upstream sets the value inline (label and
+// card colours) or with `!important` itself (heading weight).
+
+@import "tokens";
+@import "typography";
+@import "controls";
+@import "tasks";
+@import "boards";
+@import "screens";

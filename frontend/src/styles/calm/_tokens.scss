@@ -1,0 +1,14 @@
+// Calm tokens: a small semantic palette. Everything else is a grey.
+html.calm {
+	--calm-text: var(--grey-900);
+	--calm-meta: var(--grey-500);
+	--calm-faint: var(--grey-400);
+	--calm-line: var(--grey-200);
+	--calm-chip: var(--grey-100);
+	--calm-surface: var(--white);
+	// The only two signal colours: needs action now, needs action today.
+	--calm-danger: var(--danger);
+	--calm-warning: var(--warning-dark);
+	--calm-radius: 8px;
+	--calm-row-gap: .5rem;
+}

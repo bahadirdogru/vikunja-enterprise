@@ -192,6 +192,10 @@
 					:options="colorSchemeOptions"
 				/>
 			</FormField>
+			<FormCheckbox
+				v-model="settings.frontend_settings.calm_ui"
+				:label="$t('user.settings.appearance.calm')"
+			/>
 			<FormField
 				:label="$t('user.settings.quickAddMagic.title')"
 				layout="two-col"

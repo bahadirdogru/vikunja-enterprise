@@ -476,6 +476,8 @@ export function statusBadgeStyle(color: string): Record<string, string> {
 	return {
 		backgroundColor: color,
 		color: readableTextColor(color),
+		// Used by the calm interface, which shows the colour as an icon tint only.
+		'--status-color': color,
 	}
 }
 

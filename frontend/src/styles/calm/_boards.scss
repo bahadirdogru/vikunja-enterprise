@@ -1,0 +1,51 @@
+// Kanban: white cards; a task colour is a thin edge, never the whole card.
+html.calm {
+	.kanban-card {
+		border-radius: var(--calm-radius);
+		box-shadow: 0 0 0 1px var(--calm-line);
+
+		&.has-custom-background-color {
+			background-color: var(--calm-surface) !important;
+			color: var(--calm-text);
+			box-shadow: inset 3px 0 0 var(--task-color, var(--calm-line)), 0 0 0 1px var(--calm-line);
+
+			// Upstream switches text to black or white for contrast on the colour;
+			// on a white card the normal colours apply again.
+			.due-date,
+			.task-id,
+			.footer,
+			.project-task-icon {
+				color: var(--calm-meta);
+			}
+		}
+
+		.due-date {
+			background: transparent;
+			color: var(--calm-meta);
+		}
+
+		&[data-is-overdue] .due-date {
+			color: var(--calm-danger);
+			font-weight: 600;
+		}
+
+		&[data-due-today] .due-date {
+			color: var(--calm-warning);
+			font-weight: 600;
+		}
+
+		.footer .icon,
+		.project-task-icon {
+			color: var(--calm-faint);
+		}
+
+		.task-progress {
+			block-size: 3px;
+			opacity: .5;
+		}
+	}
+
+	.bucket-header .title {
+		font-size: .9375rem;
+	}
+}
