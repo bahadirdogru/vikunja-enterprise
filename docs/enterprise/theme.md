@@ -237,5 +237,6 @@ Everything that was calm stays calm: two signal colours, priorities below urgent
 
 All pass AA (4.5:1). The lowest, section counts and the active sidebar item, are at the margin and are the first place to adjust if the brand or neutrals change.
 
-- **Not verified:** right to left in the enterprise theme (the calm layer's RTL handling is unchanged), and a production deployment.
+- **Right to left:** the overview and a kanban board in Hebrew in the enterprise theme: layout mirrored, the approvals line accent and the kanban card colour edge on the right, label tints unchanged; no page errors.
+- **Not verified:** a production deployment (waits for approval).
 
