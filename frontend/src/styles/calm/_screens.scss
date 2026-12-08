@@ -84,14 +84,19 @@ html.calm {
 			--project-card-padding: .75rem;
 		}
 
+		// Upstream caps the title height for the "archived" badge and adds room
+		// for descenders below the clamp; in a one-line 3.5rem card both push the
+		// text past the bottom edge and show the top of the clamped second line.
 		.project-title {
 			font-size: .9375rem;
+			max-block-size: none;
 		}
 
-		// One line per card in the compact row: upstream clamps to three lines,
-		// which overflows a 3.5rem card; long names end in an ellipsis.
+		// One line per card in the compact row; long names end in an ellipsis.
 		.project-title-text {
 			-webkit-line-clamp: 1;
+			padding-block-end: 0;
+			margin-block-end: 0;
 		}
 	}
 }
