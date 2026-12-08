@@ -250,7 +250,7 @@ Checked on 2026-12-08 against `upstream/main` (`4aed8d1d8`), 174 commits ahead o
 
 | | Added | Changed |
 |---|---|---|
-| Code in 11 upstream files | 36 | 2 |
+| Code in 10 upstream files | 36 | 2 |
 | `en.json`, `tr-TR.json` | 17 each | 0 |
 | Fork-owned files (styles, components, helpers, composables, tests) | about 1 200 | — |
 
