@@ -87,6 +87,12 @@ html.calm {
 		.project-title {
 			font-size: .9375rem;
 		}
+
+		// One line per card in the compact row: upstream clamps to three lines,
+		// which overflows a 3.5rem card; long names end in an ellipsis.
+		.project-title-text {
+			-webkit-line-clamp: 1;
+		}
 	}
 }
 
