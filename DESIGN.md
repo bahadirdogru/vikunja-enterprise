@@ -286,10 +286,12 @@ Defined in `frontend/src/styles/calm/_tokens.scss`, on top of the existing custo
 - **Workflow status**: grey chip; the status colour tints the category icon only.
 - **Done**: grey text with a green check.
 - **Buttons**: sentence case, 600, no shadow, 8 px radius. "Mark as done" in the task detail is an outlined button with a green check that fills green on hover.
-- **Task detail**: property and section icons grey; values carry the information.
+- **Task detail**: property and section icons grey; values carry the information. Properties without a value recede (40 % opacity) until the list is hovered or focused, and stay fully visible on touch screens; they keep their place so the list does not jump.
 - **Tables**: header labels grey, sentence case; titles text-coloured, primary on hover.
 - **Gantt**: neutral bars with dark text; the task colour stays on the task.
-- **Dashboard widgets**: the filter behind a widget is shown on hover or focus only. Category charts keep their palette.
+- **Charts**: a dimension that is a scale (priority) uses one ramp that ends in the signal colours: low, medium, high in greys, urgent amber, do now red. Categories (labels, projects, statuses) keep the categorical palette. Charts read the `calm` class on `<html>`, not the user store, so they render the same in tests and previews.
+- **Dashboard widgets**: the filter behind a widget is shown on hover or focus only.
+- **Right to left**: rules use logical properties; the two start-side edges drawn with `box-shadow` (kanban card, approvals line) are mirrored under `dir="rtl"`.
 
 ### Screens
 
@@ -299,16 +301,16 @@ Defined in `frontend/src/styles/calm/_tokens.scss`, on top of the existing custo
 | Upcoming | Overdue (when shown), then one section per day ("Today", "Tomorrow", then weekday and date), then tasks without a date |
 | Project list | Hairline cards, one typeface |
 | List, table, kanban, gantt | Component rules above |
-| Task detail | Grey icons, outlined "mark as done", chips |
-| Approvals, labels, settings, dashboards | Typeface, buttons, chips, cards; dashboard filter on hover |
+| Task detail | Grey icons, outlined "mark as done", chips, empty properties recede |
+| Approvals, labels, settings | Typeface, buttons, chips, cards |
+| Dashboards | Hairline cards, filter on hover, priority charts on the ramp |
 
-Open: single-hue charts for ordinal dimensions (priority, date) on dashboards, and hiding empty task-detail properties until hover.
 
 ### Mechanism and upstream compatibility
 
 The layer follows [Working in this fork](.agents/docs/fork.md): rules and components live in fork-owned files; upstream files get registration lines.
 
-- **Fork-owned:** `frontend/src/styles/calm/` (all rules, scoped under `html.calm`), `frontend/src/components/calm/` (`CalmTaskSections`, `CalmApprovalsHint`), `frontend/src/composables/useCalmUi.ts` (the class and `useCalmEnabled`), `frontend/src/helpers/calm/` (`dueState`, `taskSections` and their tests), `--status-color` in `helpers/workflow.ts`.
+- **Fork-owned:** `frontend/src/styles/calm/` (all rules, scoped under `html.calm`), `frontend/src/components/calm/` (`CalmTaskSections`, `CalmApprovalsHint`), `frontend/src/composables/useCalmUi.ts` (the class and `useCalmEnabled`), `frontend/src/helpers/calm/` (`dueState`, `taskSections` and their tests), `--status-color` in `helpers/workflow.ts`, the `calm` argument of `assignColors` in `helpers/charts.ts` and its use in `BarChart` and `DonutChart`.
 - **Upstream files touched** (28 code lines added, 2 changed; 11 i18n lines per language):
   - `styles/global.scss`: `@import "calm"`.
   - `App.vue`: import and call of `useCalmUi()`.
@@ -325,10 +327,11 @@ The layer follows [Working in this fork](.agents/docs/fork.md): rules and compon
 
 ### Verification
 
-- Unit tests: `dueState` and `taskSections` (8 tests) pass and fail when the code is broken on purpose; the existing suites for tasks, workflow, views, helpers and composables pass (155 files, 2048 tests). `vue-tsc`, ESLint and Stylelint pass.
-- The production bundle (`vite build`) was served against a local instance of the fork's image (SQLite, seeded with overdue, today, tomorrow, next-week, later and undated tasks, labels, a coloured task and a pending approval from a second user). Playwright with Chromium captured overview, upcoming, list, gantt, table, kanban, task detail, approvals, projects, labels and settings with the calm interface on and off, at 1440 px, in dark mode and at 390 px, with no page errors. That pass found and fixed: grey pills on kanban date and priority, the green "mark as done" banner, and a too dim amber in dark mode.
+- Unit tests: `dueState`, `taskSections` and `chartColors` (11 tests) pass; `dueState` fails when broken on purpose. The existing suites for charts, dashboards, tasks, workflow, views, helpers and composables pass. `vue-tsc`, ESLint and Stylelint pass.
+- The production bundle (`vite build`) was served against a local instance of the fork's image (SQLite, seeded with overdue, today, tomorrow, next-week, later and undated tasks, labels, a coloured task and a pending approval from a second user). Playwright with Chromium captured overview, upcoming, list, gantt, table, kanban, task detail, approvals, projects, labels, settings and a dashboard with the calm interface on and off, at 1440 px, in dark mode, at 390 px and right to left (Hebrew), with no page errors. That pass found and fixed: grey pills on kanban date and priority, the green "mark as done" banner, and a too dim amber in dark mode.
 - In a second browser (Helium): turning the setting off and saving removes `html.calm` and stores `calm_ui: false`; turning it on restores both. Completing a task in the "Today" section removes the task and the empty section, with the undo toast.
-- Not verified: right-to-left layout, and a production deployment.
+- In right to left the new strings show in English: the fork keeps English and Turkish only (see Foundations).
+- Not verified: a production deployment.
 
 ## Browser verification
 

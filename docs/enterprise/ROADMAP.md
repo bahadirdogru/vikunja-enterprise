@@ -46,7 +46,7 @@ vikunja-enterprise is an independent, community fork of [Vikunja](https://github
 | 5d | Forms UI: forms list, builder with live preview, submissions, standalone public form page | Done |
 | 5e | Forms: brand name, accent colour, footer and logo for public forms (backend + builder settings + public page) | Done (checked in a browser) |
 | 5f | Approvals: the `409` / `24007` refusal names the target status and a pending request; the UI offers "Request approval" | Done |
-| 6a | Calm interface: design rules for all screens ([DESIGN.md](../../DESIGN.md#calm-interface)), `html.calm` style layer, overview sections and approvals line, upcoming by day, `calm_ui` user setting (on by default) | Done (production bundle checked against a local instance at 1440 px, 390 px and in dark mode; RTL and dashboard single-hue charts open) |
+| 6a | Calm interface: design rules for all screens ([DESIGN.md](../../DESIGN.md#calm-interface)), `html.calm` style layer, overview sections and approvals line, upcoming by day, `calm_ui` user setting (on by default) | Done (production bundle checked against a local instance at 1440 px, 390 px, dark mode and right to left; not yet deployed) |
 | – | Organisation / tenant layer, AI features | Deferred |
 
 ## Log
@@ -819,6 +819,13 @@ vikunja-enterprise is an independent, community fork of [Vikunja](https://github
   390 px and dark mode, calm on and off, no page errors. Setting toggle and
   completing a task in a section checked in a browser. 155 test files / 2048
   tests pass in the touched areas. Not checked: RTL.
+
+- Calm interface, third pass: priority charts on one ramp ending in the
+  signal colours (charts read the `calm` class, not the store, so chart tests
+  need no pinia); empty task-detail properties recede until hover or focus;
+  start-side edges mirrored for right to left. Production bundle captured
+  again incl. a dashboard and Hebrew (RTL); no page errors. 130 test files /
+  1907 tests in charts, dashboards, helpers, views and tasks pass.
 
 ## Remaining
 

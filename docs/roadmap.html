@@ -49,7 +49,7 @@ log before that date also report MySQL 8 runs, the last on that day.</li>
 <tr><td>5d</td><td>Forms UI: forms list, builder with live preview, submissions, standalone public form page</td><td>Done</td></tr>
 <tr><td>5e</td><td>Forms: brand name, accent colour, footer and logo for public forms (backend + builder settings + public page)</td><td>Done (checked in a browser)</td></tr>
 <tr><td>5f</td><td>Approvals: the <code>409</code> / <code>24007</code> refusal names the target status and a pending request; the UI offers &quot;Request approval&quot;</td><td>Done</td></tr>
-<tr><td>6a</td><td>Calm interface: design rules for all screens (<a href="design.html#calm-interface">DESIGN.md</a>), <code>html.calm</code> style layer, overview sections and approvals line, upcoming by day, <code>calm_ui</code> user setting (on by default)</td><td>Done (production bundle checked against a local instance at 1440 px, 390 px and in dark mode; RTL and dashboard single-hue charts open)</td></tr>
+<tr><td>6a</td><td>Calm interface: design rules for all screens (<a href="design.html#calm-interface">DESIGN.md</a>), <code>html.calm</code> style layer, overview sections and approvals line, upcoming by day, <code>calm_ui</code> user setting (on by default)</td><td>Done (production bundle checked against a local instance at 1440 px, 390 px, dark mode and right to left; not yet deployed)</td></tr>
 <tr><td>–</td><td>Organisation / tenant layer, AI features</td><td>Deferred</td></tr>
 </tbody></table></div>
 <h2 id="log"><a class="anchor" href="#log" aria-label="Link to this section: Log">#</a>Log</h2>
@@ -833,7 +833,7 @@ the code is broken on purpose. Not checked: dark mode, 390 px, RTL, the
 built bundle.</p></li>
 </ul>
 <ul>
-<li>Calm interface, second pass: comparison sourced from the vendors' own pages
+<li><p>Calm interface, second pass: comparison sourced from the vendors' own pages
 (Todoist, Things, Asana, Linear, Atlassian). Overview in sections (overdue,
 today, next 7 days, later, no date) with an approvals line on top; upcoming
 grouped by day; gantt bars neutral; outlined &quot;mark as done&quot;; dark-mode amber.
@@ -841,7 +841,15 @@ Production bundle served against a local fork image (SQLite, seeded data,
 second user for a pending approval) and captured with Playwright at 1440 px,
 390 px and dark mode, calm on and off, no page errors. Setting toggle and
 completing a task in a section checked in a browser. 155 test files / 2048
-tests pass in the touched areas. Not checked: RTL.</li>
+tests pass in the touched areas. Not checked: RTL.</p></li>
+</ul>
+<ul>
+<li>Calm interface, third pass: priority charts on one ramp ending in the
+signal colours (charts read the <code>calm</code> class, not the store, so chart tests
+need no pinia); empty task-detail properties recede until hover or focus;
+start-side edges mirrored for right to left. Production bundle captured
+again incl. a dashboard and Hebrew (RTL); no page errors. 130 test files /
+1907 tests in charts, dashboards, helpers, views and tasks pass.</li>
 </ul>
 <h2 id="remaining"><a class="anchor" href="#remaining" aria-label="Link to this section: Remaining">#</a>Remaining</h2>
 <ul>

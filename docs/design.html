@@ -234,10 +234,12 @@ Runs of a rule                                             | THEN   1. [ Set fie
 <li><strong>Workflow status</strong>: grey chip; the status colour tints the category icon only.</li>
 <li><strong>Done</strong>: grey text with a green check.</li>
 <li><strong>Buttons</strong>: sentence case, 600, no shadow, 8 px radius. &quot;Mark as done&quot; in the task detail is an outlined button with a green check that fills green on hover.</li>
-<li><strong>Task detail</strong>: property and section icons grey; values carry the information.</li>
+<li><strong>Task detail</strong>: property and section icons grey; values carry the information. Properties without a value recede (40 % opacity) until the list is hovered or focused, and stay fully visible on touch screens; they keep their place so the list does not jump.</li>
 <li><strong>Tables</strong>: header labels grey, sentence case; titles text-coloured, primary on hover.</li>
 <li><strong>Gantt</strong>: neutral bars with dark text; the task colour stays on the task.</li>
-<li><strong>Dashboard widgets</strong>: the filter behind a widget is shown on hover or focus only. Category charts keep their palette.</li>
+<li><strong>Charts</strong>: a dimension that is a scale (priority) uses one ramp that ends in the signal colours: low, medium, high in greys, urgent amber, do now red. Categories (labels, projects, statuses) keep the categorical palette. Charts read the <code>calm</code> class on <code>&lt;html&gt;</code>, not the user store, so they render the same in tests and previews.</li>
+<li><strong>Dashboard widgets</strong>: the filter behind a widget is shown on hover or focus only.</li>
+<li><strong>Right to left</strong>: rules use logical properties; the two start-side edges drawn with <code>box-shadow</code> (kanban card, approvals line) are mirrored under <code>dir=&quot;rtl&quot;</code>.</li>
 </ul>
 <h3 id="screens"><a class="anchor" href="#screens" aria-label="Link to this section: Screens">#</a>Screens</h3>
 <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Screen</th><th scope="col">Calm interface</th></tr></thead><tbody>
@@ -245,14 +247,14 @@ Runs of a rule                                             | THEN   1. [ Set fie
 <tr><td>Upcoming</td><td>Overdue (when shown), then one section per day (&quot;Today&quot;, &quot;Tomorrow&quot;, then weekday and date), then tasks without a date</td></tr>
 <tr><td>Project list</td><td>Hairline cards, one typeface</td></tr>
 <tr><td>List, table, kanban, gantt</td><td>Component rules above</td></tr>
-<tr><td>Task detail</td><td>Grey icons, outlined &quot;mark as done&quot;, chips</td></tr>
-<tr><td>Approvals, labels, settings, dashboards</td><td>Typeface, buttons, chips, cards; dashboard filter on hover</td></tr>
+<tr><td>Task detail</td><td>Grey icons, outlined &quot;mark as done&quot;, chips, empty properties recede</td></tr>
+<tr><td>Approvals, labels, settings</td><td>Typeface, buttons, chips, cards</td></tr>
+<tr><td>Dashboards</td><td>Hairline cards, filter on hover, priority charts on the ramp</td></tr>
 </tbody></table></div>
-<p>Open: single-hue charts for ordinal dimensions (priority, date) on dashboards, and hiding empty task-detail properties until hover.</p>
 <h3 id="mechanism-and-upstream-compatibility"><a class="anchor" href="#mechanism-and-upstream-compatibility" aria-label="Link to this section: Mechanism and upstream compatibility">#</a>Mechanism and upstream compatibility</h3>
 <p>The layer follows <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/.agents/docs/fork.md">Working in this fork</a>: rules and components live in fork-owned files; upstream files get registration lines.</p>
 <ul>
-<li><strong>Fork-owned:</strong> <code>frontend/src/styles/calm/</code> (all rules, scoped under <code>html.calm</code>), <code>frontend/src/components/calm/</code> (<code>CalmTaskSections</code>, <code>CalmApprovalsHint</code>), <code>frontend/src/composables/useCalmUi.ts</code> (the class and <code>useCalmEnabled</code>), <code>frontend/src/helpers/calm/</code> (<code>dueState</code>, <code>taskSections</code> and their tests), <code>--status-color</code> in <code>helpers/workflow.ts</code>.</li>
+<li><strong>Fork-owned:</strong> <code>frontend/src/styles/calm/</code> (all rules, scoped under <code>html.calm</code>), <code>frontend/src/components/calm/</code> (<code>CalmTaskSections</code>, <code>CalmApprovalsHint</code>), <code>frontend/src/composables/useCalmUi.ts</code> (the class and <code>useCalmEnabled</code>), <code>frontend/src/helpers/calm/</code> (<code>dueState</code>, <code>taskSections</code> and their tests), <code>--status-color</code> in <code>helpers/workflow.ts</code>, the <code>calm</code> argument of <code>assignColors</code> in <code>helpers/charts.ts</code> and its use in <code>BarChart</code> and <code>DonutChart</code>.</li>
 <li><strong>Upstream files touched</strong> (28 code lines added, 2 changed; 11 i18n lines per language):
 <ul>
 <li><code>styles/global.scss</code>: <code>@import &quot;calm&quot;</code>.</li>
@@ -271,10 +273,11 @@ Runs of a rule                                             | THEN   1. [ Set fie
 </ul>
 <h3 id="verification"><a class="anchor" href="#verification" aria-label="Link to this section: Verification">#</a>Verification</h3>
 <ul>
-<li>Unit tests: <code>dueState</code> and <code>taskSections</code> (8 tests) pass and fail when the code is broken on purpose; the existing suites for tasks, workflow, views, helpers and composables pass (155 files, 2048 tests). <code>vue-tsc</code>, ESLint and Stylelint pass.</li>
-<li>The production bundle (<code>vite build</code>) was served against a local instance of the fork's image (SQLite, seeded with overdue, today, tomorrow, next-week, later and undated tasks, labels, a coloured task and a pending approval from a second user). Playwright with Chromium captured overview, upcoming, list, gantt, table, kanban, task detail, approvals, projects, labels and settings with the calm interface on and off, at 1440 px, in dark mode and at 390 px, with no page errors. That pass found and fixed: grey pills on kanban date and priority, the green &quot;mark as done&quot; banner, and a too dim amber in dark mode.</li>
+<li>Unit tests: <code>dueState</code>, <code>taskSections</code> and <code>chartColors</code> (11 tests) pass; <code>dueState</code> fails when broken on purpose. The existing suites for charts, dashboards, tasks, workflow, views, helpers and composables pass. <code>vue-tsc</code>, ESLint and Stylelint pass.</li>
+<li>The production bundle (<code>vite build</code>) was served against a local instance of the fork's image (SQLite, seeded with overdue, today, tomorrow, next-week, later and undated tasks, labels, a coloured task and a pending approval from a second user). Playwright with Chromium captured overview, upcoming, list, gantt, table, kanban, task detail, approvals, projects, labels, settings and a dashboard with the calm interface on and off, at 1440 px, in dark mode, at 390 px and right to left (Hebrew), with no page errors. That pass found and fixed: grey pills on kanban date and priority, the green &quot;mark as done&quot; banner, and a too dim amber in dark mode.</li>
 <li>In a second browser (Helium): turning the setting off and saving removes <code>html.calm</code> and stores <code>calm_ui: false</code>; turning it on restores both. Completing a task in the &quot;Today&quot; section removes the task and the empty section, with the undo toast.</li>
-<li>Not verified: right-to-left layout, and a production deployment.</li>
+<li>In right to left the new strings show in English: the fork keeps English and Turkish only (see Foundations).</li>
+<li>Not verified: a production deployment.</li>
 </ul>
 <h2 id="browser-verification"><a class="anchor" href="#browser-verification" aria-label="Link to this section: Browser verification">#</a>Browser verification</h2>
 <p>The newest parts of the interface were exercised in a real browser (Chromium, through the Playwright specs in <code>frontend/tests/e2e/forms/form-branding.spec.ts</code>, <code>frontend/tests/e2e/dashboards/dashboard-widgets.spec.ts</code> and <code>frontend/tests/e2e/automation/automation-triggers-actions.spec.ts</code>), with screenshots reviewed at desktop width, at 390 px and in dark mode: form branding in the builder and on the public page, the time in status, workload and tracked time widgets, the previous-period comparison, CSV export, and the automation editor for the schedule, overdue, due soon, manual and incoming webhook triggers and the wait, create task and notify actions, including the manual run dialog and the <code>automation.notify</code> notification. That pass found and fixed four defects: unreadable link and button text for some accent colours on the public form, durations shown as bare seconds on chart axes, a widget preview that sent the previous type's configuration, and a wrapping accent swatch in the builder.</p>
