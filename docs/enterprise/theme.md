@@ -7,7 +7,7 @@ The work goes in steps. Each step is recorded here with what was compared, what 
 | Step | Content | Status |
 |---|---|---|
 | 1 | Reference: monday.com, Notion and Trello, palettes and approaches, from their own sources | Done |
-| 2 | Palette: neutrals, brand, signal and data colours for light and dark | Open |
+| 2 | Palette: neutrals, brand, signal and data colours for light and dark | Done |
 | 3 | Type, spacing, radius, elevation | Open |
 | 4 | Mechanism: `calm_ui` becomes a theme choice, tokens in the existing layer | Open |
 | 5 | Components and screens on the new tokens | Open |
@@ -86,3 +86,53 @@ Packages were read on 2026-12-08. Values below are the light theme unless stated
 | One brand blue for interaction | all three | Predictable affordance |
 
 Steps 2–6 turn this into tokens and rules.
+
+## 2. Palette
+
+All values are tokens with a light and a dark value (the Atlassian model). Neutrals are slightly cool, like monday.com's `#F6F7FB` and Atlassian's greys, so the app background reads as "not paper" and the white working surfaces stand out without shadows. There is one brand blue, between monday.com's `#0073EA` and Atlassian's `#1868DB` in hue, a little darker so white text on it passes AA.
+
+### Tokens
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--ent-bg` | `#F6F7F9` | `#14161A` | App background, sidebar |
+| `--ent-surface` | `#FFFFFF` | `#1C1F25` | Cards, lists, panels, dialogs |
+| `--ent-sunken` | `#EFF1F4` | `#101215` | Inputs at rest, table header, code |
+| `--ent-chip` | `#EEF0F3` | `#262A31` | Neutral chips (status, counts) |
+| `--ent-border` | `#E1E4EA` | `#2B3039` | Hairlines between rows and around surfaces |
+| `--ent-border-strong` | `#C5CBD5` | `#3A404B` | Input borders, focus-free separators |
+| `--ent-text` | `#1F2329` | `#E7E9ED` | Titles, body text |
+| `--ent-text-secondary` | `#5A6170` | `#AAB0BC` | Meta: project, date, counts, labels of fields |
+| `--ent-text-tertiary` | `#666D7B` | `#8F96A3` | Placeholders, secondary icons |
+| `--ent-brand` | `#1F63D6` | `#5B95F5` | Links, primary button, selection, focus ring |
+| `--ent-brand-hover` | `#1A54B6` | `#7AA8F7` | Hover of the above |
+| `--ent-on-brand` | `#FFFFFF` | `#0B1220` | Text on a brand fill |
+| `--ent-danger` | `#C2352B` | `#F2766B` | Overdue, do now, failure |
+| `--ent-warning` | `#A35200` | `#F0A64A` | Due today, urgent |
+| `--ent-success` | `#1E7148` | `#5BC68D` | Done (as a mark, never a fill) |
+
+The calm tokens map onto these: `--calm-text` → `--ent-text`, `--calm-meta` → `--ent-text-secondary`, `--calm-faint` → `--ent-text-tertiary`, `--calm-line` → `--ent-border`, `--calm-chip` → `--ent-chip`, `--calm-danger` → `--ent-danger`, `--calm-warning` → `--ent-warning`.
+
+### Data colours
+
+Labels, project colours, custom field options and workflow statuses keep the colour the user chose. The theme decides how it is shown:
+
+- **Chip:** a tint of the data colour, 16 % over the surface (`color-mix(in srgb, <colour> 16%, var(--ent-surface))`), with `--ent-text`. This is Trello's "subtler" accent and Notion's pale background, computed from any colour instead of a fixed list, so user colours keep working.
+- **Mark:** an 8 px dot or a 3 px edge in the full colour, where a tint would be too much (rows, kanban card edge, sidebar).
+- Never a saturated fill behind text. monday.com's filled status cells are the exception the theme does not take: they work for a small fixed vocabulary, and Vikunja's labels are open-ended.
+
+### Contrast
+
+WCAG 2 contrast ratios, computed from the values above. Text needs 4.5:1 (AA, normal size).
+
+| Pair | Light | Dark |
+|---|---|---|
+| Text on surface / background / chip | 15.78 / 14.72 / 13.82 | 13.58 / 14.90 / 11.85 |
+| Secondary text on surface / background / chip | 6.22 / 5.80 / 5.44 | 7.58 / 8.32 / 6.62 |
+| Tertiary text on surface / background / chip | 5.20 / 4.85 / 4.55 | 5.55 / 6.09 / 4.84 |
+| Brand on surface | 5.51 | 5.55 |
+| On-brand text on brand | 5.51 (white) | 6.30 (`#0B1220`) |
+| Danger / warning / success on surface | 5.47 / 5.58 / 5.98 | 5.96 / 8.06 / 7.79 |
+| Text on a 16 % label tint (6 sample colours: red, blue, orange, green, purple, yellow) | 12.37–14.67 | 9.27–12.09 |
+
+First candidates failed twice and were changed: tertiary text `#6E7584` was 4.05 on the chip (now `#666D7B`, 4.55), and white on the dark-mode brand was 2.97 (the dark theme puts `#0B1220` on brand, 6.30).

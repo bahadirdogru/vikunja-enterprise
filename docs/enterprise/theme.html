@@ -10,7 +10,7 @@ edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/ent
 <p>The work goes in steps. Each step is recorded here with what was compared, what was decided and how it was checked.</p>
 <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col">Content</th><th scope="col">Status</th></tr></thead><tbody>
 <tr><td>1</td><td>Reference: monday.com, Notion and Trello, palettes and approaches, from their own sources</td><td>Done</td></tr>
-<tr><td>2</td><td>Palette: neutrals, brand, signal and data colours for light and dark</td><td>Open</td></tr>
+<tr><td>2</td><td>Palette: neutrals, brand, signal and data colours for light and dark</td><td>Done</td></tr>
 <tr><td>3</td><td>Type, spacing, radius, elevation</td><td>Open</td></tr>
 <tr><td>4</td><td>Mechanism: <code>calm_ui</code> becomes a theme choice, tokens in the existing layer</td><td>Open</td></tr>
 <tr><td>5</td><td>Components and screens on the new tokens</td><td>Open</td></tr>
@@ -72,3 +72,43 @@ edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/ent
 <tr><td>One brand blue for interaction</td><td>all three</td><td>Predictable affordance</td></tr>
 </tbody></table></div>
 <p>Steps 2–6 turn this into tokens and rules.</p>
+<h2 id="2-palette"><a class="anchor" href="#2-palette" aria-label="Link to this section: 2. Palette">#</a>2. Palette</h2>
+<p>All values are tokens with a light and a dark value (the Atlassian model). Neutrals are slightly cool, like monday.com's <code>#F6F7FB</code> and Atlassian's greys, so the app background reads as &quot;not paper&quot; and the white working surfaces stand out without shadows. There is one brand blue, between monday.com's <code>#0073EA</code> and Atlassian's <code>#1868DB</code> in hue, a little darker so white text on it passes AA.</p>
+<h3 id="tokens"><a class="anchor" href="#tokens" aria-label="Link to this section: Tokens">#</a>Tokens</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead><tbody>
+<tr><td><code>--ent-bg</code></td><td><code>#F6F7F9</code></td><td><code>#14161A</code></td><td>App background, sidebar</td></tr>
+<tr><td><code>--ent-surface</code></td><td><code>#FFFFFF</code></td><td><code>#1C1F25</code></td><td>Cards, lists, panels, dialogs</td></tr>
+<tr><td><code>--ent-sunken</code></td><td><code>#EFF1F4</code></td><td><code>#101215</code></td><td>Inputs at rest, table header, code</td></tr>
+<tr><td><code>--ent-chip</code></td><td><code>#EEF0F3</code></td><td><code>#262A31</code></td><td>Neutral chips (status, counts)</td></tr>
+<tr><td><code>--ent-border</code></td><td><code>#E1E4EA</code></td><td><code>#2B3039</code></td><td>Hairlines between rows and around surfaces</td></tr>
+<tr><td><code>--ent-border-strong</code></td><td><code>#C5CBD5</code></td><td><code>#3A404B</code></td><td>Input borders, focus-free separators</td></tr>
+<tr><td><code>--ent-text</code></td><td><code>#1F2329</code></td><td><code>#E7E9ED</code></td><td>Titles, body text</td></tr>
+<tr><td><code>--ent-text-secondary</code></td><td><code>#5A6170</code></td><td><code>#AAB0BC</code></td><td>Meta: project, date, counts, labels of fields</td></tr>
+<tr><td><code>--ent-text-tertiary</code></td><td><code>#666D7B</code></td><td><code>#8F96A3</code></td><td>Placeholders, secondary icons</td></tr>
+<tr><td><code>--ent-brand</code></td><td><code>#1F63D6</code></td><td><code>#5B95F5</code></td><td>Links, primary button, selection, focus ring</td></tr>
+<tr><td><code>--ent-brand-hover</code></td><td><code>#1A54B6</code></td><td><code>#7AA8F7</code></td><td>Hover of the above</td></tr>
+<tr><td><code>--ent-on-brand</code></td><td><code>#FFFFFF</code></td><td><code>#0B1220</code></td><td>Text on a brand fill</td></tr>
+<tr><td><code>--ent-danger</code></td><td><code>#C2352B</code></td><td><code>#F2766B</code></td><td>Overdue, do now, failure</td></tr>
+<tr><td><code>--ent-warning</code></td><td><code>#A35200</code></td><td><code>#F0A64A</code></td><td>Due today, urgent</td></tr>
+<tr><td><code>--ent-success</code></td><td><code>#1E7148</code></td><td><code>#5BC68D</code></td><td>Done (as a mark, never a fill)</td></tr>
+</tbody></table></div>
+<p>The calm tokens map onto these: <code>--calm-text</code> → <code>--ent-text</code>, <code>--calm-meta</code> → <code>--ent-text-secondary</code>, <code>--calm-faint</code> → <code>--ent-text-tertiary</code>, <code>--calm-line</code> → <code>--ent-border</code>, <code>--calm-chip</code> → <code>--ent-chip</code>, <code>--calm-danger</code> → <code>--ent-danger</code>, <code>--calm-warning</code> → <code>--ent-warning</code>.</p>
+<h3 id="data-colours"><a class="anchor" href="#data-colours" aria-label="Link to this section: Data colours">#</a>Data colours</h3>
+<p>Labels, project colours, custom field options and workflow statuses keep the colour the user chose. The theme decides how it is shown:</p>
+<ul>
+<li><strong>Chip:</strong> a tint of the data colour, 16 % over the surface (<code>color-mix(in srgb, &lt;colour&gt; 16%, var(--ent-surface))</code>), with <code>--ent-text</code>. This is Trello's &quot;subtler&quot; accent and Notion's pale background, computed from any colour instead of a fixed list, so user colours keep working.</li>
+<li><strong>Mark:</strong> an 8 px dot or a 3 px edge in the full colour, where a tint would be too much (rows, kanban card edge, sidebar).</li>
+<li>Never a saturated fill behind text. monday.com's filled status cells are the exception the theme does not take: they work for a small fixed vocabulary, and Vikunja's labels are open-ended.</li>
+</ul>
+<h3 id="contrast"><a class="anchor" href="#contrast" aria-label="Link to this section: Contrast">#</a>Contrast</h3>
+<p>WCAG 2 contrast ratios, computed from the values above. Text needs 4.5:1 (AA, normal size).</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Pair</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>
+<tr><td>Text on surface / background / chip</td><td>15.78 / 14.72 / 13.82</td><td>13.58 / 14.90 / 11.85</td></tr>
+<tr><td>Secondary text on surface / background / chip</td><td>6.22 / 5.80 / 5.44</td><td>7.58 / 8.32 / 6.62</td></tr>
+<tr><td>Tertiary text on surface / background / chip</td><td>5.20 / 4.85 / 4.55</td><td>5.55 / 6.09 / 4.84</td></tr>
+<tr><td>Brand on surface</td><td>5.51</td><td>5.55</td></tr>
+<tr><td>On-brand text on brand</td><td>5.51 (white)</td><td>6.30 (<code>#0B1220</code>)</td></tr>
+<tr><td>Danger / warning / success on surface</td><td>5.47 / 5.58 / 5.98</td><td>5.96 / 8.06 / 7.79</td></tr>
+<tr><td>Text on a 16 % label tint (6 sample colours: red, blue, orange, green, purple, yellow)</td><td>12.37–14.67</td><td>9.27–12.09</td></tr>
+</tbody></table></div>
+<p>First candidates failed twice and were changed: tertiary text <code>#6E7584</code> was 4.05 on the chip (now <code>#666D7B</code>, 4.55), and white on the dark-mode brand was 2.97 (the dark theme puts <code>#0B1220</code> on brand, 6.30).</p>
