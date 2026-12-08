@@ -10,7 +10,7 @@ The work goes in steps. Each step is recorded here with what was compared, what 
 | 2 | Palette: neutrals, brand, signal and data colours for light and dark | Done |
 | 3 | Type, spacing, radius, elevation | Done |
 | 4 | Mechanism: `calm_ui` becomes a theme choice, tokens in the existing layer | Done |
-| 5 | Components and screens on the new tokens | Open |
+| 5 | Components and screens on the new tokens | Done |
 | 6 | Verification (unit, bundle, screenshots, contrast) and rollout | Open |
 
 ## 1. Reference
@@ -198,4 +198,23 @@ A user who had turned the calm interface off (`calm_ui: false`) and has not chos
 **Upstream files touched by this step:** `helpers/userSettings.ts` (the `ui_theme` type, one line) and `views/user/settings/GeneralSettingsForm.vue` (the checkbox becomes a select; the `calm` string is replaced by `theme` and `themes` in both languages). Everything else is in fork-owned files.
 
 **Checked:** `resolveUiTheme` and `themeClasses` unit tests (with the existing calm helpers, 16 tests); the settings, helper, chart and task view suites (99 files, 1676 tests); `vue-tsc`, ESLint, Stylelint.
+
+## 5. Components
+
+`frontend/src/styles/enterprise/_components.scss`, under `html.theme-enterprise`. The calm rules still decide *where* colour and weight go; these rules decide how it looks.
+
+| Component | Calm | Enterprise | Taken from |
+|---|---|---|---|
+| Label | Grey chip, colour dot | 16 % tint of the label colour, dark text, 4 px radius | Trello's subtler accents, Notion's pale backgrounds |
+| Workflow status | Grey chip, tinted icon | 16 % tint of the status colour, icon in full colour | Atlassian subtle lozenge |
+| Cards, lists, kanban cards, overview sections | Hairline, 8 px | White surface, flat hairline; kanban card raised on hover and drag | Atlassian surface / raised |
+| Dropdowns, popups | Upstream shadow | Overlay shadow, 8 px radius | Atlassian overlay |
+| Inputs | Upstream | Strong border at rest, 4 px radius, brand ring (20 %) on focus; inputs that upstream shows as text (`.title`) are left alone | monday.com, Atlassian |
+| Table header | Grey text | Grey text on the sunken surface | Atlassian table |
+| Sidebar, active item | Upstream blue text | Chip background, brand text | monday.com, Linear |
+| Type | Open Sans for headings | Open Sans everywhere, including buttons and inputs | all three use one family |
+
+Everything that was calm stays calm: two signal colours, priorities below urgent hidden, sections on the overview, the approvals line, the chart ramp.
+
+**Checked** with the production bundle against a local instance (fork image, SQLite, seeded data), Playwright and Chromium, in the enterprise theme at 1440 px, in dark mode and at 390 px, and in the calm and upstream themes at 1440 px: overview, upcoming, list, gantt, table, kanban, task detail, approvals, projects, labels, settings, dashboard; no page errors. One defect was found and fixed: the input rule drew a border around kanban bucket names, which upstream renders as text in an input (`.title.input`).
 

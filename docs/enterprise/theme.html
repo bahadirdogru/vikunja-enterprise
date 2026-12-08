@@ -13,7 +13,7 @@ edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/ent
 <tr><td>2</td><td>Palette: neutrals, brand, signal and data colours for light and dark</td><td>Done</td></tr>
 <tr><td>3</td><td>Type, spacing, radius, elevation</td><td>Done</td></tr>
 <tr><td>4</td><td>Mechanism: <code>calm_ui</code> becomes a theme choice, tokens in the existing layer</td><td>Done</td></tr>
-<tr><td>5</td><td>Components and screens on the new tokens</td><td>Open</td></tr>
+<tr><td>5</td><td>Components and screens on the new tokens</td><td>Done</td></tr>
 <tr><td>6</td><td>Verification (unit, bundle, screenshots, contrast) and rollout</td><td>Open</td></tr>
 </tbody></table></div>
 <h2 id="1-reference"><a class="anchor" href="#1-reference" aria-label="Link to this section: 1. Reference">#</a>1. Reference</h2>
@@ -155,3 +155,17 @@ edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/ent
 </ul>
 <p><strong>Upstream files touched by this step:</strong> <code>helpers/userSettings.ts</code> (the <code>ui_theme</code> type, one line) and <code>views/user/settings/GeneralSettingsForm.vue</code> (the checkbox becomes a select; the <code>calm</code> string is replaced by <code>theme</code> and <code>themes</code> in both languages). Everything else is in fork-owned files.</p>
 <p><strong>Checked:</strong> <code>resolveUiTheme</code> and <code>themeClasses</code> unit tests (with the existing calm helpers, 16 tests); the settings, helper, chart and task view suites (99 files, 1676 tests); <code>vue-tsc</code>, ESLint, Stylelint.</p>
+<h2 id="5-components"><a class="anchor" href="#5-components" aria-label="Link to this section: 5. Components">#</a>5. Components</h2>
+<p><code>frontend/src/styles/enterprise/_components.scss</code>, under <code>html.theme-enterprise</code>. The calm rules still decide <em>where</em> colour and weight go; these rules decide how it looks.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Component</th><th scope="col">Calm</th><th scope="col">Enterprise</th><th scope="col">Taken from</th></tr></thead><tbody>
+<tr><td>Label</td><td>Grey chip, colour dot</td><td>16 % tint of the label colour, dark text, 4 px radius</td><td>Trello's subtler accents, Notion's pale backgrounds</td></tr>
+<tr><td>Workflow status</td><td>Grey chip, tinted icon</td><td>16 % tint of the status colour, icon in full colour</td><td>Atlassian subtle lozenge</td></tr>
+<tr><td>Cards, lists, kanban cards, overview sections</td><td>Hairline, 8 px</td><td>White surface, flat hairline; kanban card raised on hover and drag</td><td>Atlassian surface / raised</td></tr>
+<tr><td>Dropdowns, popups</td><td>Upstream shadow</td><td>Overlay shadow, 8 px radius</td><td>Atlassian overlay</td></tr>
+<tr><td>Inputs</td><td>Upstream</td><td>Strong border at rest, 4 px radius, brand ring (20 %) on focus; inputs that upstream shows as text (<code>.title</code>) are left alone</td><td>monday.com, Atlassian</td></tr>
+<tr><td>Table header</td><td>Grey text</td><td>Grey text on the sunken surface</td><td>Atlassian table</td></tr>
+<tr><td>Sidebar, active item</td><td>Upstream blue text</td><td>Chip background, brand text</td><td>monday.com, Linear</td></tr>
+<tr><td>Type</td><td>Open Sans for headings</td><td>Open Sans everywhere, including buttons and inputs</td><td>all three use one family</td></tr>
+</tbody></table></div>
+<p>Everything that was calm stays calm: two signal colours, priorities below urgent hidden, sections on the overview, the approvals line, the chart ramp.</p>
+<p><strong>Checked</strong> with the production bundle against a local instance (fork image, SQLite, seeded data), Playwright and Chromium, in the enterprise theme at 1440 px, in dark mode and at 390 px, and in the calm and upstream themes at 1440 px: overview, upcoming, list, gantt, table, kanban, task detail, approvals, projects, labels, settings, dashboard; no page errors. One defect was found and fixed: the input rule drew a border around kanban bucket names, which upstream renders as text in an input (<code>.title.input</code>).</p>

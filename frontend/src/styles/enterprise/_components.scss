@@ -1,0 +1,84 @@
+// Enterprise theme: components on the tokens (docs/enterprise/theme.md § 5).
+// The calm rules already decide where colour and weight go; these rules give
+// them the enterprise type, surfaces and shapes.
+
+html.theme-enterprise {
+	body,
+	.button,
+	.input,
+	.textarea,
+	.select select {
+		font-family: var(--ent-font);
+	}
+
+	// Surfaces: white on the cool background, separated by hairlines (flat).
+	.card,
+	.project-card,
+	.kanban-card,
+	.calm-section__tasks {
+		background-color: var(--ent-surface);
+		box-shadow: var(--ent-shadow-flat);
+		border-radius: var(--ent-radius-md);
+	}
+
+	// Raised only while the card is under the pointer or dragged.
+	.kanban-card:hover,
+	.kanban-card.sortable-chosen {
+		box-shadow: var(--ent-shadow-raised);
+	}
+
+	// Overlays: dropdowns and popups float above the page.
+	.dropdown-content,
+	.popup {
+		box-shadow: var(--ent-shadow-overlay);
+		border-radius: var(--ent-radius-md);
+	}
+
+	// Inputs: a strong border at rest and a brand ring when focused. Inputs that
+	// upstream styles as plain text (`.title`: task title, kanban bucket names,
+	// project title) keep their look.
+	.input:not(.title),
+	.textarea {
+		border-color: var(--ent-border-strong);
+		border-radius: var(--ent-radius-sm);
+		box-shadow: none;
+
+		&:focus {
+			border-color: var(--ent-brand);
+			box-shadow: 0 0 0 3px color-mix(in srgb, var(--ent-brand) 20%, transparent);
+		}
+	}
+
+	// Labels: Trello's and Notion's pale tint with dark text instead of the calm
+	// dot. The tint is computed from any user colour (§ 2, contrast ≥ 9.27).
+	.tag:not(.search-result) {
+		background: color-mix(in srgb, var(--label-color, var(--ent-text-tertiary)) 16%, var(--ent-surface)) !important;
+		color: var(--ent-text) !important;
+		border-radius: var(--ent-radius-sm);
+
+		&::before {
+			display: none;
+		}
+	}
+
+	// Workflow status: tint of the status colour, icon in full colour.
+	.workflow-status-badge {
+		background: color-mix(in srgb, var(--status-color, var(--ent-text-tertiary)) 16%, var(--ent-surface)) !important;
+		color: var(--ent-text) !important;
+		border-radius: var(--ent-radius-sm);
+	}
+
+	// Tables: header on the sunken surface.
+	.table thead th,
+	.project-table th {
+		background: var(--ent-sunken);
+	}
+
+	// Sidebar: the active item is a chip with brand text, not a coloured bar.
+	.menu-list a.router-link-exact-active,
+	.menu-list a.router-link-active {
+		background: var(--ent-chip);
+		color: var(--ent-brand);
+		border-radius: var(--ent-radius-sm);
+	}
+}
