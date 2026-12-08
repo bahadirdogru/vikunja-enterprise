@@ -12,3 +12,8 @@ html.calm {
 	--calm-radius: 8px;
 	--calm-row-gap: .5rem;
 }
+
+// Dark mode: the darker amber is too dim on a dark surface; use the base one.
+html.calm.dark {
+	--calm-warning: var(--warning);
+}

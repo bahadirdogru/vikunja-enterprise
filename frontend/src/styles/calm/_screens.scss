@@ -74,3 +74,37 @@ html.calm {
 		visibility: hidden;
 	}
 }
+
+html.calm {
+	// Overview: last viewed projects as a compact row, not a wall of cards.
+	.content.has-text-centered .project-grid {
+		--project-grid-item-height: 3.5rem;
+
+		.project-card {
+			--project-card-padding: .75rem;
+		}
+
+		.project-title {
+			font-size: .9375rem;
+		}
+	}
+}
+
+html.calm {
+	// Task detail: "mark as done" is the main action but not a green banner.
+	// A quiet button with a green check, filled only on hover.
+	.sidebar-toolbar .button--mark-done.is-pending {
+		background-color: var(--calm-surface);
+		color: var(--calm-text);
+		box-shadow: 0 0 0 1px var(--calm-line);
+
+		.icon {
+			color: var(--success);
+		}
+
+		&:hover {
+			background-color: var(--success);
+			color: hsl(215deg 27.9% 16.9%);
+		}
+	}
+}

@@ -19,8 +19,15 @@ html.calm {
 			}
 		}
 
-		.due-date {
+		// Upstream gives date, priority and footer icons a grey pill; on a calm
+		// card they are plain meta. `[data-task-id]` outranks the scoped rule.
+		&[data-task-id] .due-date,
+		&[data-task-id] .priority-label,
+		&[data-task-id] .footer .icon {
 			background: transparent;
+		}
+
+		.due-date {
 			color: var(--calm-meta);
 		}
 
@@ -47,5 +54,22 @@ html.calm {
 
 	.bucket-header .title {
 		font-size: .9375rem;
+	}
+}
+
+html.calm {
+	// Gantt: neutral bars with dark text, like a timeline in Linear. The bar's
+	// length and position carry the information; the task colour stays on the
+	// task. CSS `fill` overrides the SVG presentation attribute set by upstream.
+	.gantt-bar:not(.gantt-parent-bar) {
+		fill: var(--grey-200);
+	}
+
+	.gantt-parent-bar {
+		fill: var(--grey-400);
+	}
+
+	.gantt-bar-text {
+		fill: var(--grey-900);
 	}
 }

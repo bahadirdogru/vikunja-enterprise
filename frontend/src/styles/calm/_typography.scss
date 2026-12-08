@@ -21,7 +21,8 @@ html.calm {
 	}
 
 	// Page greeting on the overview: a quiet heading, not a banner.
-	.content.has-text-centered > h2 {
-		font-size: 1.5rem;
+	.content.has-text-centered > h1 {
+		font-size: 1.375rem;
+		color: var(--calm-meta);
 	}
 }
