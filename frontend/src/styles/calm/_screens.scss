@@ -141,3 +141,47 @@ html.calm {
 		}
 	}
 }
+
+html.calm {
+	// Workflow editor: the list / matrix switch in sentence case like every control.
+	.view-switch__button {
+		text-transform: none;
+	}
+
+	// Automation runs and states: a neutral chip with a coloured dot. A failure
+	// keeps red text (it needs action); success and info are just a dot.
+	.automation-badge,
+	.automation-badge.is-success,
+	.automation-badge.is-info,
+	.automation-badge.is-warning,
+	.automation-badge.is-danger {
+		background: var(--calm-chip);
+		color: var(--grey-700);
+	}
+
+	.automation-badge {
+
+		&::before {
+			content: '';
+			inline-size: .5rem;
+			block-size: .5rem;
+			border-radius: 50%;
+			background: var(--calm-faint);
+		}
+
+		&.is-success::before { background: var(--success); }
+		&.is-info::before { background: var(--info); }
+
+		&.is-warning {
+			color: var(--calm-warning);
+
+			&::before { background: var(--calm-warning); }
+		}
+
+		&.is-danger {
+			color: var(--calm-danger);
+
+			&::before { background: var(--calm-danger); }
+		}
+	}
+}
