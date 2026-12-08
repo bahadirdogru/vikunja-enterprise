@@ -11,7 +11,7 @@ The work goes in steps. Each step is recorded here with what was compared, what 
 | 3 | Type, spacing, radius, elevation | Done |
 | 4 | Mechanism: `calm_ui` becomes a theme choice, tokens in the existing layer | Done |
 | 5 | Components and screens on the new tokens | Done |
-| 6 | Verification (unit, bundle, screenshots, contrast) and rollout | Open |
+| 6 | Verification (unit, bundle, screenshots, contrast) and rollout | Verified; rollout waits for approval |
 
 ## 1. Reference
 
@@ -217,4 +217,25 @@ A user who had turned the calm interface off (`calm_ui: false`) and has not chos
 Everything that was calm stays calm: two signal colours, priorities below urgent hidden, sections on the overview, the approvals line, the chart ramp.
 
 **Checked** with the production bundle against a local instance (fork image, SQLite, seeded data), Playwright and Chromium, in the enterprise theme at 1440 px, in dark mode and at 390 px, and in the calm and upstream themes at 1440 px: overview, upcoming, list, gantt, table, kanban, task detail, approvals, projects, labels, settings, dashboard; no page errors. One defect was found and fixed: the input rule drew a border around kanban bucket names, which upstream renders as text in an input (`.title.input`).
+
+## 6. Verification
+
+- **Unit tests:** the whole frontend suite passes (`vitest run --dir ./src`: 330 files, 4381 tests), including `resolveUiTheme` / `themeClasses`, the calm helpers and the settings form. `vue-tsc` reports no error; ESLint and Stylelint pass on the changed files.
+- **Bundle:** `vite build` served against a local fork instance (SQLite, seeded with overdue, today, upcoming and undated tasks, labels, a coloured task, a pending approval from a second user, a dashboard). Playwright with Chromium captured the twelve screens in the enterprise theme (1440 px, dark mode, 390 px) and in the calm and upstream themes (1440 px), with no page errors; `<html>` carries `calm theme-enterprise`, `calm` or nothing as expected.
+- **Contrast, measured on the rendered page** (computed text colour against the nearest opaque background), enterprise theme:
+
+| Element | Light | Dark |
+|---|---|---|
+| Task title | 15.78 | 13.58 |
+| Project name, date (meta) | 6.22, 5.47 | 7.58, 5.96 |
+| Overdue date, "do now" | 5.47 | 5.96 |
+| Due today, "urgent" | 5.58 | 6.78 |
+| Label text on its tint | 12.79 | 11.53 |
+| Section count | 4.51 | 7.13 |
+| Approvals line | 17.74 | 16.98 |
+| Sidebar active item | 4.82 | 4.84 |
+
+All pass AA (4.5:1). The lowest, section counts and the active sidebar item, are at the margin and are the first place to adjust if the brand or neutrals change.
+
+- **Not verified:** right to left in the enterprise theme (the calm layer's RTL handling is unchanged), and a production deployment.
 
