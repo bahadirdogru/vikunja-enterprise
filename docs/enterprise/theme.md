@@ -8,7 +8,7 @@ The work goes in steps. Each step is recorded here with what was compared, what 
 |---|---|---|
 | 1 | Reference: monday.com, Notion and Trello, palettes and approaches, from their own sources | Done |
 | 2 | Palette: neutrals, brand, signal and data colours for light and dark | Done |
-| 3 | Type, spacing, radius, elevation | Open |
+| 3 | Type, spacing, radius, elevation | Done |
 | 4 | Mechanism: `calm_ui` becomes a theme choice, tokens in the existing layer | Open |
 | 5 | Components and screens on the new tokens | Open |
 | 6 | Verification (unit, bundle, screenshots, contrast) and rollout | Open |
@@ -136,3 +136,44 @@ WCAG 2 contrast ratios, computed from the values above. Text needs 4.5:1 (AA, no
 | Text on a 16 % label tint (6 sample colours: red, blue, orange, green, purple, yellow) | 12.37–14.67 | 9.27–12.09 |
 
 First candidates failed twice and were changed: tertiary text `#6E7584` was 4.05 on the chip (now `#666D7B`, 4.55), and white on the dark-mode brand was 2.97 (the dark theme puts `#0B1220` on brand, 6.30).
+
+## 3. Type, spacing, radius, elevation
+
+### Comparison
+
+| | monday.com | Trello (Atlassian) | Notion | Vikunja today |
+|---|---|---|---|---|
+| Typeface | Figtree, shipped | Atlassian Sans, shipped; system UI fallback | System UI (to be verified) | Quicksand for headings, navigation and buttons; Open Sans for text |
+| Radius | 4 px small, 8 px medium (`monday-ui-style`) | Tokenised in a shape theme | Small (to be verified) | `$radius` for buttons and cards; mixed in fork screens |
+| Elevation | Flat chrome, cards with a light border | `surface` / `surface-raised` / `surface-overlay` with matching shadow tokens | Flat; shadow only on menus and dialogs | `--shadow-xs` … `--shadow-lg` on cards and buttons |
+
+### Decisions
+
+**Typeface.** Open Sans for everything, with the system UI stack as fallback: `"Open Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`. It already ships as a variable font (`OpenSans[wght]`, weights 400–700, Turkish and the other Latin, Greek and Cyrillic glyphs), so the theme adds no asset and no request. A display face (Quicksand, or Figtree as in monday.com) is not used: every reference uses one family and builds hierarchy with size and weight.
+
+**Type scale.** Five sizes, three weights.
+
+| Token | Size / line height | Weight | Use |
+|---|---|---|---|
+| `--ent-text-xs` | 12 / 16 px | 500 | Chips, counts, badges |
+| `--ent-text-sm` | 13 / 18 px | 400 | Meta: project, date, field labels, table headers |
+| `--ent-text-md` | 14 / 20 px | 400; 500 for task titles | Body, rows, cards, inputs, buttons (600) |
+| `--ent-text-lg` | 16 / 24 px | 600 | Section headings, card titles in dialogs |
+| `--ent-text-xl` | 20 / 28 px | 600 | Page titles; the task title in the task detail is 24 / 32 |
+
+Upper case is not used for any text, including buttons, table headers and badges.
+
+**Spacing.** A 4 px grid: `--ent-space-1` 4 px, `-2` 8, `-3` 12, `-4` 16, `-6` 24, `-8` 32. Rows are 36–40 px high (8–10 px vertical padding with a 20 px line), like the dense lists of Trello and Linear; cards and panels use 12–16 px padding.
+
+**Radius.** monday.com's two steps: `--ent-radius-sm` 4 px (chips, inputs, small buttons), `--ent-radius-md` 8 px (cards, panels, dialogs, buttons). Pills (999 px) only for chips and avatars.
+
+**Elevation.** Three levels, as in Atlassian:
+
+| Level | Light | Dark | Use |
+|---|---|---|---|
+| Flat | `0 0 0 1px var(--ent-border)` | same | Cards, lists, panels, kanban cards at rest |
+| Raised | flat + `0 1px 2px rgb(16 24 40 / 6%)` | flat + `0 1px 2px rgb(0 0 0 / 40%)` | Kanban card while dragged or hovered |
+| Overlay | `0 8px 24px rgb(16 24 40 / 14%)` + hairline | `0 8px 24px rgb(0 0 0 / 50%)` + hairline | Dropdowns, popups, dialogs, bottom sheets |
+
+Upstream's `--shadow-xs` … `--shadow-lg` on cards and buttons are replaced by "flat" under the theme; buttons have no shadow.
+

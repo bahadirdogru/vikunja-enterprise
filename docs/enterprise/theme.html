@@ -11,7 +11,7 @@ edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/ent
 <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col">Content</th><th scope="col">Status</th></tr></thead><tbody>
 <tr><td>1</td><td>Reference: monday.com, Notion and Trello, palettes and approaches, from their own sources</td><td>Done</td></tr>
 <tr><td>2</td><td>Palette: neutrals, brand, signal and data colours for light and dark</td><td>Done</td></tr>
-<tr><td>3</td><td>Type, spacing, radius, elevation</td><td>Open</td></tr>
+<tr><td>3</td><td>Type, spacing, radius, elevation</td><td>Done</td></tr>
 <tr><td>4</td><td>Mechanism: <code>calm_ui</code> becomes a theme choice, tokens in the existing layer</td><td>Open</td></tr>
 <tr><td>5</td><td>Components and screens on the new tokens</td><td>Open</td></tr>
 <tr><td>6</td><td>Verification (unit, bundle, screenshots, contrast) and rollout</td><td>Open</td></tr>
@@ -112,3 +112,30 @@ edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/ent
 <tr><td>Text on a 16 % label tint (6 sample colours: red, blue, orange, green, purple, yellow)</td><td>12.37–14.67</td><td>9.27–12.09</td></tr>
 </tbody></table></div>
 <p>First candidates failed twice and were changed: tertiary text <code>#6E7584</code> was 4.05 on the chip (now <code>#666D7B</code>, 4.55), and white on the dark-mode brand was 2.97 (the dark theme puts <code>#0B1220</code> on brand, 6.30).</p>
+<h2 id="3-type-spacing-radius-elevation"><a class="anchor" href="#3-type-spacing-radius-elevation" aria-label="Link to this section: 3. Type, spacing, radius, elevation">#</a>3. Type, spacing, radius, elevation</h2>
+<h3 id="comparison"><a class="anchor" href="#comparison" aria-label="Link to this section: Comparison">#</a>Comparison</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">monday.com</th><th scope="col">Trello (Atlassian)</th><th scope="col">Notion</th><th scope="col">Vikunja today</th></tr></thead><tbody>
+<tr><td>Typeface</td><td>Figtree, shipped</td><td>Atlassian Sans, shipped; system UI fallback</td><td>System UI (to be verified)</td><td>Quicksand for headings, navigation and buttons; Open Sans for text</td></tr>
+<tr><td>Radius</td><td>4 px small, 8 px medium (<code>monday-ui-style</code>)</td><td>Tokenised in a shape theme</td><td>Small (to be verified)</td><td><code>$radius</code> for buttons and cards; mixed in fork screens</td></tr>
+<tr><td>Elevation</td><td>Flat chrome, cards with a light border</td><td><code>surface</code> / <code>surface-raised</code> / <code>surface-overlay</code> with matching shadow tokens</td><td>Flat; shadow only on menus and dialogs</td><td><code>--shadow-xs</code> … <code>--shadow-lg</code> on cards and buttons</td></tr>
+</tbody></table></div>
+<h3 id="decisions"><a class="anchor" href="#decisions" aria-label="Link to this section: Decisions">#</a>Decisions</h3>
+<p><strong>Typeface.</strong> Open Sans for everything, with the system UI stack as fallback: <code>&quot;Open Sans&quot;, ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif</code>. It already ships as a variable font (<code>OpenSans[wght]</code>, weights 400–700, Turkish and the other Latin, Greek and Cyrillic glyphs), so the theme adds no asset and no request. A display face (Quicksand, or Figtree as in monday.com) is not used: every reference uses one family and builds hierarchy with size and weight.</p>
+<p><strong>Type scale.</strong> Five sizes, three weights.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Token</th><th scope="col">Size / line height</th><th scope="col">Weight</th><th scope="col">Use</th></tr></thead><tbody>
+<tr><td><code>--ent-text-xs</code></td><td>12 / 16 px</td><td>500</td><td>Chips, counts, badges</td></tr>
+<tr><td><code>--ent-text-sm</code></td><td>13 / 18 px</td><td>400</td><td>Meta: project, date, field labels, table headers</td></tr>
+<tr><td><code>--ent-text-md</code></td><td>14 / 20 px</td><td>400; 500 for task titles</td><td>Body, rows, cards, inputs, buttons (600)</td></tr>
+<tr><td><code>--ent-text-lg</code></td><td>16 / 24 px</td><td>600</td><td>Section headings, card titles in dialogs</td></tr>
+<tr><td><code>--ent-text-xl</code></td><td>20 / 28 px</td><td>600</td><td>Page titles; the task title in the task detail is 24 / 32</td></tr>
+</tbody></table></div>
+<p>Upper case is not used for any text, including buttons, table headers and badges.</p>
+<p><strong>Spacing.</strong> A 4 px grid: <code>--ent-space-1</code> 4 px, <code>-2</code> 8, <code>-3</code> 12, <code>-4</code> 16, <code>-6</code> 24, <code>-8</code> 32. Rows are 36–40 px high (8–10 px vertical padding with a 20 px line), like the dense lists of Trello and Linear; cards and panels use 12–16 px padding.</p>
+<p><strong>Radius.</strong> monday.com's two steps: <code>--ent-radius-sm</code> 4 px (chips, inputs, small buttons), <code>--ent-radius-md</code> 8 px (cards, panels, dialogs, buttons). Pills (999 px) only for chips and avatars.</p>
+<p><strong>Elevation.</strong> Three levels, as in Atlassian:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Level</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead><tbody>
+<tr><td>Flat</td><td><code>0 0 0 1px var(--ent-border)</code></td><td>same</td><td>Cards, lists, panels, kanban cards at rest</td></tr>
+<tr><td>Raised</td><td>flat + <code>0 1px 2px rgb(16 24 40 / 6%)</code></td><td>flat + <code>0 1px 2px rgb(0 0 0 / 40%)</code></td><td>Kanban card while dragged or hovered</td></tr>
+<tr><td>Overlay</td><td><code>0 8px 24px rgb(16 24 40 / 14%)</code> + hairline</td><td><code>0 8px 24px rgb(0 0 0 / 50%)</code> + hairline</td><td>Dropdowns, popups, dialogs, bottom sheets</td></tr>
+</tbody></table></div>
+<p>Upstream's <code>--shadow-xs</code> … <code>--shadow-lg</code> on cards and buttons are replaced by &quot;flat&quot; under the theme; buttons have no shadow.</p>
