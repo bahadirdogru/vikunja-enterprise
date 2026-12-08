@@ -22,39 +22,8 @@ description: "An independent community fork of Vikunja, the self-hosted to-do an
       <pre class="cmd"><span class="p">$ </span><code>docker pull ghcr.io/bahadirdogru/vikunja-enterprise:main</code></pre>
       <p class="byline">Built and maintained by <a class="by-link" href="https://bahadirdogru.com" rel="author">Bahadır Doğru<span class="by-domain">bahadirdogru.com</span></a></p>
     <figure class="shot">
-      <div class="paper">
-        <svg class="hero-art" viewBox="0 0 420 460" role="img" aria-labelledby="hero-art-t"><title id="hero-art-t">Schematic of the fork's ideas: a task with typed custom fields and a status, a status change passing an approval gate before Done, a When, If, Then automation rule, and a row of dashboard tiles</title>
-<text class="lbl" x="1" y="20">Custom fields on a task</text>
-<rect class="f-surface s-line" x="1" y="30" width="418" height="118" rx="12"/>
-<rect class="f-accent" x="20" y="46" width="20" height="20" rx="5"/><path class="s-onaccent" d="M25 56l4 4 7-8"/>
-<text class="t" x="50" y="61">A task</text>
-<rect class="f-soft" x="312" y="45" width="92" height="22" rx="11"/><text class="t-ac mid" x="358" y="60">In review</text>
-<rect class="f-bg s-line" x="20" y="78" width="116" height="26" rx="13"/><text class="t" x="32" y="96">Budget 1 200</text>
-<rect class="f-bg s-line" x="144" y="78" width="124" height="26" rx="13"/><text class="t" x="156" y="96">Priority High</text>
-<rect class="f-bg s-line" x="276" y="78" width="128" height="26" rx="13"/><text class="t" x="288" y="96">Due Dec 1</text>
-<text class="t-m" x="20" y="127">Progress</text><rect class="f-line" x="88" y="119" width="316" height="8" rx="4"/><rect class="f-accent" x="88" y="119" width="190" height="8" rx="4"/>
-
-<text class="lbl" x="1" y="176">A status change needs approval</text>
-<rect class="f-surface s-ink" x="1" y="190" width="100" height="34" rx="17"/><text class="t mid" x="51" y="212">In review</text>
-<path class="s-ink" d="M101 207H186M180 201l6 6-6 6"/>
-<path class="f-soft s-accent" d="M210 187l24 20-24 20-24-20z"/><path class="s-accent" d="M201 207l6 6 11-12"/>
-<text class="t-m mid" x="210" y="246">approval</text>
-<path class="s-ink" d="M234 207H318M312 201l6 6-6 6"/>
-<rect class="f-accent" x="319" y="190" width="100" height="34" rx="17"/><text class="t-a mid" x="369" y="212">Done</text>
-
-<text class="lbl" x="1" y="274">When, if, then</text>
-<rect class="f-surface s-ink" x="1" y="284" width="112" height="66" rx="10"/><text class="t-m" x="14" y="305">WHEN</text><text class="t" x="14" y="324">status</text><text class="t" x="14" y="340">changes</text>
-<rect class="f-surface s-ink" x="154" y="284" width="112" height="66" rx="10"/><text class="t-m" x="167" y="305">IF</text><text class="t" x="167" y="324">a field</text><text class="t" x="167" y="340">matches</text>
-<rect class="f-accent" x="307" y="284" width="112" height="66" rx="10"/><text class="t-a" x="320" y="305">THEN</text><text class="t-a" x="320" y="324">notify</text><text class="t-a" x="320" y="340">a team</text>
-<path class="s-accent" d="M115 317h37M146 311l6 6-6 6M268 317h37M299 311l6 6-6 6"/>
-
-<text class="lbl" x="1" y="378">Dashboards over the same tasks</text>
-<rect class="f-surface s-line" x="1" y="388" width="130" height="62" rx="10"/><rect class="f-accent" x="17" y="404" width="46" height="16" rx="4"/><rect class="f-mute" x="17" y="430" width="72" height="6" rx="3" opacity=".5"/>
-<rect class="f-surface s-line" x="145" y="388" width="130" height="62" rx="10"/><g class="f-accent"><rect x="163" y="422" width="14" height="14" rx="2"/><rect x="183" y="408" width="14" height="28" rx="2"/><rect x="203" y="414" width="14" height="22" rx="2"/><rect x="223" y="402" width="14" height="34" rx="2"/><rect x="243" y="416" width="14" height="20" rx="2"/></g>
-<rect class="f-surface s-line" x="289" y="388" width="130" height="62" rx="10"/><circle cx="330" cy="419" r="16" fill="none" class="ring-track" stroke-width="9"/><circle cx="330" cy="419" r="16" fill="none" class="ring-value" stroke-width="9" stroke-dasharray="62 100" transform="rotate(-90 330 419)"/><rect class="f-mute" x="360" y="408" width="44" height="6" rx="3" opacity=".5"/><rect class="f-mute" x="360" y="422" width="32" height="6" rx="3" opacity=".5"/>
-</svg>
-      </div>
-      <figcaption>An illustration of the concepts, not a screenshot. The modules are described below and on the <a href="modules/index.html">module pages</a>.</figcaption>
+      <a class="paper" href="assets/screenshots/overview-light.webp"><img src="assets/screenshots/overview-light.webp" alt="The overview screen: an approval request waiting, then current tasks grouped into overdue, today, next 7 days, later and no due date" width="1440" height="900"></a>
+      <figcaption>The overview in the enterprise theme. Screenshots are taken from a local build of <code>main</code> with demo data; more are in the <a href="#screenshots">screenshots section</a>.</figcaption>
     </figure>
 </section>
 
@@ -103,22 +72,12 @@ description: "An independent community fork of Vikunja, the self-hosted to-do an
   <div class="section-head">
     <p class="kicker">What it adds</p>
     <h2 id="modules-title">Five modules on top of upstream</h2>
-    <p class="intro">All new API routes are on <code>/api/v2</code>. The diagrams are schematic illustrations of the ideas, not screenshots.</p>
+    <p class="intro">All new API routes are on <code>/api/v2</code>. The pictures are screenshots of the real screens.</p>
   </div>
     <div class="grid grid-6">
       <article class="card module">
         <figure class="fig">
-          <svg viewBox="0 0 360 190" role="img" aria-labelledby="f1t"><title id="f1t">Schematic: a task with typed custom fields such as number, select, date and progress</title>
-        <rect class="f-bg s-line" x="8" y="8" width="344" height="174" rx="8"/>
-        <rect class="f-none s-ink" x="22" y="22" width="14" height="14" rx="3"/><path class="s-accent" d="M25 29l3 3 6-7"/>
-        <text class="t" x="46" y="34">A task</text>
-        <g class="t-m"><text x="22" y="66">number</text><text x="22" y="98">select</text><text x="22" y="130">date</text><text x="22" y="162">progress</text></g>
-        <rect class="f-surface s-line" x="110" y="50" width="226" height="24" rx="4"/><text class="t" x="122" y="66">Budget  1 200</text>
-        <rect class="f-surface s-line" x="110" y="82" width="226" height="24" rx="4"/><rect class="f-soft" x="120" y="88" width="64" height="12" rx="6"/><text class="t-m" x="128" y="98">Review</text>
-        <rect class="f-surface s-line" x="110" y="114" width="226" height="24" rx="4"/><text class="t" x="122" y="130">2026-12-01</text>
-        <rect class="f-surface s-line" x="110" y="146" width="226" height="24" rx="4"/><rect class="f-bg" x="122" y="154" width="190" height="8" rx="4"/><rect class="f-accent" x="122" y="154" width="120" height="8" rx="4"/>
-      </svg>
-          <figcaption>Illustration, not the UI</figcaption>
+          <a href="assets/screenshots/fields-card.webp"><img src="assets/screenshots/fields-card.webp" alt="The custom fields dialog of a project: thirteen fields with their type, such as text, number, currency, date, select, user, rating and progress" width="1022" height="883" loading="lazy"></a>
         </figure>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
         <h3>Custom fields</h3>
@@ -127,17 +86,7 @@ description: "An independent community fork of Vikunja, the self-hosted to-do an
       </article>
       <article class="card module">
         <figure class="fig">
-          <svg viewBox="0 0 360 190" role="img" aria-labelledby="f2t"><title id="f2t">Schematic: statuses Draft, Review and Done connected by transitions, with an approval gate before Done and a Cancelled status</title>
-        <rect class="f-bg s-line" x="8" y="8" width="344" height="174" rx="8"/>
-        <rect class="f-surface s-ink" x="22" y="60" width="72" height="34" rx="17"/><text class="t" x="40" y="82">Draft</text>
-        <rect class="f-surface s-ink" x="136" y="60" width="76" height="34" rx="17"/><text class="t" x="153" y="82">Review</text>
-        <rect class="f-accent" x="288" y="60" width="58" height="34" rx="17"/><text class="t-a" x="304" y="82">Done</text>
-        <path class="s-line" d="M94 77h42M212 77h18M262 77h26"/>
-        <path class="f-soft s-accent" d="M246 56l16 21-16 21-16-21z"/><text class="t-m" x="213" y="116">approval</text>
-        <rect class="f-surface s-line s-dash" x="136" y="136" width="96" height="30" rx="15"/><text class="t-m" x="153" y="156">Cancelled</text>
-        <path class="s-line s-dash" d="M174 94v42"/>
-      </svg>
-          <figcaption>Illustration, not the UI</figcaption>
+          <a href="assets/screenshots/workflow-card.webp"><img src="assets/screenshots/workflow-card.webp" alt="The workflow dialog: statuses with their category, and transitions, one of which requires an approval" width="1022" height="868" loading="lazy"></a>
         </figure>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.5 6H12a3 3 0 013 3v.5M8.5 18H12a3 3 0 003-3v-.5"/></svg></div>
         <h3>Workflows and approvals</h3>
@@ -146,15 +95,7 @@ description: "An independent community fork of Vikunja, the self-hosted to-do an
       </article>
       <article class="card module">
         <figure class="fig">
-          <svg viewBox="0 0 360 190" role="img" aria-labelledby="f3t"><title id="f3t">Schematic: a When, If, Then rule: status changed, a condition on a field, then notify a team</title>
-        <rect class="f-bg s-line" x="8" y="8" width="344" height="174" rx="8"/>
-        <g><rect class="f-surface s-ink" x="20" y="50" width="92" height="90" rx="6"/><text class="t-m" x="32" y="72">WHEN</text><text class="t" x="32" y="96">status</text><text class="t" x="32" y="112">changed</text></g>
-        <g><rect class="f-surface s-ink" x="134" y="50" width="92" height="90" rx="6"/><text class="t-m" x="146" y="72">IF</text><text class="t" x="146" y="96">field</text><text class="t" x="146" y="112">matches</text></g>
-        <g><rect class="f-accent" x="248" y="50" width="92" height="90" rx="6"/><text class="t-a" x="260" y="72">THEN</text><text class="t-a" x="260" y="96">notify</text><text class="t-a" x="260" y="112">a team</text></g>
-        <path class="s-accent" d="M112 95h22M226 95h22"/>
-        <text class="t-m" x="20" y="166">outbox event, then a worker</text>
-      </svg>
-          <figcaption>Illustration, not the UI</figcaption>
+          <a href="assets/screenshots/automation-card.webp"><img src="assets/screenshots/automation-card.webp" alt="The automation dialog: two rules with their trigger and actions, rule templates and project secrets" width="1022" height="860" loading="lazy"></a>
         </figure>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg></div>
         <h3>Automation</h3>
@@ -163,15 +104,7 @@ description: "An independent community fork of Vikunja, the self-hosted to-do an
       </article>
       <article class="card module">
         <figure class="fig">
-          <svg viewBox="0 0 360 190" role="img" aria-labelledby="f4t"><title id="f4t">Schematic: a grid of widget shapes, a number tile, a bar chart, a donut, a line chart and a list</title>
-        <rect class="f-bg s-line" x="8" y="8" width="344" height="174" rx="8"/>
-        <rect class="f-surface s-line" x="20" y="20" width="90" height="62" rx="5"/><rect class="f-accent" x="32" y="34" width="38" height="14" rx="3"/><rect class="f-mute" x="32" y="58" width="60" height="6" rx="3" opacity=".5"/>
-        <rect class="f-surface s-line" x="122" y="20" width="218" height="62" rx="5"/><g class="f-accent"><rect x="136" y="56" width="16" height="14"/><rect x="160" y="42" width="16" height="28"/><rect x="184" y="48" width="16" height="22"/><rect x="208" y="34" width="16" height="36"/><rect x="232" y="46" width="16" height="24"/></g><rect class="f-mute" x="262" y="40" width="64" height="6" rx="3" opacity=".5"/><rect class="f-mute" x="262" y="54" width="44" height="6" rx="3" opacity=".5"/>
-        <rect class="f-surface s-line" x="20" y="94" width="90" height="76" rx="5"/><circle cx="65" cy="132" r="22" fill="none" class="ring-track" stroke-width="10"/><circle cx="65" cy="132" r="22" fill="none" class="ring-value" stroke-width="10" stroke-dasharray="86 138" transform="rotate(-90 65 132)"/>
-        <rect class="f-surface s-line" x="122" y="94" width="120" height="76" rx="5"/><path class="s-accent" d="M134 152l24-22 24 8 24-30 24 14"/>
-        <rect class="f-surface s-line" x="254" y="94" width="86" height="76" rx="5"/><g class="f-mute" opacity=".5"><rect x="266" y="108" width="60" height="6" rx="3"/><rect x="266" y="124" width="48" height="6" rx="3"/><rect x="266" y="140" width="56" height="6" rx="3"/><rect x="266" y="156" width="40" height="6" rx="3"/></g>
-      </svg>
-          <figcaption>Illustration, not the UI</figcaption>
+          <a href="assets/screenshots/dashboard-card.webp"><img src="assets/screenshots/dashboard-card.webp" alt="A project dashboard with a number tile, a status donut, a bar chart of tasks per priority, a line chart and a list of upcoming tasks" width="1120" height="836" loading="lazy"></a>
         </figure>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/></svg></div>
         <h3>Dashboards and reports</h3>
@@ -180,23 +113,29 @@ description: "An independent community fork of Vikunja, the self-hosted to-do an
       </article>
       <article class="card module">
         <figure class="fig">
-          <svg viewBox="0 0 360 190" role="img" aria-labelledby="f5t"><title id="f5t">Schematic: a form with three fields becomes a task with a checkbox</title>
-        <rect class="f-bg s-line" x="8" y="8" width="344" height="174" rx="8"/>
-        <rect class="f-surface s-ink" x="24" y="26" width="132" height="138" rx="6"/>
-        <rect class="f-bg s-line" x="38" y="42" width="104" height="18" rx="3"/><rect class="f-bg s-line" x="38" y="70" width="104" height="18" rx="3"/><rect class="f-bg s-line" x="38" y="98" width="104" height="30" rx="3"/><rect class="f-accent" x="38" y="138" width="46" height="16" rx="3"/>
-        <path class="s-accent" d="M166 95h46"/><path class="s-accent" d="M204 87l10 8-10 8"/>
-        <rect class="f-surface s-ink" x="224" y="64" width="116" height="62" rx="6"/>
-        <rect class="f-none s-ink" x="238" y="82" width="16" height="16" rx="3"/><path class="s-accent" d="M241 90l4 4 7-8"/>
-        <rect class="f-mute" x="264" y="84" width="60" height="6" rx="3" opacity=".6"/><rect class="f-mute" x="264" y="98" width="40" height="6" rx="3" opacity=".4"/>
-        <text class="t-m" x="238" y="118">a task</text>
-      </svg>
-          <figcaption>Illustration, not the UI</figcaption>
+          <a href="assets/screenshots/forms-card.webp"><img src="assets/screenshots/forms-card.webp" alt="The forms dialog: a request form for members and three example forms to start from" width="1022" height="442" loading="lazy"></a>
         </figure>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></div>
         <h3>Forms</h3>
         <ul><li>A builder in project settings with a live preview; fields map to task fields, labels, attachments and custom fields, and hidden fields can pre-set a value.</li><li>Access for project members, any signed-in user, or public through a standalone page without login.</li><li>Submissions create the task through the normal create path, so workflows, validation and automation apply; <code>form.submitted</code> is an automation trigger.</li><li>Public forms are protected by rate limits, a honeypot, size limits, an optional submission cap and a close date. Public attachments are off by default.</li></ul>
         <p class="more"><a href="modules/forms.html">Module reference</a> · <a href="enterprise/forms-approvals.html">Design document</a></p>
       </article>
+    </div>
+</section>
+
+<section class="section" id="screenshots" aria-labelledby="shots-title">
+  <div class="section-head">
+    <p class="kicker">Screenshots</p>
+    <h2 id="shots-title">The enterprise theme, light and dark</h2>
+    <p class="intro">The fork's default look: neutral surfaces, one brand blue, and colour only where something needs attention. Each person can switch to Vikunja's own colours in the settings. See the <a href="enterprise/theme.html">theme design document</a>.</p>
+  </div>
+    <div class="grid grid-2 gallery">
+      <figure><a href="assets/screenshots/kanban-light.webp"><img src="assets/screenshots/kanban-light.webp" alt="A kanban board whose columns are workflow statuses: To do, In progress, In review and Done" width="1440" height="900" loading="lazy"></a><figcaption>Kanban by workflow status</figcaption></figure>
+      <figure><a href="assets/screenshots/kanban-dark.webp"><img src="assets/screenshots/kanban-dark.webp" alt="The same kanban board in dark mode" width="1440" height="900" loading="lazy"></a><figcaption>The same board in dark mode</figcaption></figure>
+      <figure><a href="assets/screenshots/task-light.webp"><img src="assets/screenshots/task-light.webp" alt="A task with its status and custom field values such as customer and notes in the side panel" width="1440" height="900" loading="lazy"></a><figcaption>A task with its status and custom fields</figcaption></figure>
+      <figure><a href="assets/screenshots/table-light.webp"><img src="assets/screenshots/table-light.webp" alt="The table view with a status column next to done, title, labels, assignees and due date" width="1440" height="900" loading="lazy"></a><figcaption>Table view with the status column</figcaption></figure>
+      <figure><a href="assets/screenshots/approvals-light.webp"><img src="assets/screenshots/approvals-light.webp" alt="The approvals page: one request waiting for the viewer, with approve and reject buttons" width="1440" height="900" loading="lazy"></a><figcaption>Approvals waiting for you</figcaption></figure>
+      <figure><a href="assets/screenshots/overview-dark.webp"><img src="assets/screenshots/overview-dark.webp" alt="The overview in dark mode" width="1440" height="900" loading="lazy"></a><figcaption>The overview in dark mode</figcaption></figure>
     </div>
 </section>
 

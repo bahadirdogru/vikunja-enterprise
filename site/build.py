@@ -302,7 +302,11 @@ class Builder:
                 self.stats["external"] += 1
                 return href
             if image:
-                raise BuildError("%s: image %s (only external or missing images exist today)" % (source, href))
+                # Local images live in docs/assets/ and are served from there.
+                target = posixpath.normpath(posixpath.join(posixpath.dirname(source), href))
+                if not target.startswith("docs/assets/") or not os.path.isfile(os.path.join(ROOT, target)):
+                    raise BuildError("%s: image %s (images must be existing files in docs/assets/)" % (source, href))
+                return rel(page.out, target[len("docs/"):])
             path, _, frag = href.partition("#")
             if not path:
                 target_src, target_out = source, None

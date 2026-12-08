@@ -4,6 +4,8 @@ vikunja-enterprise is an independent community fork of [Vikunja](https://github.
 
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 
+![The overview in the enterprise theme: an approval request waiting, then current tasks grouped into overdue, today, next 7 days and later](docs/assets/screenshots/overview-light.webp)
+
 > [!IMPORTANT]
 > **This is not an official Vikunja product.** It is not affiliated with, endorsed by or supported by the Vikunja project or its maintainers. Do not ask them for help with this fork.
 >
@@ -39,6 +41,21 @@ Each module has a reference page in [docs/modules/](docs/modules/README.md). All
 - **[Automation](docs/modules/automation.md).** When / If / Then rules with 19 triggers (task events, status and field changes, approvals, form submissions, schedule, overdue, due soon, manual, incoming webhook), nested conditions, 19 actions, sandboxed JavaScript, signed and SSRF-guarded HTTP requests, encrypted project secrets, a dry run and a run history. Rules run as their owner and are bounded by configurable limits.
 - **[Dashboards and reports](docs/modules/dashboards-reports.md).** A task aggregation API and dashboards of widgets over task filters. Every number is computed over the tasks the viewer may read. Hand-written SVG charts, drill-down to the tasks behind a value, CSV export.
 - **[Forms](docs/modules/forms.md).** A form builder whose submissions become tasks, for project members, signed-in users or the public (a standalone page, no login), with branding, rate limits, a honeypot and size limits.
+
+## Screenshots
+
+Taken from a local build of `main` with demo data, in the default enterprise theme ([design](docs/enterprise/theme.md)). Each person can switch to Vikunja's own colours in the settings.
+
+| | |
+|---|---|
+| ![Kanban board whose columns are workflow statuses](docs/assets/screenshots/kanban-light.webp) | ![The same board in dark mode](docs/assets/screenshots/kanban-dark.webp) |
+| Kanban by workflow status | The same board in dark mode |
+| ![Workflow dialog with statuses and transitions](docs/assets/screenshots/workflow-card.webp) | ![Custom fields dialog with thirteen field types](docs/assets/screenshots/fields-card.webp) |
+| Workflow: statuses and transitions, one needs an approval | Custom fields of a project |
+| ![Automation dialog with two rules and templates](docs/assets/screenshots/automation-card.webp) | ![A project dashboard with charts](docs/assets/screenshots/dashboard-card.webp) |
+| Automation rules | A project dashboard |
+| ![A task with status and custom field values](docs/assets/screenshots/task-light.webp) | ![Approvals page with one request waiting](docs/assets/screenshots/approvals-light.webp) |
+| A task with its status and custom fields | Approvals waiting for you |
 
 ## "All features enabled without a license key"
 

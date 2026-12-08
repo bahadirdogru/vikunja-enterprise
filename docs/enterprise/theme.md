@@ -13,6 +13,12 @@ The work goes in steps. Each step is recorded here with what was compared, what 
 | 5 | Components and screens on the new tokens | Done |
 | 6 | Verification (unit, bundle, screenshots, contrast) and rollout | Verified; rollout waits for approval |
 
+The result, in light and dark mode (local build with demo data):
+
+![The overview in the enterprise theme, light mode](../assets/screenshots/overview-light.webp)
+
+![The overview in the enterprise theme, dark mode](../assets/screenshots/overview-dark.webp)
+
 ## 1. Reference
 
 ### Sources
