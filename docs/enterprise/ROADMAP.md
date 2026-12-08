@@ -806,8 +806,9 @@ vikunja-enterprise is an independent, community fork of [Vikunja](https://github
   import, the setting). Previewed by injecting the compiled CSS into a running
   instance: overview, list, table, kanban, task detail, approvals, dashboards.
   `vue-tsc`, ESLint and Stylelint pass on the changed files; the `dueState`
-  unit test was not run locally (stale `node_modules`). Not checked: dark mode,
-  390 px, RTL, the built bundle.
+  unit test passes in isolation (stale local `node_modules`) and fails when
+  the code is broken on purpose. Not checked: dark mode, 390 px, RTL, the
+  built bundle.
 
 ## Remaining
 

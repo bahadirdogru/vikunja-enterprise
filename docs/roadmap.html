@@ -828,8 +828,9 @@ in <code>frontend/src/styles/calm/</code> scoped under <code>html.calm</code>, t
 import, the setting). Previewed by injecting the compiled CSS into a running
 instance: overview, list, table, kanban, task detail, approvals, dashboards.
 <code>vue-tsc</code>, ESLint and Stylelint pass on the changed files; the <code>dueState</code>
-unit test was not run locally (stale <code>node_modules</code>). Not checked: dark mode,
-390 px, RTL, the built bundle.</li>
+unit test passes in isolation (stale local <code>node_modules</code>) and fails when
+the code is broken on purpose. Not checked: dark mode, 390 px, RTL, the
+built bundle.</li>
 </ul>
 <h2 id="remaining"><a class="anchor" href="#remaining" aria-label="Link to this section: Remaining">#</a>Remaining</h2>
 <ul>

@@ -325,7 +325,7 @@ The layer follows [Working in this fork](.agents/docs/fork.md): the rules live i
 
 ### Verification
 
-The compiled layer was injected into a running instance (v2.8.0-599) and checked in Chromium at desktop width on the overview, list, table, kanban, task detail, approvals and dashboard screens, with the `data-*` hooks simulated from the rendered text. Three rules did not apply at first and were fixed: the italic date (Bulma `is-italic`), hidden priorities on kanban cards (Bulma `is-inline-flex`) and the property icons in the task detail (higher specificity upstream). `vue-tsc`, ESLint and Stylelint pass on the changed files. Not verified: dark mode, 390 px width, right-to-left, and the built bundle in a browser; the `dueState` unit test was written but not run locally (the local `node_modules` lacks `@tsconfig/node26`).
+The compiled layer was injected into a running instance (v2.8.0-599) and checked in Chromium at desktop width on the overview, list, table, kanban, task detail, approvals and dashboard screens, with the `data-*` hooks simulated from the rendered text. Three rules did not apply at first and were fixed: the italic date (Bulma `is-italic`), hidden priorities on kanban cards (Bulma `is-inline-flex`) and the property icons in the task detail (higher specificity upstream). `vue-tsc`, ESLint and Stylelint pass on the changed files. The `dueState` unit test passes (5 of 5, run in isolation because the local `node_modules` lacks `@tsconfig/node26`) and fails when the overdue comparison is broken on purpose. Not verified: dark mode, 390 px width, right-to-left, and the built bundle in a browser.
 
 ## Browser verification
 
