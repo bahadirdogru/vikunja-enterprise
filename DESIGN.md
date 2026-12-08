@@ -279,7 +279,7 @@ Defined in `frontend/src/styles/calm/_tokens.scss`, on top of the existing custo
 
 ### Components
 
-- **Task row** (list view, overview, upcoming, saved filters): checkbox, priority word (only urgent and do now), title, label chips, assignee, date, secondary icons. No project or task colour dots; the project name is meta. The date is not italic; amber when due today, red when overdue. Progress is a 3 px line.
+- **Task row** (list view, overview, upcoming, saved filters): checkbox, priority word (only urgent and do now), title, label chips, assignee, date, secondary icons. No project or task colour dots; the project name is meta. The date is not italic; amber when due today, red when overdue. Progress is a 3 px line. From 769 px up the row has three zones, like Asana's and Linear's lists: on the start side what the task is (project, priority, title, labels, small icons), a flexible gap, and on the end side status, approval, assignee, date and progress in fixed-width columns, so dates and progress lines align from row to row even when a row has no assignee, date or progress. Only `order`, widths and margins change, not the upstream template. Narrow screens keep the wrapping layout.
 - **Kanban card**: white. A task colour is a 3 px inner edge; the card is not filled. Date, priority and footer icons lose upstream's grey pill; date colours as in the row.
 - **Label chip**: grey chip, the label colour as a dot.
 - **Priority**: no icon; *urgent* amber, *do now* red, lower priorities hidden.

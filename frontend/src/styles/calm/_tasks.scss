@@ -21,6 +21,10 @@ html.calm {
 		.task-project {
 			color: var(--calm-meta);
 			font-size: .8125rem;
+			// Isolated, so a left-to-right project name and title in a right-to-left
+			// row do not merge into one run that puts this margin on the wrong side.
+			unicode-bidi: isolate;
+			margin-inline-end: .375rem !important;
 		}
 
 		// Due date: plain meta text. Only overdue (red) and today (amber) colour it.
@@ -57,6 +61,115 @@ html.calm {
 			block-size: 3px;
 			max-inline-size: 6rem;
 			opacity: .5;
+		}
+	}
+}
+
+// Row layout (tablet and wider). Three zones instead of one run of inline
+// items: on the start side what the task is (project, priority, title, labels,
+// small icons), a flexible gap, then on the end side who and when, in columns of
+// fixed width so the dates and progress bars line up from row to row.
+// Only `order`, widths and margins change; the upstream template stays as it is.
+@media screen and (min-width: 769px) {
+	html.calm .single-task {
+		--calm-row-assignees: 2rem;
+		--calm-row-due: 9.5rem;
+		--calm-row-progress: 4.5rem;
+		--calm-row-gap: .75rem;
+
+		flex-wrap: nowrap;
+
+		> .tasktext {
+			display: flex;
+			flex: 1 1 auto;
+			align-items: center;
+			min-inline-size: 0;
+
+			// Start zone: what the task is.
+			> span:first-child {
+				order: 0;
+				flex: 0 1 auto;
+				min-inline-size: 0;
+				overflow-wrap: anywhere;
+			}
+
+			> .labels,
+			> span:not(:first-child, [class]),
+			> .checklist-summary {
+				order: 1;
+				flex: none;
+			}
+
+			> .labels {
+				margin-inline: .5rem 0 !important;
+			}
+
+			// Flexible gap between the zones.
+			&::after {
+				content: '';
+				order: 2;
+				flex: 1 1 var(--calm-row-gap);
+				min-inline-size: var(--calm-row-gap);
+			}
+
+			// End zone: state, people, date.
+			> .task-status,
+			> .approval-marker {
+				order: 3;
+				flex: none;
+				margin-inline: 0 var(--calm-row-gap) !important;
+			}
+
+			> .assignees-list {
+				order: 4;
+				flex: none;
+				justify-content: flex-end;
+				min-inline-size: var(--calm-row-assignees);
+				margin-inline: 0 var(--calm-row-gap) !important;
+			}
+
+			> .dueDate {
+				order: 5;
+				flex: none;
+				inline-size: var(--calm-row-due);
+				margin: 0;
+				overflow: hidden;
+				text-align: start;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			> .popup {
+				order: 6;
+			}
+
+			// Keep the columns when a row has no assignee or no due date.
+			&:not(:has(> .assignees-list)) > .dueDate {
+				margin-inline-start: calc(var(--calm-row-assignees) + var(--calm-row-gap));
+			}
+
+			&:not(:has(> .dueDate)) {
+				padding-inline-end: var(--calm-row-due);
+			}
+		}
+
+		> progress,
+		> .progress-bar {
+			flex: 0 0 var(--calm-row-progress);
+			inline-size: var(--calm-row-progress);
+			min-inline-size: 0;
+			max-inline-size: var(--calm-row-progress);
+			margin: 0;
+			margin-inline-start: var(--calm-row-gap);
+		}
+
+		&:not(:has(> progress)) > .tasktext {
+			margin-inline-end: calc(var(--calm-row-progress) + var(--calm-row-gap));
+		}
+
+		> .favorite {
+			flex: none;
+			margin-inline-start: .5rem;
 		}
 	}
 }
