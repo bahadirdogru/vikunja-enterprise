@@ -46,6 +46,7 @@ vikunja-enterprise is an independent, community fork of [Vikunja](https://github
 | 5d | Forms UI: forms list, builder with live preview, submissions, standalone public form page | Done |
 | 5e | Forms: brand name, accent colour, footer and logo for public forms (backend + builder settings + public page) | Done (checked in a browser) |
 | 5f | Approvals: the `409` / `24007` refusal names the target status and a pending request; the UI offers "Request approval" | Done |
+| 6a | Calm interface: design rules for all screens ([DESIGN.md](../../DESIGN.md#calm-interface)), `html.calm` style layer, `calm_ui` user setting (on by default) | Done (previewed on a live instance at desktop width; dark mode, mobile width and the built bundle not checked; overview sections, day grouping and single-hue ordinal charts open) |
 | – | Organisation / tenant layer, AI features | Deferred |
 
 ## Log
@@ -795,6 +796,18 @@ vikunja-enterprise is an independent, community fork of [Vikunja](https://github
   as busy is retried. The build takes 70-105 ms on a file SQLite database. `test:feature` passes on SQLite
   and on PostgreSQL 18 (59 packages each, on the tree before the review fixes), `mage lint` 0 issues. Not verified: `test:web`, a look in
   the browser, the CLI path and the OpenID/LDAP paths end to end, MySQL and MariaDB.
+
+- Calm interface: rules derived from Linear, Todoist, Things, Asana and Jira
+  (two signal colours, data colours as dots and edges, one typeface, defaults
+  hidden), recorded in DESIGN.md § Calm interface. Implemented as a style layer
+  in `frontend/src/styles/calm/` scoped under `html.calm`, toggled by the
+  `calm_ui` frontend setting; upstream files get 18 registration lines
+  (`data-priority`, `data-due-today`, `--label-color`, `--task-color`, the
+  import, the setting). Previewed by injecting the compiled CSS into a running
+  instance: overview, list, table, kanban, task detail, approvals, dashboards.
+  `vue-tsc`, ESLint and Stylelint pass on the changed files; the `dueState`
+  unit test was not run locally (stale `node_modules`). Not checked: dark mode,
+  390 px, RTL, the built bundle.
 
 ## Remaining
 

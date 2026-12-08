@@ -49,6 +49,7 @@ log before that date also report MySQL 8 runs, the last on that day.</li>
 <tr><td>5d</td><td>Forms UI: forms list, builder with live preview, submissions, standalone public form page</td><td>Done</td></tr>
 <tr><td>5e</td><td>Forms: brand name, accent colour, footer and logo for public forms (backend + builder settings + public page)</td><td>Done (checked in a browser)</td></tr>
 <tr><td>5f</td><td>Approvals: the <code>409</code> / <code>24007</code> refusal names the target status and a pending request; the UI offers &quot;Request approval&quot;</td><td>Done</td></tr>
+<tr><td>6a</td><td>Calm interface: design rules for all screens (<a href="design.html#calm-interface">DESIGN.md</a>), <code>html.calm</code> style layer, <code>calm_ui</code> user setting (on by default)</td><td>Done (previewed on a live instance at desktop width; dark mode, mobile width and the built bundle not checked; overview sections, day grouping and single-hue ordinal charts open)</td></tr>
 <tr><td>–</td><td>Organisation / tenant layer, AI features</td><td>Deferred</td></tr>
 </tbody></table></div>
 <h2 id="log"><a class="anchor" href="#log" aria-label="Link to this section: Log">#</a>Log</h2>
@@ -744,9 +745,9 @@ used by the e2e run.</li>
 </ul></li>
 </ul>
 <ul>
-<li>Turkish pass (2026-11-25), reviewed and corrected. Audit in six sources (the tr-TR files, hard-coded strings of
+<li><p>Turkish pass (2026-11-25), reviewed and corrected. Audit in six sources (the tr-TR files, hard-coded strings of
 the frontend, text from the server, notifications and mails, dates and collation, other surfaces), then fixes in
-the order fork modules, server text, mails, upstream keys, upstream components, formatting.
+the order fork modules, server text, mails, upstream keys, upstream components, formatting.</p>
 <ul>
 <li>Found and fixed: 59 API error codes had no text in either language file, and the guard that said every code has
 one missed <code>ErrorCode...</code> constants: code 1 (written <code>0001</code> in Go, an octal literal, so the interface looked up
@@ -796,12 +797,12 @@ fails because the browser's day is already the next one while the API's is not (
 test is older than this pass); <code>check_parity.py</code> ok. Not verified: MySQL and MariaDB; the admin screens in
 Turkish; a real mail in Turkish; the <code>could_not_check</code> bound (no test reaches that branch).</li>
 </ul></li>
-<li>Instance option <code>service.showapiconfig</code> (issue #1): <code>false</code> hides the API server line and its change link on the
+<li><p>Instance option <code>service.showapiconfig</code> (issue #1): <code>false</code> hides the API server line and its change link on the
 web pages shown before signing in; exposed as <code>show_api_config</code> in <code>/info</code> on both API versions;
 default <code>true</code> keeps upstream's behaviour, the desktop app is unchanged. Covered by a <code>NoAuthWrapper</code> unit test
 (web on and off, page without the line, desktop with and without a stored server) and a webtest on <code>/api/v1/info</code>
-and <code>/api/v2/info</code>, which fails when the field is not filled. Not checked in a browser. Proposed upstream.</li>
-<li>Sample project for the first account (<code>service.sampleproject</code>, default <code>true</code>): the first account of an empty
+and <code>/api/v2/info</code>, which fails when the field is not filled. Not checked in a browser. Proposed upstream.</p></li>
+<li><p>Sample project for the first account (<code>service.sampleproject</code>, default <code>true</code>): the first account of an empty
 instance gets a project that shows every module (tasks with labels, dates, subtasks, relations and a comment, the
 Kanban view and a Kanban view by status, a custom field of every type with values, a workflow with a comment step and an
 approval step, a manual and a switched-off automation rule, a project dashboard, a request form that is switched
@@ -815,7 +816,20 @@ concurrent attempts, listener registration, no overdue selection and no notifica
 events to the real listeners), each shown to fail with the check under test removed. An attempt that SQLite refuses
 as busy is retried. The build takes 70-105 ms on a file SQLite database. <code>test:feature</code> passes on SQLite
 and on PostgreSQL 18 (59 packages each, on the tree before the review fixes), <code>mage lint</code> 0 issues. Not verified: <code>test:web</code>, a look in
-the browser, the CLI path and the OpenID/LDAP paths end to end, MySQL and MariaDB.</li>
+the browser, the CLI path and the OpenID/LDAP paths end to end, MySQL and MariaDB.</p></li>
+</ul>
+<ul>
+<li>Calm interface: rules derived from Linear, Todoist, Things, Asana and Jira
+(two signal colours, data colours as dots and edges, one typeface, defaults
+hidden), recorded in DESIGN.md § Calm interface. Implemented as a style layer
+in <code>frontend/src/styles/calm/</code> scoped under <code>html.calm</code>, toggled by the
+<code>calm_ui</code> frontend setting; upstream files get 18 registration lines
+(<code>data-priority</code>, <code>data-due-today</code>, <code>--label-color</code>, <code>--task-color</code>, the
+import, the setting). Previewed by injecting the compiled CSS into a running
+instance: overview, list, table, kanban, task detail, approvals, dashboards.
+<code>vue-tsc</code>, ESLint and Stylelint pass on the changed files; the <code>dueState</code>
+unit test was not run locally (stale <code>node_modules</code>). Not checked: dark mode,
+390 px, RTL, the built bundle.</li>
 </ul>
 <h2 id="remaining"><a class="anchor" href="#remaining" aria-label="Link to this section: Remaining">#</a>Remaining</h2>
 <ul>
