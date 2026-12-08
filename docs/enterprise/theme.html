@@ -153,7 +153,7 @@ edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/ent
 <li>The calm tokens (<code>--calm-text</code>, <code>--calm-meta</code>, …) point at the enterprise tokens, so every calm rule takes the enterprise palette without being repeated.</li>
 <li><code>Button.vue</code> fixes its text colour to white on the button itself; the theme sets it to <code>--ent-on-brand</code> on <code>.button</code>, which is dark on the light dark-mode brand (contrast 6.30, § 2).</li>
 </ul>
-<p><strong>Upstream files touched by this step:</strong> <code>helpers/userSettings.ts</code> (the <code>ui_theme</code> type, one line) and <code>views/user/settings/GeneralSettingsForm.vue</code> (the checkbox becomes a select; the <code>calm</code> string is replaced by <code>theme</code> and <code>themes</code> in both languages). Everything else is in fork-owned files.</p>
+<p><strong>Upstream files touched by this step:</strong> <code>helpers/userSettings.ts</code> (the <code>ui_theme</code> type, one line) and <code>views/user/settings/GeneralSettingsForm.vue</code> (the checkbox becomes a select; its logic lives in the fork composable <code>useUiThemeSetting</code>, so the form gets one import and one call), and the <code>calm</code> string becomes <code>theme</code> and <code>themes</code> in both languages. Everything else is in fork-owned files.</p>
 <p><strong>Checked:</strong> <code>resolveUiTheme</code> and <code>themeClasses</code> unit tests (with the existing calm helpers, 16 tests); the settings, helper, chart and task view suites (99 files, 1676 tests); <code>vue-tsc</code>, ESLint, Stylelint.</p>
 <h2 id="5-components"><a class="anchor" href="#5-components" aria-label="Link to this section: 5. Components">#</a>5. Components</h2>
 <p><code>frontend/src/styles/enterprise/_components.scss</code>, under <code>html.theme-enterprise</code>. The calm rules still decide <em>where</em> colour and weight go; these rules decide how it looks.</p>
@@ -190,3 +190,21 @@ edit_url: "https://github.com/bahadirdogru/vikunja-enterprise/blob/main/docs/ent
 <li><strong>Right to left:</strong> the overview and a kanban board in Hebrew in the enterprise theme: layout mirrored, the approvals line accent and the kanban card colour edge on the right, label tints unchanged; no page errors.</li>
 <li><strong>Not verified:</strong> a production deployment (waits for approval).</li>
 </ul>
+<h2 id="upstream-compatibility"><a class="anchor" href="#upstream-compatibility" aria-label="Link to this section: Upstream compatibility">#</a>Upstream compatibility</h2>
+<p>Checked on 2026-12-08 against <code>upstream/main</code> (<code>4aed8d1d8</code>), 174 commits ahead of the fork's last sync.</p>
+<p><strong>Merge probe.</strong> A trial merge of <code>upstream/main</code> into this branch (not committed) conflicts in four files: <code>client/generated/index.ts</code>, <code>client/generated/sdk.gen.ts</code>, <code>pkg/models/task_search.go</code>, <code>pkg/yaegi_symbols/vikunja_models.go</code>. The same four conflict when the fork's <code>main</code> <em>before</em> the calm work (<code>2b9ff771e</code>) is merged: they come from the fork's existing modules, not from the calm interface or the theme. Of the upstream files the calm and enterprise work touch, upstream changed only <code>i18n/lang/en.json</code> since the last sync, and it merged without conflict.</p>
+<p><strong>Footprint</strong> in upstream-owned files, calm interface and enterprise theme together, measured from <code>2b9ff771e</code>:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Added</th><th scope="col">Changed</th></tr></thead><tbody>
+<tr><td>Code in 11 upstream files</td><td>36</td><td>2</td></tr>
+<tr><td><code>en.json</code>, <code>tr-TR.json</code></td><td>17 each</td><td>0</td></tr>
+<tr><td>Fork-owned files (styles, components, helpers, composables, tests)</td><td>about 1 200</td><td>—</td></tr>
+</tbody></table></div>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Upstream file</th><th scope="col">Lines</th><th scope="col">What</th></tr></thead><tbody>
+<tr><td><code>views/tasks/ShowTasks.vue</code></td><td>+10 −1</td><td><code>CalmTaskSections</code> before the upstream list (<code>v-else-if</code>)</td></tr>
+<tr><td><code>views/user/settings/GeneralSettingsForm.vue</code></td><td>+11</td><td>the theme select (9 template lines), import, one call</td></tr>
+<tr><td><code>components/tasks/partials/KanbanCard.vue</code></td><td>+3 −1</td><td><code>data-due-today</code>, <code>--task-color</code>, import</td></tr>
+<tr><td><code>helpers/userSettings.ts</code></td><td>+3</td><td><code>calm_ui</code>, <code>ui_theme</code>, default</td></tr>
+<tr><td><code>App.vue</code>, <code>views/Home.vue</code>, <code>SingleTaskInProject.vue</code></td><td>+2 each</td><td>import and one call or attribute</td></tr>
+<tr><td><code>PriorityLabel.vue</code>, <code>useLabelStyles.ts</code>, <code>styles/global.scss</code></td><td>+1 each</td><td><code>data-priority</code>, <code>--label-color</code>, <code>@import &quot;calm&quot;</code></td></tr>
+</tbody></table></div>
+<p><strong>Contract test.</strong> <code>helpers/calm/upstreamContract.test.ts</code> lists every class, attribute and custom property in upstream files that the calm and enterprise styles depend on (20 files: <code>single-task</code>, <code>data-is-overdue</code>, <code>priority-label</code>, <code>--primary-h</code>, <code>button--mark-done</code>, …). After an upstream merge, a renamed hook fails the test with the file and the hook, instead of an element silently falling back to upstream's look. It was shown to fail when <code>useCalmUi()</code> is removed from <code>App.vue</code>.</p>

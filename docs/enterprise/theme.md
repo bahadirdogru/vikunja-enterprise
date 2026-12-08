@@ -195,7 +195,7 @@ A user who had turned the calm interface off (`calm_ui: false`) and has not chos
 - The calm tokens (`--calm-text`, `--calm-meta`, …) point at the enterprise tokens, so every calm rule takes the enterprise palette without being repeated.
 - `Button.vue` fixes its text colour to white on the button itself; the theme sets it to `--ent-on-brand` on `.button`, which is dark on the light dark-mode brand (contrast 6.30, § 2).
 
-**Upstream files touched by this step:** `helpers/userSettings.ts` (the `ui_theme` type, one line) and `views/user/settings/GeneralSettingsForm.vue` (the checkbox becomes a select; the `calm` string is replaced by `theme` and `themes` in both languages). Everything else is in fork-owned files.
+**Upstream files touched by this step:** `helpers/userSettings.ts` (the `ui_theme` type, one line) and `views/user/settings/GeneralSettingsForm.vue` (the checkbox becomes a select; its logic lives in the fork composable `useUiThemeSetting`, so the form gets one import and one call), and the `calm` string becomes `theme` and `themes` in both languages. Everything else is in fork-owned files.
 
 **Checked:** `resolveUiTheme` and `themeClasses` unit tests (with the existing calm helpers, 16 tests); the settings, helper, chart and task view suites (99 files, 1676 tests); `vue-tsc`, ESLint, Stylelint.
 
@@ -239,4 +239,29 @@ All pass AA (4.5:1). The lowest, section counts and the active sidebar item, are
 
 - **Right to left:** the overview and a kanban board in Hebrew in the enterprise theme: layout mirrored, the approvals line accent and the kanban card colour edge on the right, label tints unchanged; no page errors.
 - **Not verified:** a production deployment (waits for approval).
+
+## Upstream compatibility
+
+Checked on 2026-12-08 against `upstream/main` (`4aed8d1d8`), 174 commits ahead of the fork's last sync.
+
+**Merge probe.** A trial merge of `upstream/main` into this branch (not committed) conflicts in four files: `client/generated/index.ts`, `client/generated/sdk.gen.ts`, `pkg/models/task_search.go`, `pkg/yaegi_symbols/vikunja_models.go`. The same four conflict when the fork's `main` *before* the calm work (`2b9ff771e`) is merged: they come from the fork's existing modules, not from the calm interface or the theme. Of the upstream files the calm and enterprise work touch, upstream changed only `i18n/lang/en.json` since the last sync, and it merged without conflict.
+
+**Footprint** in upstream-owned files, calm interface and enterprise theme together, measured from `2b9ff771e`:
+
+| | Added | Changed |
+|---|---|---|
+| Code in 11 upstream files | 36 | 2 |
+| `en.json`, `tr-TR.json` | 17 each | 0 |
+| Fork-owned files (styles, components, helpers, composables, tests) | about 1 200 | — |
+
+| Upstream file | Lines | What |
+|---|---|---|
+| `views/tasks/ShowTasks.vue` | +10 −1 | `CalmTaskSections` before the upstream list (`v-else-if`) |
+| `views/user/settings/GeneralSettingsForm.vue` | +11 | the theme select (9 template lines), import, one call |
+| `components/tasks/partials/KanbanCard.vue` | +3 −1 | `data-due-today`, `--task-color`, import |
+| `helpers/userSettings.ts` | +3 | `calm_ui`, `ui_theme`, default |
+| `App.vue`, `views/Home.vue`, `SingleTaskInProject.vue` | +2 each | import and one call or attribute |
+| `PriorityLabel.vue`, `useLabelStyles.ts`, `styles/global.scss` | +1 each | `data-priority`, `--label-color`, `@import "calm"` |
+
+**Contract test.** `helpers/calm/upstreamContract.test.ts` lists every class, attribute and custom property in upstream files that the calm and enterprise styles depend on (20 files: `single-task`, `data-is-overdue`, `priority-label`, `--primary-h`, `button--mark-done`, …). After an upstream merge, a renamed hook fails the test with the file and the hook, instead of an element silently falling back to upstream's look. It was shown to fail when `useCalmUi()` is removed from `App.vue`.
 

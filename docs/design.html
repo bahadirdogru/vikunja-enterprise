@@ -269,7 +269,7 @@ Runs of a rule                                             | THEN   1. [ Set fie
 <li><code>i18n/lang/en.json</code>, <code>tr-TR.json</code>: the setting label and a <code>calm</code> block.</li>
 </ul></li>
 <li><strong>Rules for extending it:</strong> target upstream's classes and <code>data-*</code> attributes; when a state is missing, add one attribute in the upstream component and compute it in a fork helper. Raise specificity with an existing attribute (<code>[data-task-id]</code>) before reaching for <code>!important</code>; use <code>!important</code> only against inline styles and Bulma helpers that use it (<code>is-italic</code>, <code>is-inline-flex</code>). Behaviour changes go into fork components that replace a block behind <code>useCalmEnabled()</code>, never into upstream components.</li>
-<li><strong>When upstream renames a class</strong>, the rule stops matching and that element falls back to upstream's look; nothing breaks. After each upstream merge, run the screenshot check below.</li>
+<li><strong>When upstream renames a class</strong>, the rule stops matching and that element falls back to upstream's look; nothing breaks, and <code>helpers/calm/upstreamContract.test.ts</code> fails with the file and the hook. The current footprint and a merge probe against <code>upstream/main</code> are in <a href="enterprise/theme.html#upstream-compatibility">docs/enterprise/theme.md § Upstream compatibility</a>.</li>
 </ul>
 <h3 id="verification"><a class="anchor" href="#verification" aria-label="Link to this section: Verification">#</a>Verification</h3>
 <ul>

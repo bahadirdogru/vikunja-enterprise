@@ -323,7 +323,7 @@ The layer follows [Working in this fork](.agents/docs/fork.md): rules and compon
   - `components/tasks/partials/SingleTaskInProject.vue`, `KanbanCard.vue`: `data-due-today`; the card also sets `--task-color`.
   - `i18n/lang/en.json`, `tr-TR.json`: the setting label and a `calm` block.
 - **Rules for extending it:** target upstream's classes and `data-*` attributes; when a state is missing, add one attribute in the upstream component and compute it in a fork helper. Raise specificity with an existing attribute (`[data-task-id]`) before reaching for `!important`; use `!important` only against inline styles and Bulma helpers that use it (`is-italic`, `is-inline-flex`). Behaviour changes go into fork components that replace a block behind `useCalmEnabled()`, never into upstream components.
-- **When upstream renames a class**, the rule stops matching and that element falls back to upstream's look; nothing breaks. After each upstream merge, run the screenshot check below.
+- **When upstream renames a class**, the rule stops matching and that element falls back to upstream's look; nothing breaks, and `helpers/calm/upstreamContract.test.ts` fails with the file and the hook. The current footprint and a merge probe against `upstream/main` are in [docs/enterprise/theme.md § Upstream compatibility](docs/enterprise/theme.md#upstream-compatibility).
 
 ### Verification
 
