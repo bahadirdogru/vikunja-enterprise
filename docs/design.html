@@ -187,35 +187,34 @@ Runs of a rule                                             | THEN   1. [ Set fie
 </ul>
 <h2 id="calm-interface"><a class="anchor" href="#calm-interface" aria-label="Link to this section: Calm interface">#</a>Calm interface</h2>
 <p>Vikunja's screens give every piece of task metadata its own colour: a project dot, a red or orange priority icon and word, a filled label chip per label, an italic date, a progress bar and a row of icons. On a list of ten tasks that is fifty signals of equal weight, and the few that matter (what is late, what is due today, what is urgent) do not stand out. The calm interface is a set of rules that fixes this across all screens, and a layer that applies them without changing upstream's components.</p>
-<p>It is on by default and can be turned off per user (Settings &gt; General &gt; Appearance, <code>calm_ui</code>). Turned off, the interface is upstream's.</p>
+<p>It is on by default and can be turned off per user (Settings &gt; General &gt; Appearance, &quot;Calm interface&quot;, saved with the form). Turned off, the interface is upstream's.</p>
 <h3 id="what-the-best-known-task-tools-do"><a class="anchor" href="#what-the-best-known-task-tools-do" aria-label="Link to this section: What the best-known task tools do">#</a>What the best-known task tools do</h3>
-<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Tool</th><th scope="col">Colour</th><th scope="col">Priority</th><th scope="col">Dates</th><th scope="col">Labels and projects</th><th scope="col">Where attention goes</th></tr></thead><tbody>
-<tr><td>Linear</td><td>Monochrome; colour only in small status and priority icons</td><td>Bar icon, grey; only Urgent is coloured</td><td>Grey; overdue red</td><td>Dot + text</td><td>&quot;My issues&quot;, grouped by status</td></tr>
-<tr><td>Todoist</td><td>One accent; meaning colours on dates and on the checkbox ring</td><td>Only the checkbox ring is coloured (P1 red … P4 none)</td><td>Overdue red, today green, later grey</td><td>Plain text with a small icon</td><td>Today: overdue section on top, then today</td></tr>
-<tr><td>Things</td><td>Almost none; one blue accent; a red flag for deadlines</td><td>Not shown in lists</td><td>Only deadlines are shown, red when near</td><td>Hidden until the task is opened</td><td>Today, Upcoming, Anytime, Someday</td></tr>
-<tr><td>Asana</td><td>Muted pastels</td><td>Custom field pill, muted</td><td>Grey; overdue red, today green</td><td>Muted pills</td><td>My tasks: Recently assigned, Do today, Do next week, Do later</td></tr>
-<tr><td>Jira</td><td>Subtle lozenges (grey, blue, green)</td><td>Small icon</td><td>Grey</td><td>Plain text</td><td>Board columns, &quot;Assigned to me&quot;</td></tr>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Tool</th><th scope="col">Colour</th><th scope="col">Priority</th><th scope="col">Dates</th><th scope="col">Start page</th></tr></thead><tbody>
+<tr><td>Todoist</td><td>Fixed meaning colours; priority and date colours cannot be customised</td><td>Four levels; P1 red, P2 orange, P3 blue, P4 (the default) no colour</td><td>Overdue red, today green, tomorrow brown, next 7 days purple, later no colour</td><td>Today, Upcoming</td></tr>
+<tr><td>Things</td><td>About 95 % neutral; colour only for meaning (yellow today, red deadline)</td><td>Not a field</td><td>Deadlines red; &quot;today&quot; and days overdue in red</td><td>Today, Upcoming (the next seven days listed separately), Anytime, Someday</td></tr>
+<tr><td>Asana</td><td>Muted</td><td>Custom field</td><td>Overdue red, today green</td><td>My tasks: Recently assigned, Today, Upcoming, Later; tasks are promoted to Upcoming and Today a week and a day before they are due</td></tr>
+<tr><td>Linear</td><td>Redesigns aimed at less visual noise; secondary navigation dimmed so the content comes first</td><td>No priority, Urgent, High, Medium, Low, with distinct icon shapes; Urgent also notifies</td><td>—</td><td>My issues; a priority inbox</td></tr>
+<tr><td>Jira (Atlassian design system)</td><td>Status lozenges in a standard and a subtle variant; colours as tokens with emphasis levels from subtlest to boldest</td><td>Small icon</td><td>—</td><td>Board, assigned to me</td></tr>
 </tbody></table></div>
+<p>Sources: Todoist help (<a href="https://todoist.com/help/articles/205325931-Due-dates-and-times">dates and times</a>, <a href="https://www.todoist.com/help/articles/set-a-priority-in-todoist-Wy82Jp">priorities</a>); Cultured Code (<a href="https://culturedcode.com/things/support/articles/4001304/">Things lists</a>) and a <a href="https://blakecrosley.com/guides/design/things">design study of Things</a>; Asana (<a href="https://asana.com/resources/asana-tips-my-tasks">My Tasks</a>); Linear (<a href="https://linear.app/docs/priority">priority</a>, <a href="https://linear.app/now/how-we-redesigned-the-linear-ui">how we redesigned the Linear UI</a>); Atlassian (<a href="https://atlassian.design/components/lozenge/lozenge">lozenge</a>, <a href="https://atlassian.design/foundations/color">colour</a>). Checked 2026-12-08.</p>
 <p>What they share, and what Vikunja does differently:</p>
 <ol>
-<li><strong>Colour means something.</strong> Each of them uses one accent colour for interaction and keeps red (and sometimes amber or green) for &quot;act now&quot;. Decorative colour (projects, labels) is reduced to a dot or removed from lists. Vikunja paints labels, priorities, cards and project strips in full colour.</li>
-<li><strong>The title is the loudest thing on a row.</strong> Metadata is smaller and grey. In Vikunja the project name, priority word and labels compete with the title.</li>
-<li><strong>Normal is invisible.</strong> Low and medium priorities, future dates and empty properties show nothing. Vikunja shows &quot;Orta&quot; (medium) on most tasks.</li>
-<li><strong>One typeface.</strong> All of them use one neutral sans-serif and build hierarchy with size and weight. Vikunja mixes a rounded display face (Quicksand) for headings, buttons and navigation with Open Sans for text.</li>
-<li><strong>Sentence case, quiet controls.</strong> No upper-case buttons; one filled primary action per area.</li>
-<li><strong>The start page answers &quot;what needs me now&quot;.</strong> Overdue first, then today, then later; things waiting for the person's decision are on top. Vikunja's overview is one long list after a greeting and large project cards.</li>
+<li><strong>Colour means something.</strong> Red is &quot;act now&quot; everywhere; a second colour marks &quot;today&quot;. Normal states carry no colour (Todoist's P4, Things' 95 % neutral). Vikunja paints labels, priorities, cards and project strips in full colour.</li>
+<li><strong>Normal is invisible.</strong> The default priority and far-away dates show nothing. Vikunja shows &quot;Orta&quot; (medium) on most tasks.</li>
+<li><strong>The start page answers &quot;what needs me now&quot;.</strong> Todoist and Things open on Today, Asana sorts into Today / Upcoming / Later, Things lists the next days one by one. Vikunja's overview is one long list after a greeting and large project cards.</li>
+<li><strong>Less chrome, content first.</strong> Linear dims secondary navigation and removes noise; Atlassian offers subtle status lozenges. Vikunja uses upper-case bold buttons, drop shadows and a decorative display face (Quicksand) next to Open Sans.</li>
 </ol>
 <h3 id="principles-1"><a class="anchor" href="#principles-1" aria-label="Link to this section: Principles">#</a>Principles</h3>
 <ol>
-<li><strong>Two signal colours.</strong> Red (<code>--danger</code>) for &quot;needs action now&quot;: overdue tasks and priority <em>do now</em>. Amber (<code>--warning-dark</code>) for &quot;needs action today&quot;: due today and priority <em>urgent</em>. Everything else is a grey. The primary colour is for interaction (links, the primary button, selection), never for status.</li>
+<li><strong>Two signal colours.</strong> Red (<code>--danger</code>) for &quot;needs action now&quot;: overdue tasks and priority <em>do now</em>. Amber (<code>--calm-warning</code>) for &quot;needs action today&quot;: due today and priority <em>urgent</em>. Everything else is a grey. The primary colour is for interaction (links, the primary button, selection), never for status.</li>
 <li><strong>Data colours are marks, not fills.</strong> A label, project, task or status colour is shown as an 8 px dot, a 3 px edge or an icon tint, on a neutral chip or a white surface.</li>
-<li><strong>Hierarchy by size and weight.</strong> Title 500, text colour. Meta (project, date, assignee, counts) 13 px, grey. Section and page headings 600 in the same typeface.</li>
-<li><strong>Show the exception, hide the default.</strong> Priority is shown only at urgent and above. Dates are shown as plain meta unless overdue or today. Done is a check mark, not a green block.</li>
-<li><strong>Hairlines, not shadows.</strong> Cards and panels separate with a 1 px line (<code>--grey-200</code>) and an 8 px radius.</li>
-<li><strong>Sentence case everywhere.</strong> Buttons, table headers and badges are not upper case.</li>
+<li><strong>Hierarchy by size and weight.</strong> Title 500, text colour. Meta (project, date, assignee, counts) 13 px, grey. Headings 600 in the same typeface.</li>
+<li><strong>Show the exception, hide the default.</strong> Priority is shown only at urgent and above. Dates are plain meta unless overdue or today. Done is a check mark, not a green block.</li>
+<li><strong>Attention first.</strong> Lists that span projects are sectioned by urgency (overview) or by day (upcoming); requests waiting for the user's decision are on top.</li>
+<li><strong>Hairlines, not shadows; sentence case everywhere.</strong></li>
 </ol>
 <h3 id="tokens"><a class="anchor" href="#tokens" aria-label="Link to this section: Tokens">#</a>Tokens</h3>
-<p>Defined in <code>frontend/src/styles/calm/_tokens.scss</code>, on top of the existing custom properties, so dark mode follows the reversed grey scale without extra rules.</p>
+<p>Defined in <code>frontend/src/styles/calm/_tokens.scss</code>, on top of the existing custom properties, so dark mode follows the reversed grey scale.</p>
 <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead><tbody>
 <tr><td><code>--calm-text</code></td><td><code>--grey-900</code></td><td>Titles, primary text</td></tr>
 <tr><td><code>--calm-meta</code></td><td><code>--grey-500</code></td><td>Project, date, counts, table headers</td></tr>
@@ -223,56 +222,60 @@ Runs of a rule                                             | THEN   1. [ Set fie
 <tr><td><code>--calm-line</code></td><td><code>--grey-200</code></td><td>Hairlines, card outlines</td></tr>
 <tr><td><code>--calm-chip</code></td><td><code>--grey-100</code></td><td>Label and status chips</td></tr>
 <tr><td><code>--calm-danger</code></td><td><code>--danger</code></td><td>Overdue, do now</td></tr>
-<tr><td><code>--calm-warning</code></td><td><code>--warning-dark</code></td><td>Due today, urgent</td></tr>
+<tr><td><code>--calm-warning</code></td><td><code>--warning-dark</code>; <code>--warning</code> in dark mode</td><td>Due today, urgent</td></tr>
 <tr><td><code>--calm-radius</code></td><td>8 px</td><td>Cards, buttons</td></tr>
 </tbody></table></div>
 <h3 id="components"><a class="anchor" href="#components" aria-label="Link to this section: Components">#</a>Components</h3>
 <ul>
-<li><strong>Task row</strong> (list view, overview, upcoming, saved filters): one line. Checkbox, priority word (only urgent and do now), title, label chips, assignee, date, secondary icons. Project and task colour dots are not shown; the project name is meta. The date is not italic; it turns amber when due today and red when overdue. Progress is a 3 px line.</li>
-<li><strong>Kanban card</strong>: white. A task colour becomes a 3 px inner edge on the start side; the card is not filled. Date, footer icons and counts are meta; date colours as in the row.</li>
-<li><strong>Label chip</strong>: grey chip, the label colour as a dot before the text.</li>
-<li><strong>Priority</strong>: no icon; <em>urgent</em> in amber, <em>do now</em> in red, lower priorities hidden (also in the user's &quot;show priorities from&quot; setting).</li>
+<li><strong>Task row</strong> (list view, overview, upcoming, saved filters): checkbox, priority word (only urgent and do now), title, label chips, assignee, date, secondary icons. No project or task colour dots; the project name is meta. The date is not italic; amber when due today, red when overdue. Progress is a 3 px line.</li>
+<li><strong>Kanban card</strong>: white. A task colour is a 3 px inner edge; the card is not filled. Date, priority and footer icons lose upstream's grey pill; date colours as in the row.</li>
+<li><strong>Label chip</strong>: grey chip, the label colour as a dot.</li>
+<li><strong>Priority</strong>: no icon; <em>urgent</em> amber, <em>do now</em> red, lower priorities hidden.</li>
 <li><strong>Workflow status</strong>: grey chip; the status colour tints the category icon only.</li>
 <li><strong>Done</strong>: grey text with a green check.</li>
-<li><strong>Buttons</strong>: sentence case, 600, no shadow, 8 px radius.</li>
-<li><strong>Task detail</strong>: property and section icons are grey; values carry the information.</li>
-<li><strong>Tables</strong>: header labels grey, sentence case; the task title is text-coloured and becomes primary on hover.</li>
-<li><strong>Dashboard widgets</strong>: the filter behind a widget is shown on hover or focus, not permanently under the title. Category charts keep their palette (the colour separates categories there).</li>
+<li><strong>Buttons</strong>: sentence case, 600, no shadow, 8 px radius. &quot;Mark as done&quot; in the task detail is an outlined button with a green check that fills green on hover.</li>
+<li><strong>Task detail</strong>: property and section icons grey; values carry the information.</li>
+<li><strong>Tables</strong>: header labels grey, sentence case; titles text-coloured, primary on hover.</li>
+<li><strong>Gantt</strong>: neutral bars with dark text; the task colour stays on the task.</li>
+<li><strong>Dashboard widgets</strong>: the filter behind a widget is shown on hover or focus only. Category charts keep their palette.</li>
 </ul>
 <h3 id="screens"><a class="anchor" href="#screens" aria-label="Link to this section: Screens">#</a>Screens</h3>
-<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Screen</th><th scope="col">Rules applied now</th><th scope="col">Next</th></tr></thead><tbody>
-<tr><td>Overview</td><td>Rows, typeface, buttons</td><td>Sections in this order: waiting for my approval, overdue, today, this week, later; last viewed projects as a single line of links</td></tr>
-<tr><td>Upcoming, saved filters</td><td>Rows</td><td>Group by day</td></tr>
-<tr><td>Project list</td><td>Hairline cards, typeface</td><td>—</td></tr>
-<tr><td>List view</td><td>Rows</td><td>—</td></tr>
-<tr><td>Table view</td><td>Headers, titles, done</td><td>—</td></tr>
-<tr><td>Kanban</td><td>Cards, chips, priority</td><td>—</td></tr>
-<tr><td>Gantt</td><td>Typeface</td><td>Bars in grey with the task colour as edge</td></tr>
-<tr><td>Task detail</td><td>Icons, chips, status</td><td>Show empty properties only on hover (Things-style)</td></tr>
-<tr><td>Approvals</td><td>Typeface, buttons</td><td>—</td></tr>
-<tr><td>Dashboards</td><td>Hairline cards, hover-only filter</td><td>Ordinal dimensions (priority, date) in one hue instead of a categorical palette</td></tr>
-<tr><td>Labels, settings</td><td>Chips, buttons</td><td>—</td></tr>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Screen</th><th scope="col">Calm interface</th></tr></thead><tbody>
+<tr><td>Overview</td><td>A line &quot;N approval requests wait for you&quot; on top when there are any; then sections Overdue, Today, Next 7 days, Later, No due date, each with a count; last viewed projects as a compact row; quieter greeting</td></tr>
+<tr><td>Upcoming</td><td>Overdue (when shown), then one section per day (&quot;Today&quot;, &quot;Tomorrow&quot;, then weekday and date), then tasks without a date</td></tr>
+<tr><td>Project list</td><td>Hairline cards, one typeface</td></tr>
+<tr><td>List, table, kanban, gantt</td><td>Component rules above</td></tr>
+<tr><td>Task detail</td><td>Grey icons, outlined &quot;mark as done&quot;, chips</td></tr>
+<tr><td>Approvals, labels, settings, dashboards</td><td>Typeface, buttons, chips, cards; dashboard filter on hover</td></tr>
 </tbody></table></div>
+<p>Open: single-hue charts for ordinal dimensions (priority, date) on dashboards, and hiding empty task-detail properties until hover.</p>
 <h3 id="mechanism-and-upstream-compatibility"><a class="anchor" href="#mechanism-and-upstream-compatibility" aria-label="Link to this section: Mechanism and upstream compatibility">#</a>Mechanism and upstream compatibility</h3>
-<p>The layer follows <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/.agents/docs/fork.md">Working in this fork</a>: the rules live in fork-owned files, and upstream files get registration lines only.</p>
+<p>The layer follows <a href="https://github.com/bahadirdogru/vikunja-enterprise/blob/main/.agents/docs/fork.md">Working in this fork</a>: rules and components live in fork-owned files; upstream files get registration lines.</p>
 <ul>
-<li><strong>Fork-owned:</strong> <code>frontend/src/styles/calm/</code> (all rules, scoped under <code>html.calm</code>), <code>frontend/src/composables/useCalmUi.ts</code> (toggles the class from the setting), <code>frontend/src/helpers/calm/dueState.ts</code> and its test (the &quot;due today&quot; state).</li>
-<li><strong>Upstream files touched</strong> (18 added lines, 1 changed line):
+<li><strong>Fork-owned:</strong> <code>frontend/src/styles/calm/</code> (all rules, scoped under <code>html.calm</code>), <code>frontend/src/components/calm/</code> (<code>CalmTaskSections</code>, <code>CalmApprovalsHint</code>), <code>frontend/src/composables/useCalmUi.ts</code> (the class and <code>useCalmEnabled</code>), <code>frontend/src/helpers/calm/</code> (<code>dueState</code>, <code>taskSections</code> and their tests), <code>--status-color</code> in <code>helpers/workflow.ts</code>.</li>
+<li><strong>Upstream files touched</strong> (28 code lines added, 2 changed; 11 i18n lines per language):
 <ul>
-<li><code>styles/global.scss</code>: one <code>@import &quot;calm&quot;</code>.</li>
+<li><code>styles/global.scss</code>: <code>@import &quot;calm&quot;</code>.</li>
 <li><code>App.vue</code>: import and call of <code>useCalmUi()</code>.</li>
-<li><code>helpers/userSettings.ts</code>: the <code>calm_ui</code> setting and its default.</li>
+<li><code>helpers/userSettings.ts</code>: <code>calm_ui</code> and its default.</li>
 <li><code>views/user/settings/GeneralSettingsForm.vue</code>: the checkbox.</li>
-<li><code>i18n/lang/en.json</code>, <code>tr-TR.json</code>: one string each.</li>
-<li><code>composables/useLabelStyles.ts</code>: also returns <code>--label-color</code> (the dot).</li>
+<li><code>views/tasks/ShowTasks.vue</code>: <code>CalmTaskSections</code> before the upstream list, which becomes <code>v-else-if</code>.</li>
+<li><code>views/Home.vue</code>: <code>CalmApprovalsHint</code>.</li>
+<li><code>composables/useLabelStyles.ts</code>: <code>--label-color</code>.</li>
 <li><code>components/tasks/partials/PriorityLabel.vue</code>: <code>data-priority</code>.</li>
-<li><code>components/tasks/partials/SingleTaskInProject.vue</code>, <code>KanbanCard.vue</code>: <code>data-due-today</code>; the card also exposes <code>--task-color</code>. Overdue uses upstream's existing <code>data-is-overdue</code>.</li>
+<li><code>components/tasks/partials/SingleTaskInProject.vue</code>, <code>KanbanCard.vue</code>: <code>data-due-today</code>; the card also sets <code>--task-color</code>.</li>
+<li><code>i18n/lang/en.json</code>, <code>tr-TR.json</code>: the setting label and a <code>calm</code> block.</li>
 </ul></li>
-<li><strong>Rules for extending it:</strong> target upstream's existing classes and <code>data-*</code> attributes; when a state is missing, add one attribute in the upstream component and compute it in a fork helper. Use <code>!important</code> only against inline styles or upstream <code>!important</code> (Bulma helpers such as <code>is-italic</code> and <code>is-inline-flex</code>, label and card colours). Do not edit upstream component styles.</li>
-<li><strong>When upstream renames a class</strong>, the rule stops matching and that element falls back to upstream's look; nothing breaks. Check the overview, a kanban board, the table view and a task detail after each upstream merge.</li>
+<li><strong>Rules for extending it:</strong> target upstream's classes and <code>data-*</code> attributes; when a state is missing, add one attribute in the upstream component and compute it in a fork helper. Raise specificity with an existing attribute (<code>[data-task-id]</code>) before reaching for <code>!important</code>; use <code>!important</code> only against inline styles and Bulma helpers that use it (<code>is-italic</code>, <code>is-inline-flex</code>). Behaviour changes go into fork components that replace a block behind <code>useCalmEnabled()</code>, never into upstream components.</li>
+<li><strong>When upstream renames a class</strong>, the rule stops matching and that element falls back to upstream's look; nothing breaks. After each upstream merge, run the screenshot check below.</li>
 </ul>
 <h3 id="verification"><a class="anchor" href="#verification" aria-label="Link to this section: Verification">#</a>Verification</h3>
-<p>The compiled layer was injected into a running instance (v2.8.0-599) and checked in Chromium at desktop width on the overview, list, table, kanban, task detail, approvals and dashboard screens, with the <code>data-*</code> hooks simulated from the rendered text. Three rules did not apply at first and were fixed: the italic date (Bulma <code>is-italic</code>), hidden priorities on kanban cards (Bulma <code>is-inline-flex</code>) and the property icons in the task detail (higher specificity upstream). <code>vue-tsc</code>, ESLint and Stylelint pass on the changed files. The <code>dueState</code> unit test passes (5 of 5, run in isolation because the local <code>node_modules</code> lacks <code>@tsconfig/node26</code>) and fails when the overdue comparison is broken on purpose. Not verified: dark mode, 390 px width, right-to-left, and the built bundle in a browser.</p>
+<ul>
+<li>Unit tests: <code>dueState</code> and <code>taskSections</code> (8 tests) pass and fail when the code is broken on purpose; the existing suites for tasks, workflow, views, helpers and composables pass (155 files, 2048 tests). <code>vue-tsc</code>, ESLint and Stylelint pass.</li>
+<li>The production bundle (<code>vite build</code>) was served against a local instance of the fork's image (SQLite, seeded with overdue, today, tomorrow, next-week, later and undated tasks, labels, a coloured task and a pending approval from a second user). Playwright with Chromium captured overview, upcoming, list, gantt, table, kanban, task detail, approvals, projects, labels and settings with the calm interface on and off, at 1440 px, in dark mode and at 390 px, with no page errors. That pass found and fixed: grey pills on kanban date and priority, the green &quot;mark as done&quot; banner, and a too dim amber in dark mode.</li>
+<li>In a second browser (Helium): turning the setting off and saving removes <code>html.calm</code> and stores <code>calm_ui: false</code>; turning it on restores both. Completing a task in the &quot;Today&quot; section removes the task and the empty section, with the undo toast.</li>
+<li>Not verified: right-to-left layout, and a production deployment.</li>
+</ul>
 <h2 id="browser-verification"><a class="anchor" href="#browser-verification" aria-label="Link to this section: Browser verification">#</a>Browser verification</h2>
 <p>The newest parts of the interface were exercised in a real browser (Chromium, through the Playwright specs in <code>frontend/tests/e2e/forms/form-branding.spec.ts</code>, <code>frontend/tests/e2e/dashboards/dashboard-widgets.spec.ts</code> and <code>frontend/tests/e2e/automation/automation-triggers-actions.spec.ts</code>), with screenshots reviewed at desktop width, at 390 px and in dark mode: form branding in the builder and on the public page, the time in status, workload and tracked time widgets, the previous-period comparison, CSV export, and the automation editor for the schedule, overdue, due soon, manual and incoming webhook triggers and the wait, create task and notify actions, including the manual run dialog and the <code>automation.notify</code> notification. That pass found and fixed four defects: unreadable link and button text for some accent colours on the public form, durations shown as bare seconds on chart axes, a widget preview that sent the previous type's configuration, and a wrapping accent swatch in the builder.</p>
 <p>Still not verified, as the <a href="roadmap.html">roadmap</a> records: schedule, overdue and due-soon rules fired by the ticker and the continuation after a wait were not driven through the browser; the webhook signature header, the workload estimate field and a server-side validation error in the form builder were not exercised; the screens were checked in English only; the form builder's live preview does not show the accent colour; and no accessibility audit has been done. Earlier parts were exercised at the time they were built; the roadmap log lists what was and was not covered each time.</p>

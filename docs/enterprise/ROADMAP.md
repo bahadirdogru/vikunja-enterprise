@@ -46,7 +46,7 @@ vikunja-enterprise is an independent, community fork of [Vikunja](https://github
 | 5d | Forms UI: forms list, builder with live preview, submissions, standalone public form page | Done |
 | 5e | Forms: brand name, accent colour, footer and logo for public forms (backend + builder settings + public page) | Done (checked in a browser) |
 | 5f | Approvals: the `409` / `24007` refusal names the target status and a pending request; the UI offers "Request approval" | Done |
-| 6a | Calm interface: design rules for all screens ([DESIGN.md](../../DESIGN.md#calm-interface)), `html.calm` style layer, `calm_ui` user setting (on by default) | Done (previewed on a live instance at desktop width; dark mode, mobile width and the built bundle not checked; overview sections, day grouping and single-hue ordinal charts open) |
+| 6a | Calm interface: design rules for all screens ([DESIGN.md](../../DESIGN.md#calm-interface)), `html.calm` style layer, overview sections and approvals line, upcoming by day, `calm_ui` user setting (on by default) | Done (production bundle checked against a local instance at 1440 px, 390 px and in dark mode; RTL and dashboard single-hue charts open) |
 | – | Organisation / tenant layer, AI features | Deferred |
 
 ## Log
@@ -809,6 +809,16 @@ vikunja-enterprise is an independent, community fork of [Vikunja](https://github
   unit test passes in isolation (stale local `node_modules`) and fails when
   the code is broken on purpose. Not checked: dark mode, 390 px, RTL, the
   built bundle.
+
+- Calm interface, second pass: comparison sourced from the vendors' own pages
+  (Todoist, Things, Asana, Linear, Atlassian). Overview in sections (overdue,
+  today, next 7 days, later, no date) with an approvals line on top; upcoming
+  grouped by day; gantt bars neutral; outlined "mark as done"; dark-mode amber.
+  Production bundle served against a local fork image (SQLite, seeded data,
+  second user for a pending approval) and captured with Playwright at 1440 px,
+  390 px and dark mode, calm on and off, no page errors. Setting toggle and
+  completing a task in a section checked in a browser. 155 test files / 2048
+  tests pass in the touched areas. Not checked: RTL.
 
 ## Remaining
 
