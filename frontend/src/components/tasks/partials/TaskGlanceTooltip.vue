@@ -101,7 +101,8 @@ let lastHiddenAt = 0
 <script setup lang="ts">
 import {parseDateOrNull} from '@/helpers/parseDateOrNull'
 import {ref, computed, onUnmounted, nextTick, useId} from 'vue'
-import {computePosition, flip, offset, shift} from '@floating-ui/dom'
+import {flip, offset, shift} from '@floating-ui/dom'
+import {computePosition} from '@/helpers/floatingPosition'
 import {useMediaQuery} from '@vueuse/core'
 
 import type {Task as ITask} from '@/client/generated'

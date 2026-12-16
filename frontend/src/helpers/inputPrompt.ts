@@ -1,5 +1,6 @@
 import {createRandomID} from '@/helpers/randomId'
-import {computePosition, flip, shift, offset} from '@floating-ui/dom'
+import {flip, shift, offset} from '@floating-ui/dom'
+import {computePosition} from '@/helpers/floatingPosition'
 import {nextTick} from 'vue'
 import {eventToShortcutString} from '@/helpers/shortcut'
 import type {Editor} from '@tiptap/core'

@@ -2,7 +2,8 @@ import {Extension} from '@tiptap/core'
 import {Plugin, PluginKey} from '@tiptap/pm/state'
 import {VueRenderer} from '@tiptap/vue-3'
 import type { EditorView } from '@tiptap/pm/view'
-import {computePosition, flip, shift, offset, autoUpdate} from '@floating-ui/dom'
+import {flip, shift, offset, autoUpdate} from '@floating-ui/dom'
+import {computePosition} from '@/helpers/floatingPosition'
 
 import FilterCommandsList from './FilterCommandsList.vue'
 import {

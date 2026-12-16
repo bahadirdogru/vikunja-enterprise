@@ -1,4 +1,5 @@
-import {autoUpdate, computePosition, flip, offset, shift} from '@floating-ui/dom'
+import {autoUpdate, flip, offset, shift} from '@floating-ui/dom'
+import {computePosition} from '@/helpers/floatingPosition'
 
 export interface SuggestionPopup {
 	readonly element: HTMLElement

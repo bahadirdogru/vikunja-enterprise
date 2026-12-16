@@ -186,7 +186,8 @@ import {
 	type ComponentPublicInstance,
 	type Ref,
 } from 'vue'
-import {autoUpdate, computePosition, flip, size} from '@floating-ui/dom'
+import {autoUpdate, flip, size} from '@floating-ui/dom'
+import {computePosition} from '@/helpers/floatingPosition'
 import {useI18n} from 'vue-i18n'
 
 import {closeWhenClickedOutside} from '@/helpers/closeWhenClickedOutside'

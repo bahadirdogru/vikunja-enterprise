@@ -47,7 +47,8 @@
 <script setup lang="ts">
 import {computed, onScopeDispose, ref, watch, watchEffect} from 'vue'
 import {onClickOutside, onKeyStroke} from '@vueuse/core'
-import {autoUpdate, computePosition, flip, offset, shift, size, type Placement} from '@floating-ui/dom'
+import {autoUpdate, flip, offset, shift, size, type Placement} from '@floating-ui/dom'
+import {computePosition} from '@/helpers/floatingPosition'
 
 import Modal from '@/components/misc/Modal.vue'
 import {useIsMobile} from '@/composables/useIsMobile'

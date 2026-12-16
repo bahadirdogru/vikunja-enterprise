@@ -43,7 +43,8 @@
 <script setup lang="ts">
 import {ref, nextTick, watch, computed, type PropType} from 'vue'
 import {onClickOutside} from '@vueuse/core'
-import {computePosition, autoPlacement, offset, shift, size} from '@floating-ui/dom'
+import {autoPlacement, offset, shift, size} from '@floating-ui/dom'
+import {computePosition} from '@/helpers/floatingPosition'
 import type {IconProp} from '@fortawesome/fontawesome-svg-core'
 
 import CustomTransition from '@/components/misc/CustomTransition.vue'
