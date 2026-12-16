@@ -65,91 +65,164 @@ html.calm {
 	}
 }
 
-// Row layout (tablet and wider). Three zones instead of one run of inline
-// items: on the start side what the task is (project, priority, title, labels,
-// small icons), a flexible gap, then on the end side who and when, in columns of
-// fixed width so the dates and progress bars line up from row to row.
-// Only `order`, widths and margins change; the upstream template stays as it is.
-@media screen and (min-width: 769px) {
+// Row layout (desktop). Every row is the same grid of columns, so each
+// kind of information sits at the same place in every row: project, title
+// (urgent and do-now close its column), labels, small icons, checklist, state,
+// people, due date; progress and the favourite star follow outside the text.
+// Columns stay in place when a row has nothing for them. Only CSS changes; the
+// upstream template stays as it is.
+@media screen and (min-width: 1024px) {
 	html.calm .single-task {
-		--calm-row-assignees: 2rem;
-		--calm-row-due: 9.5rem;
+		--calm-row-gap: .625rem;
+		--calm-row-icons: 5.5rem;
 		--calm-row-progress: 4.5rem;
-		--calm-row-gap: .75rem;
 
 		flex-wrap: nowrap;
 
 		> .tasktext {
-			display: flex;
+			display: grid;
 			flex: 1 1 auto;
+			grid-template-columns:
+				[title] minmax(10rem, 3fr)
+				[labels] minmax(0, 1fr)
+				[icons] var(--calm-row-icons)
+				[check] .75rem
+				[status] minmax(0, .5fr)
+				[people] 2rem
+				[due] 9.5rem;
 			align-items: center;
+			column-gap: var(--calm-row-gap);
 			min-inline-size: 0;
 
-			// Start zone: what the task is.
+			&.show-project {
+				grid-template-columns:
+					[project] minmax(0, 6.5rem)
+					[title] minmax(10rem, 3fr)
+					[labels] minmax(0, 1fr)
+					[icons] var(--calm-row-icons)
+					[check] .75rem
+					[status] minmax(0, .5fr)
+					[people] 2rem
+					[due] 9.5rem;
+			}
+
+			// The title span holds project, colour, priority and title; its
+			// children take their own columns.
 			> span:first-child {
-				order: 0;
-				flex: 0 1 auto;
+				display: contents;
+			}
+
+			> *,
+			> span:first-child > * {
+				grid-row: 1;
 				min-inline-size: 0;
-				overflow-wrap: anywhere;
+				margin: 0 !important;
 			}
 
-			> .labels,
-			> span:not(:first-child, [class]),
-			> .checklist-summary {
-				order: 1;
-				flex: none;
-			}
-
-			> .labels {
-				margin-inline: .5rem 0 !important;
-			}
-
-			// Flexible gap between the zones.
-			&::after {
-				content: '';
-				order: 2;
-				flex: 1 1 var(--calm-row-gap);
-				min-inline-size: var(--calm-row-gap);
-			}
-
-			// End zone: state, people, date.
-			> .task-status,
-			> .approval-marker {
-				order: 3;
-				flex: none;
-				margin-inline: 0 var(--calm-row-gap) !important;
-			}
-
-			> .assignees-list {
-				order: 4;
-				flex: none;
-				justify-content: flex-end;
-				min-inline-size: var(--calm-row-assignees);
-				margin-inline: 0 var(--calm-row-gap) !important;
-			}
-
-			> .dueDate {
-				order: 5;
-				flex: none;
-				inline-size: var(--calm-row-due);
-				margin: 0;
+			.task-project {
+				grid-column: project;
 				overflow: hidden;
-				text-align: start;
 				text-overflow: ellipsis;
 				white-space: nowrap;
 			}
 
+			.task-glance-trigger {
+				grid-column: title;
+				overflow-wrap: anywhere;
+			}
+
+			// Urgent and do-now (the only priorities shown) close the title column.
+			.priority-label {
+				grid-column: title;
+				justify-self: end;
+				padding: 0 !important;
+				white-space: nowrap;
+			}
+
+			&:has(.priority-label[data-priority='4'], .priority-label[data-priority='5']) .task-glance-trigger {
+				padding-inline-end: 5rem;
+			}
+
+			> .labels {
+				grid-column: labels;
+				overflow: hidden;
+				display: flex;
+				flex-wrap: nowrap;
+				gap: .25rem;
+				mask-image: linear-gradient(to var(--calm-row-end, right), #000 calc(100% - 1rem), transparent);
+
+				> * {
+					flex: none;
+					margin: 0 !important;
+				}
+			}
+
+			// Attachment, description, repeat and comments each keep one slot.
+			> span:not(:first-child, [class]) {
+				display: grid;
+				grid-column: icons;
+				grid-template-columns: [clip] 1.125rem [text] 1.125rem [repeat] 1.125rem [comments] 1fr;
+				align-items: center;
+				column-gap: .25rem;
+
+				> * {
+					grid-row: 1;
+					margin: 0 !important;
+				}
+
+				> :has([data-icon='paperclip']) { grid-column: clip; }
+				> :has([data-icon='align-left']) { grid-column: text; }
+				> :has([data-icon='history']) { grid-column: repeat; }
+				> .comment-count { grid-column: comments; }
+			}
+
+			// Checklist: the progress ring only; the sentence stays for screen readers.
+			> .checklist-summary {
+				grid-column: check;
+
+				> span {
+					position: absolute;
+					inline-size: 1px;
+					block-size: 1px;
+					overflow: hidden;
+					clip-path: inset(50%);
+					white-space: nowrap;
+				}
+			}
+
+			> .task-status {
+				grid-column: status;
+				justify-self: start;
+				max-inline-size: 100%;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			> .approval-marker {
+				grid-column: status;
+				justify-self: end;
+			}
+
+			&:has(> .approval-marker) > .task-status {
+				max-inline-size: calc(100% - 2.5rem);
+			}
+
+			> .assignees-list {
+				grid-column: people;
+				justify-self: end;
+			}
+
+			> .dueDate,
 			> .popup {
-				order: 6;
+				grid-column: due;
 			}
 
-			// Keep the columns when a row has no assignee or no due date.
-			&:not(:has(> .assignees-list)) > .dueDate {
-				margin-inline-start: calc(var(--calm-row-assignees) + var(--calm-row-gap));
-			}
-
-			&:not(:has(> .dueDate)) {
-				padding-inline-end: var(--calm-row-due);
+			> .dueDate {
+				overflow: hidden;
+				text-align: start;
+				text-overflow: ellipsis;
+				white-space: nowrap;
 			}
 		}
 
@@ -170,6 +243,69 @@ html.calm {
 		> .favorite {
 			flex: none;
 			margin-inline-start: .5rem;
+		}
+	}
+
+	html.calm[dir='rtl'] .single-task > .tasktext {
+		--calm-row-end: left;
+	}
+}
+
+// Narrow desktops (1024–1279 px): the same columns would squeeze the title, so the
+// row keeps project, title, people and due date on its first line and moves
+// labels, state, icons and checklist to a second line in fixed places.
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+	html.calm .single-task > .tasktext {
+		&,
+		&.show-project {
+			grid-template-columns:
+				[title] minmax(0, 1fr)
+				[people] 2rem
+				[due icons] 9.5rem;
+			row-gap: .25rem;
+		}
+
+		&.show-project {
+			grid-template-columns:
+				[project] minmax(0, 5.5rem)
+				[title] minmax(0, 1fr)
+				[people] 2rem
+				[due icons] 9.5rem;
+		}
+
+		> .labels {
+			grid-row: 2;
+			grid-column: title;
+			justify-self: start;
+			max-inline-size: 65%;
+			mask-image: none;
+		}
+
+		> .task-status,
+		> .approval-marker {
+			grid-row: 2;
+			grid-column: title;
+			justify-self: end;
+			max-inline-size: 33%;
+		}
+
+		&:has(> .approval-marker) > .task-status {
+			max-inline-size: 33%;
+			margin-inline-end: 2.75rem !important;
+		}
+
+		> span:not(:first-child, [class]) {
+			grid-row: 2;
+			grid-column: icons;
+			justify-self: start;
+			inline-size: var(--calm-row-icons);
+		}
+
+		> .checklist-summary {
+			grid-row: 2;
+			grid-column: icons;
+			justify-self: start;
+			margin-inline-start: calc(var(--calm-row-icons) + .25rem) !important;
 		}
 	}
 }
