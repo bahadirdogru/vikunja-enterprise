@@ -1,7 +1,7 @@
 import {shallowMount, flushPromises} from '@vue/test-utils'
 import {describe, expect, it, vi, beforeEach} from 'vitest'
 import {createPinia} from 'pinia'
-import draggable from 'zhyswan-vuedraggable'
+import {draggableFor} from '@/components/base/Draggable'
 import {QueryClient, VueQueryPlugin} from '@tanstack/vue-query'
 
 const sdk = vi.hoisted(() => ({
@@ -47,6 +47,7 @@ vi.mock('@/client/queries/savedFilters', () => ({
 }))
 vi.mock('@vueuse/router', () => ({useRouteQuery: () => ({value: undefined})}))
 vi.mock('vue-router', () => ({
+	useRoute: () => ({fullPath: '/', query: {}}),
 	useRouter: () => ({push: vi.fn(), currentRoute: {value: {fullPath: '/', params: {}}}}),
 }))
 vi.mock('vue-i18n', async importOriginal => ({
@@ -121,7 +122,7 @@ function cachedBoard() {
 
 // What sortable does when a card is dropped on another column: both lists change, then the drag ends.
 async function dropOnto(wrapper: Awaited<ReturnType<typeof mountBoard>>, taskId: number, from: number, to: number) {
-	const lists = wrapper.findAllComponents(draggable).slice(1)
+	const lists = wrapper.findAllComponents(draggableFor<unknown>()).slice(1)
 	const item = document.createElement('li')
 	item.dataset.taskId = String(taskId)
 	const source = document.createElement('ul')
