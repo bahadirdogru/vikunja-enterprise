@@ -690,13 +690,26 @@
 			"accessCleanup": {
 				"others": {
 					"assignments": "görev atamaları",
-					"subscriptions": "görev ve proje abonelikleri"
+					"subscriptions": "görev ve proje abonelikleri",
+					"deleteWebhooks": "Sahibi oldukları webhook'ları sil",
+					"keptWebhooksHelp": "Tutulan webhook'lar sana geçer ve aynı adrese göndermeye devam eder. Projeyi düzenleyemiyorsan, düzenleyebilen biri açana kadar kapalı kalırlar.",
+					"revokeLinkShares": "Oluşturdukları paylaşım bağlantılarını iptal et"
 				},
 				"self": {
 					"assignments": "görev atamaların",
 					"subscriptions": "görev ve proje aboneliklerin",
-					"webhooks": "oluşturduğun webhook'lar"
+					"webhooks": "oluşturduğun webhook'lar",
+					"revokeLinkShares": "Oluşturduğun paylaşım bağlantılarını iptal et",
+					"intro": "Erişimini kaybettiğin projelerde şunları da kaybedersin:"
 				}
+			},
+			"accessLossConfirm": {
+				"cleanupText": "Taşımayla erişimleri biter; şunları da kaybederler:",
+				"header": "Bazı kullanıcılar erişimini kaybedecek",
+				"text": "Bu taşımadan sonra bazı kullanıcılar bu projeyi veya altındaki projeleri artık göremez. Orada {created} var.",
+				"webhooks": "{count} webhook | {count} webhook",
+				"linkShares": "{count} paylaşım bağlantısı | {count} paylaşım bağlantısı",
+				"webhooksAndLinkShares": "{webhooks} ve {linkShares}"
 			},
 			"permission": {
 				"title": "Yetki",
@@ -798,6 +811,8 @@
 			"delete": "Bu webhook'u sil",
 			"deleteText": "Bu webhook'u silmek istediğinden emin misin? Harici sistemlere artık bildirim gitmeyecektir.",
 			"deleteSuccess": "Webhook başarıyla silindi.",
+			"enable": "Webhook'u aç",
+			"disabledWarning": "Kapalı. Bu webhook'u açarsan sana geçer. Senin proje erişiminle aynı hedefe göndermeye devam eder.",
 			"create": "Webhook oluştur",
 			"secret": "Gizli Anahtar (Secret)",
 			"basicauthuser": "Basic Auth Kullanıcısı",
@@ -980,12 +995,16 @@
 		"migrationInProgress": "Şu anda devam eden bir içe aktarma işlemi var. Lütfen bitmesini bekle.",
 		"credentials": {
 			"description": "{name} sunucunun adresini ve Vikunja'nın nasıl giriş yapacağını belirt. Vikunja erişebildiğin tüm proje ve panoları aktarır; giriş bilgilerin yalnızca bu işlem için kullanılır ve kaydedilmez.",
+			"descriptionTokenOnly": "{name} sunucunun adresini ve bir API anahtarı gir. Vikunja erişimin olan tüm projeleri ve panoları içe aktarır; API anahtarı yalnız bu içe aktarma için kullanılır, saklanmaz.",
 			"url": "{name} Adresi",
 			"authMethod": "Giriş yöntemi",
 			"apiKey": "API anahtarı",
 			"apiKeyRequired": "Lütfen bir API anahtarı gir.",
 			"authPassword": "Kullanıcı adı ve şifre",
 			"start": "İçe aktarmayı başlat"
+		},
+		"kaneo": {
+			"apiKeyHelp": "API anahtarı oluşturmak için Kaneo'da Ayarlar → Hesap → Geliştirici bölümünü aç. Kaneo dakikada 100 isteğe izin verir; büyük bir çalışma alanının içe aktarılması birkaç saat sürebilir."
 		},
 		"planka": {
 			"apiKeyHelp": "Hesabın için bir Planka yöneticisi tarafından API anahtarı üretilmelidir. Tarayıcıdan kopyalanan oturum anahtarları çalışmaz.",
@@ -1087,6 +1106,7 @@
 		"custom": "Özel",
 		"id": "Kimlik (ID)",
 		"created": "Oluşturulma",
+		"owner": "Sahip",
 		"actions": "İşlemler",
 		"cannotBeUndone": "Bu işlem geri alınamaz!",
 		"avatarOfUser": "{user} kullanıcısının profil resmi",
@@ -1419,6 +1439,10 @@
 			"subscribeSuccessTask": "Bu göreve abone oldun",
 			"unsubscribeSuccessTask": "Bu görevin aboneliğinden çıktın"
 		},
+		"reference": {
+			"opensInNewTab": "(yeni sekmede açılır)",
+			"title": "Bağlı öğeler"
+		},
 		"attachment": {
 			"title": "Dosya Ekleri",
 			"createdBy": "{1} tarafından {0} yüklendi",
@@ -1588,6 +1612,31 @@
 			"dateTime": "Saat belirlemek için herhangi bir tarih biçimini \"{time}\" (veya {timePM}) ile birleştirebilirsin.",
 			"repeats": "Tekrarlanan görevler",
 			"repeatsDescription": "Görevin belirli aralıklarla tekrarlanması için görev metnine '{suffix}' eklemen yeterlidir. Sayı girmek zorunlu değildir, sadece türü de belirtebilirsin (örneklere bak)."
+		},
+		"bulkEdit": {
+			"apply": "Uygula",
+			"replaceAssigneesHint": "Seçili görevlere tam olarak bu kişiler atanır. Şu an atanmış olup burada olmayanlar çıkarılır.",
+			"success": "{count} görev güncellendi. | {count} görev güncellendi.",
+			"rowSelected": "Seçili",
+			"bucket": "Sütun",
+			"chooseAnotherProject": "Başka bir proje seç",
+			"defaultBucket": "{title} (varsayılan sütun)",
+			"confirmText": "Bu, geçerli filtre ve aramaya uyan her görevi değiştirir; bu sayfada görünmeyenler de dâhil.",
+			"markDone": "Tamamlandı yap",
+			"markUndone": "Tamamlanmadı yap",
+			"setPriority": "Öncelik belirle",
+			"replaceAssignees": "Atananları değiştir",
+			"labelsTitle": "{count} görevin etiketleri | {count} görevin etiketleri",
+			"searchLabels": "Etiket ara",
+			"labelCount": "{count} / {total}",
+			"labelAll": "Tümü ({total})",
+			"labelNone": "Hiçbiri",
+			"confirmTitle": "{count} görev güncellensin mi? | {count} görev güncellensin mi?",
+			"label": "Seçili görevleri düzenle",
+			"selected": "{count} görev seçili | {count} görev seçili",
+			"selectAll": "Bu sayfadakilerin hepsini seç",
+			"selectAllMatching": "{count} görevin hepsini seç | {count} görevin hepsini seç",
+			"selectedAll": "{count} görevin hepsi seçili | {count} görevin hepsi seçili"
 		}
 	},
 	"team": {
@@ -1613,12 +1662,14 @@
 				"header": "Ekibi sil",
 				"text1": "Bu ekibi ve tüm üyelerini silmek istediğinden emin misin?",
 				"text2": "Tüm ekip üyeleri bu ekiple paylaşılan projelere erişimini kaybedecektir. BU İŞLEM GERİ ALINAMAZ!",
+				"cleanupText": "Bu yüzden projelere erişimini kaybeden ekip üyeleri şunları da kaybeder:",
 				"success": "Ekip başarıyla silindi."
 			},
 			"deleteUser": {
 				"header": "Kullanıcıyı ekipten çıkar",
 				"text1": "Bu kullanıcıyı ekipten çıkarmak istediğinden emin misin?",
 				"text2": "Bu kullanıcının ekibe ait tüm projelere erişimi kesilecektir. BU İŞLEM GERİ ALINAMAZ!",
+				"cleanupText": "Bu kullanıcı, erişimini kaybettiği projelerde şunları da kaybeder:",
 				"success": "Kullanıcı ekipten başarıyla çıkarıldı."
 			},
 			"leave": {
@@ -1692,6 +1743,14 @@
 			"navigateDown": "Sonraki görevi seç",
 			"navigateUp": "Önceki görevi seç",
 			"open": "Seçili görevi aç"
+		},
+		"selection": {
+			"clear": "Seçimi temizle",
+			"range": "Buna kadarki tüm görevleri seç",
+			"toggleFocused": "Odaktaki görevi seç veya seçimi kaldır",
+			"toggleFocusedRow": "Odaktaki tablo satırını seç veya seçimi kaldır",
+			"title": "Görev seçme",
+			"toggle": "Görevi seç veya seçimi kaldır"
 		},
 		"gantt": {
 			"title": "Gantt Şeması",
@@ -1964,6 +2023,7 @@
 		"10004": "Sütun görev sınırına ulaştığı için bu görevi buraya ekleyemezsin.",
 		"10005": "Bir projede yalnızca bir tane 'Tamamlananlar' sütunu olabilir.",
 		"10007": "Bir proje görünümünde en fazla 100 sütun olabilir.",
+		"10008": "Bu sütun, elle yönetilen sütunları olan bir Kanban görünümünde değil.",
 		"11001": "Kayıtlı filtre bulunamadı.",
 		"11002": "Kayıtlı filtreler paylaşım bağlantılarında kullanılamaz.",
 		"12001": "Abonelik öğe türü geçersiz.",
@@ -1984,6 +2044,7 @@
 		"14018": "İçe aktarılan veri, yapılandırılmış en yüksek öğe sayısından fazla öğe içeriyor.",
 		"14019": "İçe aktarma durumu geçersiz veya süresi dolmuş. Lütfen içe aktarmayı yeniden başlat.",
 		"14020": "İçe aktarılan bir projede izin verilenden fazla görünüm var.",
+		"14021": "İçe aktarma, ayrılan kaynak sınırını aştı.",
 		"14041": "{column} sütunu birden fazla kez eşlenmiş. Her sütunu yalnızca tek bir özelliğe eşle.",
 		"14042": "CSV dosyasının {row}. satırında {max} etiketten fazla var.",
 		"14201": "Planka girdiğin bilgileri reddetti. Adresi, API anahtarını veya kullanıcı adı ile şifreni kontrol et.",
@@ -1991,6 +2052,11 @@
 		"14203": "Bir Planka adresi ve bununla birlikte API anahtarı ya da kullanıcı adı/şifre gereklidir.",
 		"14204": "Belirtilen adresteki Planka API'sine ulaşılamadı. Adresin doğruluğunu ve Vikunja'nın bu adrese erişebildiğini kontrol et.",
 		"14205": "Planka URL'si özel veya yerel bir ağ adresini gösteriyor; Vikunja bunu varsayılan olarak engeller. Bir yönetici outgoingrequests.allownonroutableips değerini true yaparak buna izin verebilir.",
+		"14301": "Kaneo API anahtarını reddetti.",
+		"14302": "Bir Kaneo sunucu adresi ve API anahtarı gir.",
+		"14303": "Bu adres bir Kaneo çalışma alanı listesi döndürmedi.",
+		"14304": "Kaneo sunucusu, Vikunja'nın giden istek ayarlarının engellediği özel veya yerel bir adrese çıkıyor.",
+		"14305": "Vikunja, Kaneo sunucusuna ulaşamadı.",
 		"15002": "Kimlik sağlayıcıdaki bu hesap zaten başka bir Vikunja hesabına bağlı.",
 		"15003": "Bu sağlayıcıdan bir hesabı zaten bağladın. Önce onun bağlantısını kaldır.",
 		"15004": "Bu bağlı hesap mevcut değil.",
@@ -2012,6 +2078,7 @@
 		"3014": "Bu proje görünümü yok.",
 		"3015": "Bu projenin arka planı yok.",
 		"3021": "Üst proje artık yok.",
+		"3022": "Bazı kullanıcılar, sahibi oldukları webhook'ları veya oluşturdukları paylaşım bağlantılarını içeren projelere erişimini kaybedecek (webhook: {webhooks}, paylaşım bağlantısı: {link_shares}).",
 		"4024": "Filtre ifadesi geçersiz.",
 		"4025": "Tepki türü geçersiz.",
 		"4026": "Konuma göre sıralarken bir proje görünümü belirtmelisin.",
@@ -2027,6 +2094,9 @@
 		"4038": "Bu ekin ön izlemesi yok.",
 		"4039": "Ön izleme boyutu sm, md, lg veya xl olmalı.",
 		"4042": "Bu görev çöp kutusunda değil.",
+		"4043": "Tek bir toplu güncellemede çok fazla görev seçildi.",
+		"4044": "Bu görev bağlantısı yok.",
+		"4045": "Toplu düzenleme için ya görev numaralarını ya da bir seçiciyi gönder, ikisini birden değil.",
 		"6010": "Harici bir ekipten kullanıcı çıkarılamaz.",
 		"10006": "Bu görev, bu proje görünümünün bir sütununda zaten var.",
 		"14003": "Verilen dosya geçerli bir CSV dosyası değil.",
