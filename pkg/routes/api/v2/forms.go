@@ -189,7 +189,7 @@ func formsRead(ctx context.Context, in *struct {
 		return nil, translateDomainError(err)
 	}
 	body := &formReadBody{Form: *form, MaxPermission: models.Permission(maxPermission)}
-	return conditionalReadResponse(&in.Params, body, form.Updated, maxPermission)
+	return conditionalReadResponse(&in.Params, body, form.Updated)
 }
 
 func formsCreate(ctx context.Context, in *struct {

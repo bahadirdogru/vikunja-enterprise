@@ -122,7 +122,7 @@ func TestWorkflowFilter_Parsing(t *testing.T) {
 	t.Run("errors are 400 through a collection", func(t *testing.T) {
 		_, err := cfTaskIDsFor(cfUser1, 11, TaskCollection{Filter: "status = abc"})
 		require.Error(t, err)
-		assert.True(t, isErrInvalidFilter(err) || IsErrInvalidTaskFilterValue(err))
+		assert.True(t, IsErrInvalidFilter(err) || IsErrInvalidTaskFilterValue(err))
 		he, ok := err.(web.HTTPErrorProcessor)
 		require.True(t, ok)
 		assert.Equal(t, 400, he.HTTPError().HTTPCode)

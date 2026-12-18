@@ -282,6 +282,10 @@
 								<tr
 									v-for="t in tasks"
 									:key="t.id"
+									:aria-selected="canWrite ? selection.isSelected(t.id) : undefined"
+									:tabindex="canWrite ? 0 : undefined"
+									v-bind="selection.rowListeners(t.id)"
+									@keydown="toggleFocusedRow(t.id, $event)"
 								>
 									<td v-if="activeColumns.index">
 										<RouterLink :to="taskDetailRoutes[t.id]">
@@ -401,6 +405,12 @@
 						:current-page="currentPage"
 					/>
 				</Card>
+
+				<BulkEditBar
+					v-if="selection.hasSelection.value"
+					:selection="selection"
+					:project-id="projectId"
+				/>
 			</div>
 		</template>
 	</ProjectWrapper>
@@ -431,6 +441,7 @@ import WorkflowStatusBadge from '@/components/workflow/WorkflowStatusBadge.vue'
 import {useProjectWorkflow} from '@/composables/useProjectWorkflow'
 import {statusBadgeOf} from '@/helpers/workflow'
 import ApprovalMarker from '@/components/approvals/ApprovalMarker.vue'
+import BulkEditBar from '@/components/tasks/partials/BulkEditBar.vue'
 
 import type {SortBy} from '@/composables/useTaskList'
 import {useTaskList} from '@/composables/useTaskList'
@@ -456,6 +467,9 @@ import {
 	withStatusExpand,
 	withApprovalsExpand,
 } from '@/helpers/customFieldDisplay'
+import {useTaskSelection} from '@/composables/useTaskSelection'
+import {useMatchingTasks} from '@/composables/useTasks'
+import {eventToShortcutString} from '@/helpers/shortcut'
 
 const props = defineProps<{
 	isLoadingProject: boolean,
@@ -535,6 +549,7 @@ const taskList = useTaskList(
 const {
 	params,
 	totalPages,
+	selector,
 	currentPage,
 	sortByParam,
 } = taskList
@@ -570,6 +585,16 @@ function setActiveColumnsSortParam() {
 		}, {})
 }
 
+const matching = useMatchingTasks(selector, () => canWrite.value && totalPages.value > 1)
+const selection = useTaskSelection(computed(() => canWrite.value ? tasks.value : []), matching)
+
+function toggleFocusedRow(id: number, e: KeyboardEvent) {
+	if (e.target === e.currentTarget && ['KeyX', ' '].includes(eventToShortcutString(e))) {
+		e.preventDefault()
+		selection.toggle(id)
+	}
+}
+
 // TODO: re-enable opening task detail in modal
 // const router = useRouter()
 const taskDetailRoutes = computed(() => Object.fromEntries(
@@ -589,6 +614,27 @@ const taskDetailRoutes = computed(() => Object.fromEntries(
 	background: transparent;
 	overflow-x: auto;
 	overflow-y: hidden;
+
+	tr[aria-selected="true"],
+	&.is-hoverable tbody tr[aria-selected="true"]:hover {
+		background-color: hsla(var(--primary-hsl), .15);
+	}
+
+	tr[aria-selected="true"] > td:first-child {
+		// Not a box-shadow: Firefox paints a seam next to the cell with one.
+		background: linear-gradient(var(--primary), var(--primary)) no-repeat left / 3px 100%;
+
+		[dir="rtl"] & {
+			background-position: right;
+		}
+	}
+
+	// box-shadow, the global focus ring, does not paint on rows of a collapsed table.
+	tbody tr[tabindex]:focus-visible {
+		box-shadow: none;
+		outline: 2px solid hsla(var(--primary-hsl), .5);
+		outline-offset: -2px;
+	}
 
 	th {
 		white-space: nowrap;

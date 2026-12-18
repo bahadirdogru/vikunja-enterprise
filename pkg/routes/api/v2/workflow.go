@@ -104,13 +104,13 @@ func workflowRead(ctx context.Context, in *struct {
 		return nil, err
 	}
 	wf := &models.Workflow{ProjectID: in.ProjectID}
-	maxPermission, err := handler.DoReadOne(ctx, wf, a)
+	_, err = handler.DoReadOne(ctx, wf, a)
 	if err != nil {
 		return nil, translateDomainError(err)
 	}
 	// The body is the model itself: embedding it in a wrapper to add max_permission breaks Huma's $schema link,
 	// because the model does not implement every method of its embedded CRUD interfaces.
-	return conditionalReadResponse(&in.Params, wf, wf.Updated, maxPermission)
+	return conditionalReadResponse(&in.Params, wf, wf.Updated)
 }
 
 func workflowReplace(ctx context.Context, in *struct {
