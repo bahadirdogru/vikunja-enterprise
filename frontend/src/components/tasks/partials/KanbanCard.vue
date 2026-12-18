@@ -13,8 +13,8 @@
 		:data-is-overdue="isOverdue || undefined"
 		:data-due-today="isDueToday(task.due_date, task.done, now) || undefined"
 		@click.exact="openTaskDetail()"
-		@click.ctrl="() => toggleTaskDone(task)"
-		@click.meta="() => toggleTaskDone(task)"
+		@click.ctrl.prevent="toggleTaskDone()"
+		@click.meta.prevent="toggleTaskDone()"
 	>
 		<img
 			v-if="coverImageBlobUrl"
@@ -62,8 +62,6 @@
 					class="kanban-card__title-link"
 					draggable="false"
 					@click.exact.prevent.stop="openTaskDetail()"
-					@click.ctrl.stop
-					@click.meta.stop
 				>
 					{{ task.title }}
 				</RouterLink>
@@ -133,7 +131,7 @@
 					<Icon icon="align-left" />
 				</span>
 				<span
-					v-if="task.repeat_after > 0"
+					v-if="isRecurringTask(task)"
 					class="icon"
 				>
 					<Icon icon="history" />
@@ -186,7 +184,7 @@ import WorkflowStatusBadge from '@/components/workflow/WorkflowStatusBadge.vue'
 import {statusBadgeOf} from '@/helpers/workflow'
 import ApprovalMarker from '@/components/approvals/ApprovalMarker.vue'
 
-import {getHexColor, getTaskIdentifier} from '@/helpers/task'
+import {getHexColor, getTaskIdentifier, isRecurringTask} from '@/helpers/task'
 import {getDisplayName} from '@/helpers/user'
 import type {Task as ITask} from '@/client/generated'
 import type {TaskResponse} from '@/client/queries/tasks'
@@ -198,13 +196,12 @@ import {ApiError} from '@/client/problem'
 
 import {formatDateLong, formatDateSince, formatDisplayDate, formatISO} from '@/helpers/time/formatDate'
 import {colorIsDark} from '@/helpers/color/colorIsDark'
-import {useUpdateTaskMutation} from '@/client/queries/taskMutations'
+import {notifyTaskCompletion} from '@/components/tasks/notifyTaskCompletion'
+import {useTaskCompletion} from '@/composables/useTaskCompletion'
 import AssigneeList from '@/components/tasks/partials/AssigneeList.vue'
-import {playPopSound} from '@/helpers/playPop'
 import {isEditorContentEmpty} from '@/helpers/editorContentEmpty'
 import {useProjects} from '@/composables/useProjects'
 import {useDelayedLoading} from '@/composables/useDelayedLoading'
-import {TASK_REPEAT_MODES} from '@/types/IRepeatMode'
 import {useAuthStore} from '@/stores/auth'
 import {isDueToday} from '@/helpers/calm/dueState'
 
@@ -227,9 +224,7 @@ const emit = defineEmits<{
 const router = useRouter()
 const {t} = useI18n({useScope: 'global'})
 const authStore = useAuthStore()
-const updateTask = useUpdateTaskMutation()
-
-const loadingInternal = ref(false)
+const {setDone, isPending: loadingInternal} = useTaskCompletion()
 const showLoading = useDelayedLoading(loadingInternal)
 
 const color = computed(() => getHexColor(props.task.hex_color))
@@ -275,28 +270,12 @@ const updatedTooltip = computed(() => {
 	return `${t('task.detail.updated', [formatDateLong(props.task.updated)])}\n${created}`
 })
 
-async function toggleTaskDone(task: TaskResponse) {
-	const isRecurringTask = task.repeat_after > 0 || task.repeat_mode === TASK_REPEAT_MODES.REPEAT_MODE_MONTH
-	const wasBeingMarkedDone = !task.done
-	
-	loadingInternal.value = true
-	try {
-		const updatedTask = await updateTask.mutateAsync({
-			...task,
-			done: !task.done,
-		})
-
-		if (updatedTask.done) {
-			playPopSound()
-		}
-		
-		// Emit event if this was a recurring task being marked as done
-		if (isRecurringTask && wasBeingMarkedDone && updatedTask.done) {
-			emit('taskCompletedRecurring', updatedTask)
-		}
-	} finally {
-		loadingInternal.value = false
-	}
+async function toggleTaskDone() {
+	const result = await setDone(props.task, !props.task.done)
+	if (!result) return
+	notifyTaskCompletion(result, updated => {
+		if (isRecurringTask(updated)) emit('taskCompletedRecurring', updated)
+	})
 }
 
 function openTaskDetail() {

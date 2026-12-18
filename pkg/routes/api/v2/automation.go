@@ -297,7 +297,7 @@ func automationsRead(ctx context.Context, in *struct {
 		return nil, translateDomainError(err)
 	}
 	body := &automationRuleReadBody{AutomationRule: *rule, MaxPermission: models.Permission(maxPermission)}
-	return conditionalReadResponse(&in.Params, body, rule.Updated, maxPermission)
+	return conditionalReadResponse(&in.Params, body, rule.Updated)
 }
 
 func automationsCreate(ctx context.Context, in *struct {

@@ -157,7 +157,7 @@ function isPageMachineTranslated(): boolean {
 }
 
 function isTranslatorDomError(e: unknown): boolean {
-	return e instanceof TypeError
+	return (e instanceof TypeError || (e instanceof DOMException && e.name === 'NotFoundError'))
 		&& DETACHED_NODE_ERROR_PATTERN.test(e.message)
 		&& isPageMachineTranslated()
 }
@@ -240,6 +240,16 @@ export function stripNavigationFragment<T>(span: T): T {
 	}
 	// Navigation timings retain the initial fragment after history.replaceState.
 	return {...span, description: span.description.split('#')[0]}
+}
+
+// Streamed spans (Sentry v11) keep the document URL on url.full instead of the description.
+export function stripSpanNavigationFragment<T extends {attributes?: Record<string, unknown>}>(span: T): T {
+	const op = span.attributes?.['sentry.op']
+	const url = span.attributes?.['url.full']
+	if (typeof op !== 'string' || !op.startsWith('browser.') || typeof url !== 'string') {
+		return span
+	}
+	return {...span, attributes: {...span.attributes, 'url.full': url.split('#')[0]}}
 }
 
 const SENSITIVE_PARAM_PATTERN = new RegExp(`((?:^|[?&#]|%3F|%26)(?:${SENSITIVE_QUERY_PARAMS.join('|')})(?:=|%3D))[^&#\\s"']*`, 'gi')

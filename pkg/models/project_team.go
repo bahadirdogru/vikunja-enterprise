@@ -45,6 +45,8 @@ type TeamProject struct {
 	// A timestamp when this relation was last updated. You cannot change this value.
 	Updated time.Time `xorm:"updated not null" json:"updated" readOnly:"true" doc:"A timestamp when this relation was last updated. You cannot change this value."`
 
+	AccessLossCleanup AccessLossCleanup `xorm:"-" json:"-"`
+
 	web.CRUDable    `xorm:"-" json:"-"`
 	web.Permissions `xorm:"-" json:"-"`
 }
@@ -148,7 +150,7 @@ func (tl *TeamProject) Create(s *xorm.Session, a web.Auth) (err error) {
 // @Failure 404 {object} web.HTTPError "Team or project does not exist."
 // @Failure 500 {object} models.Message "Internal error"
 // @Router /projects/{projectID}/teams/{teamID} [delete]
-func (tl *TeamProject) Delete(s *xorm.Session, _ web.Auth) (err error) {
+func (tl *TeamProject) Delete(s *xorm.Session, a web.Auth) (err error) {
 
 	// Check if the team exists
 	_, err = GetTeamByID(s, tl.TeamID)
@@ -179,7 +181,7 @@ func (tl *TeamProject) Delete(s *xorm.Session, _ web.Auth) (err error) {
 	if err != nil {
 		return err
 	}
-	err = cleanupAfterProjectAccessLossForUsers(s, memberIDs, []int64{tl.ProjectID})
+	err = cleanupAfterProjectAccessLossForUsers(s, a, memberIDs, []int64{tl.ProjectID}, tl.AccessLossCleanup)
 	if err != nil {
 		return err
 	}
@@ -222,7 +224,7 @@ func (tl *TeamProject) ReadAll(s *xorm.Session, a web.Auth, search string, page 
 
 	// Resolved before the query is built: the admin check may read the user through s, and a statement
 	// run on a session drops the table, joins and conditions set on it so far.
-	searchReadableTeamsOnly := search != "" && !isInstanceAdmin(s, a)
+	searchReadableTeamsOnly := search != "" && !IsInstanceAdmin(s, a)
 
 	// Get the teams
 	all := []*TeamWithPermission{}

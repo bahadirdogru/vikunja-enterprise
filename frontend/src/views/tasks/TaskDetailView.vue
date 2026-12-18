@@ -40,7 +40,7 @@
 			>
 				<BaseButton
 					v-if="!isModal"
-					class="back-button"
+					class="back-button d-print-none"
 					@click="goBack()"
 				>
 					<Icon icon="arrow-left" />
@@ -112,7 +112,7 @@
 					<!-- Attachments -->
 					<div
 						v-show="activeSections.attachments || hasAttachments"
-						class="content attachments"
+						class="content attachments d-print-none"
 					>
 						<Attachments
 							:ref="e => { setFieldRef('attachments', e); attachmentsRef = e as any }"
@@ -120,6 +120,8 @@
 							:task="task"
 						/>
 					</div>
+
+					<TaskReferences :task-id="task.id" />
 
 					<!-- Time Tracking -->
 					<div
@@ -531,7 +533,7 @@
 								:ref="e => setFieldRef('color', e)"
 								v-model="taskColor"
 								:resettable="false"
-								@update:modelValue="saveTask()"
+								@change="saveTask()"
 							/>
 							<ColorBubble
 								v-else
@@ -569,11 +571,12 @@ import {ref, reactive, computed, watch, nextTick, onBeforeUnmount, onMounted, us
 import {useRouter, useRoute, type RouteLocation, onBeforeRouteLeave} from 'vue-router'
 import {useI18n} from 'vue-i18n'
 import {unrefElement, useDebounceFn, useElementSize, useIntersectionObserver, useMutationObserver} from '@vueuse/core'
+import isEqual from 'fast-deep-equal'
 import {klona} from 'klona/lite'
 
 import {useTask} from '@/composables/useTask'
 import {getHexColor} from '@/helpers/task'
-import {createTaskDraft, mergeTask, parseRepeatAfter} from '@/helpers/task'
+import {createTaskDraft, mergeTask, parseRepeatAfter, shouldInitEndDateFromDueDate} from '@/helpers/task'
 
 import type {Task as ITask} from '@/client/generated'
 import type {ProjectResponse} from '@/client/queries/projects'
@@ -613,6 +616,7 @@ import {customFieldsQuery} from '@/client/queries/customFields'
 import {workflowQuery} from '@/client/queries/workflow'
 import {useQuery} from '@tanstack/vue-query'
 import TaskPropertyRow from '@/components/tasks/partials/TaskPropertyRow.vue'
+import TaskReferences from '@/components/tasks/partials/TaskReferences.vue'
 import TaskSubscription from '@/components/misc/Subscription.vue'
 import Dropdown from '@/components/misc/Dropdown.vue'
 import DropdownItem from '@/components/misc/DropdownItem.vue'
@@ -627,7 +631,6 @@ import {scrollIntoView} from '@/helpers/scrollIntoView'
 import {getScrollParent} from '@/helpers/getScrollParent'
 import {TASK_REPEAT_MODES} from '@/types/IRepeatMode'
 import {REMINDER_PERIOD_RELATIVE_TO_TYPES} from '@/types/IReminderPeriodRelativeTo'
-import {playPopSound} from '@/helpers/playPop'
 import {isTypingTarget, matchesKey, parseKey} from '@/helpers/shortcut'
 import {taskLoadErrorAction} from './taskDetailError'
 import TaskInTrashNotice from '@/components/tasks/partials/TaskInTrashNotice.vue'
@@ -646,11 +649,12 @@ import {useBaseStore} from '@/stores/base'
 import {useConfigStore} from '@/stores/config'
 
 import {useTitle} from '@/composables/useTitle'
+import {notifyTaskCompletion} from '@/components/tasks/notifyTaskCompletion'
+import {useTaskCompletion} from '@/composables/useTaskCompletion'
 import {useTaskDetailShortcuts} from '@/composables/useTaskDetailShortcuts'
 import {useDelayedLoading} from '@/composables/useDelayedLoading'
 
 import {error, success} from '@/message'
-import type {Action as MessageAction} from '@/message'
 import {useSetTaskSubscriptionMutation} from '@/client/queries/subscriptions'
 import {useRestoreTaskMutation} from '@/client/queries/trash'
 import {useFocusAfterRemoval} from '@/composables/useFocusAfterRemoval'
@@ -670,6 +674,7 @@ const {t} = useI18n({useScope: 'global'})
 
 const projectList = useProjects()
 const updateTask = useUpdateTaskMutation()
+const {setDone} = useTaskCompletion(updateTask)
 const deleteTaskMutation = useDeleteTaskMutation()
 const restoreTaskMutation = useRestoreTaskMutation()
 const favoriteTask = useFavoriteTaskMutation()
@@ -701,16 +706,17 @@ const taskQuery = useTask(
 const task = ref(createTaskDraft())
 
 // Only fields edited here stay local; the rest follows the cache.
-function followServerFields(loaded: ITask) {
+function followServerFields(loaded: ITask, previous: ITask) {
 	const {priority, percent_done, due_date, start_date, end_date, reminders, repeat_after, repeat_mode} = task.value
+	const draft = createTaskDraft(klona(loaded))
 	task.value = {
-		...createTaskDraft(klona(loaded)),
+		...draft,
 		priority,
 		percent_done,
-		due_date,
-		start_date,
-		end_date,
-		reminders,
+		due_date: due_date === previous.due_date ? loaded.due_date : due_date,
+		start_date: start_date === previous.start_date ? loaded.start_date : start_date,
+		end_date: end_date === previous.end_date ? loaded.end_date : end_date,
+		reminders: isEqual(reminders, previous.reminders) ? draft.reminders : reminders,
 		repeat_after,
 		repeat_mode,
 	}
@@ -1032,7 +1038,7 @@ watch(taskQuery.task, async (loaded, previous) => {
 		seedTask(loaded)
 		resetSections()
 	} else {
-		followServerFields(loaded)
+		followServerFields(loaded, previous)
 		revealSectionsWithData()
 	}
 	if (loaded.is_unread) markTaskRead.mutateAsync(loaded.id).catch(() => {})
@@ -1141,10 +1147,7 @@ function openAttachments() {
 	})
 }
 
-async function saveTask(
-	currentTask: ITask | null = null,
-	undoCallback?: () => void,
-) {
+async function saveTask(currentTask: ITask | null = null) {
 	if (currentTask === null) {
 		currentTask = klona(task.value)
 	}
@@ -1155,27 +1158,16 @@ async function saveTask(
 
 	currentTask.hex_color = taskColor.value
 
-	// If no end date is being set, but a start date and due date,
-	// use the due date as the end date
-	if (
-		!parseDateOrNull(currentTask.end_date) &&
-		Boolean(parseDateOrNull(currentTask.start_date)) &&
-		Boolean(parseDateOrNull(currentTask.due_date))
-	) {
+	const saved = taskQuery.task.value
+	if (saved && shouldInitEndDateFromDueDate(currentTask, saved)) {
 		currentTask.end_date = currentTask.due_date
 	}
 
-	seedTask(mergeTask(task.value, await updateTask.mutateAsync({...currentTask, id: currentTask.id!})))
+	// Heading and Description save these themselves; resending them would revert an in-flight edit.
+	const {title, description, ...body} = currentTask
+	seedTask(mergeTask(task.value, await updateTask.mutateAsync({...body, id: currentTask.id!})))
 	revealSectionsWithData()
-
-	let actions: MessageAction[] = []
-	if (undoCallback) {
-		actions = [{
-			title: t('task.undo'),
-			callback: undoCallback,
-		}]
-	}
-	success({message: t('task.detail.updateSuccess')}, actions)
+	success({message: t('task.detail.updateSuccess')})
 }
 
 useTaskDetailShortcuts({
@@ -1218,46 +1210,21 @@ async function deleteTask() {
 
 async function toggleTaskDone() {
 	// A project with a workflow moves the task through its done or initial status instead.
-	if (await workflowStatus.value?.toggleDone() != null) {
-		return
+	const viaWorkflow = await workflowStatus.value?.toggleDone()
+	if (viaWorkflow != null) {
+		return viaWorkflow
 	}
-	const newTask = {
-		...task.value,
-		done: !task.value.done,
-	}
-
-	if (newTask.done) {
-		playPopSound()
-	}
-
-	await saveTask(
-		newTask,
-		toggleTaskDone,
-	)
+	const saved = taskQuery.task.value
+	if (!saved || !canWrite.value || updateTask.isPending.value) return
+	const result = await setDone(saved, !saved.done)
+	if (result) notifyTaskCompletion(result)
+	return result
 }
 
 async function markDoneAndGoBack() {
-	if (!canWrite.value || task.value.done) {
-		return
-	}
-
-	const viaWorkflow = await workflowStatus.value?.toggleDone()
-	if (viaWorkflow === false) {
-		return
-	}
-	if (viaWorkflow === true) {
+	if (!task.value.done && await toggleTaskDone()) {
 		goBack()
-		return
 	}
-
-	// Keydown handlers bypass Vue's errorHandler, so surface save errors here.
-	try {
-		await toggleTaskDone()
-	} catch (e) {
-		error(e)
-		return
-	}
-	goBack()
 }
 
 function goBack() {

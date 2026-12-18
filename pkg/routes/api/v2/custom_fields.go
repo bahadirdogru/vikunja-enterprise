@@ -156,7 +156,7 @@ func customFieldsRead(ctx context.Context, in *struct {
 		return nil, translateDomainError(err)
 	}
 	body := &customFieldReadBody{CustomField: *field, MaxPermission: models.Permission(maxPermission)}
-	return conditionalReadResponse(&in.Params, body, field.Updated, maxPermission)
+	return conditionalReadResponse(&in.Params, body, field.Updated)
 }
 
 func customFieldsCreate(ctx context.Context, in *struct {

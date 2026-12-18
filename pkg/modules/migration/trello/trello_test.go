@@ -56,7 +56,7 @@ func getTestBoard(t *testing.T) ([]*trello.Board, time.Time) {
 					Cards: []*trello.Card{
 						{
 							Name: "Test Card 1",
-							Desc: "Card Description **bold**",
+							Desc: "Card Description **bold**\n\nSee https://example.org/docs",
 							Pos:  123,
 							Due:  &time1,
 							Labels: []*trello.Label{
@@ -332,7 +332,7 @@ func TestConvertTrelloToVikunja(t *testing.T) {
 					{
 						Task: models.Task{
 							Title: "Test Card 1",
-							Description: "<p>Card Description <strong>bold</strong></p>\n" +
+							Description: "<p>Card Description <strong>bold</strong></p>\n<p>See <a href=\"https://example.org/docs\">https://example.org/docs</a></p>" +
 								"<p><a href=\"https://vikunja.io/?a=1&amp;b=&#34;x&#34;\">Website &lt;docs&gt; &amp; more</a></p>\n",
 							BucketID: 1,
 							DueDate:  time1,
@@ -625,4 +625,54 @@ func TestDownloadAttachmentDropsTokenOnRedirect(t *testing.T) {
 	assert.Equal(t, "file", string(readSpooledAttachment(t, spool, attachment)))
 	assert.Contains(t, originAuth, "secret-token")
 	assert.Empty(t, redirectedAuth, "the oauth token must not follow a redirect")
+}
+
+func TestTrelloRetriesIncompleteCardPage(t *testing.T) {
+	var pages []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		assert.Equal(t, "token", r.URL.Query().Get("token"))
+		assert.Equal(t, "key", r.URL.Query().Get("key"))
+		switch r.URL.Path {
+		case "/boards/b/lists":
+			_, _ = io.WriteString(w, `[{"id":"l"}]`)
+		case "/boards/b/cards":
+			pages = append(pages, r.URL.Query().Get("before"))
+			switch len(pages) {
+			case 1:
+				_, _ = io.WriteString(w, `[{"id":"2","idList":"l"}]`)
+			case 2:
+				_, _ = io.WriteString(w, `[{"id":"1"`)
+			case 3:
+				_, _ = io.WriteString(w, `[{"id":"1","idList":"l","badges":{"attachments":1}}]`)
+			default:
+				_, _ = io.WriteString(w, "[]")
+			}
+		case "/cards/1/attachments":
+			_, _ = io.WriteString(w, `[{"id":"a"}]`)
+		default:
+			t.Errorf("unexpected path %s", r.URL.Path)
+		}
+	}))
+	t.Cleanup(srv.Close)
+	client := trello.NewClient("key", "token")
+	client.BaseURL = srv.URL
+	client.Client = srv.Client()
+	board := &trello.Board{ID: "b"}
+	require.NoError(t, fillCardData(client, board))
+	require.Equal(t, []string{"", "2", "2", "1"}, pages)
+	require.Len(t, board.Lists, 1)
+	require.Len(t, board.Lists[0].Cards, 2)
+	require.Len(t, board.Lists[0].Cards[1].Attachments, 1)
+}
+
+func TestTrelloRejectsStalledCardPage(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = io.WriteString(w, `[{"id":"one"}]`)
+	}))
+	t.Cleanup(srv.Close)
+	client := trello.NewClient("key", "token")
+	client.BaseURL = srv.URL
+	client.Client = srv.Client()
+	_, err := getBoardCards(client, "b")
+	require.ErrorIs(t, err, errCardPagination)
 }

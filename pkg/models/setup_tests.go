@@ -68,6 +68,7 @@ func SetupTests() {
 		"task_assignees",
 		"task_attachments",
 		"task_comments",
+		"task_references",
 		"task_relations",
 		"task_reminders",
 		"tasks",

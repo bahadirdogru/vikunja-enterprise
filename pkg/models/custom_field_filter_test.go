@@ -419,7 +419,7 @@ func TestCustomFieldFilter_SavedFilter(t *testing.T) {
 
 	_, _, err = parseFilterCond(s, cfUser2, valid.Filters.Filter, "", false)
 	require.Error(t, err)
-	assert.True(t, isErrInvalidFilter(err))
+	assert.True(t, IsErrInvalidFilter(err))
 }
 
 func TestCustomFieldValues_RemovedOnTaskMove(t *testing.T) {

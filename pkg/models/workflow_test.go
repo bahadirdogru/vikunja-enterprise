@@ -1148,7 +1148,7 @@ func TestWorkflow_DoneSync(t *testing.T) {
 		wf := enable(t)
 		s := db.NewSession()
 		defer s.Close()
-		_, err := updateTasks(s, cfUser1, &Task{Done: true}, []int64{1, 3}, []string{"done"})
+		_, err := updateTasks(s, cfUser1, &Task{Done: true}, []int64{1, 3}, []string{"done"}, nil, false)
 		require.NoError(t, err)
 		require.NoError(t, s.Commit())
 		for _, id := range []int64{1, 3} {
@@ -1162,7 +1162,7 @@ func TestWorkflow_DoneSync(t *testing.T) {
 		insertRow(t, &TaskAssginee{TaskID: 1, UserID: 1})
 		s := db.NewSession()
 		defer s.Close()
-		_, err := updateTasks(s, cfUser1, &Task{Done: true}, []int64{1, 3}, []string{"done"})
+		_, err := updateTasks(s, cfUser1, &Task{Done: true}, []int64{1, 3}, []string{"done"}, nil, false)
 		require.Error(t, err)
 		assert.True(t, IsErrWorkflowRequirementsNotMet(err))
 		_ = s.Rollback()

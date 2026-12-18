@@ -131,7 +131,7 @@ func dashboardsRead(ctx context.Context, in *struct {
 		return nil, translateDomainError(err)
 	}
 	body := &dashboardReadBody{Dashboard: *dashboard, MaxPermission: models.Permission(maxPermission)}
-	return conditionalReadResponse(&in.Params, body, dashboard.Updated, maxPermission)
+	return conditionalReadResponse(&in.Params, body, dashboard.Updated)
 }
 
 func dashboardsCreate(ctx context.Context, in *struct {

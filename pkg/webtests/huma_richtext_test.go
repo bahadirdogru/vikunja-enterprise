@@ -85,9 +85,7 @@ func TestHumaRichText_FormatDocumented(t *testing.T) {
 	assert.True(t, hasParam("/labels", "post", "format", "query"), "labels create must document ?format")
 	assert.True(t, hasParam("/tasks/{task}", "put", "format", "query"), "tasks update must document ?format")
 
-	// PATCH must NOT advertise ?format — AutoPatch strips the query at runtime, so
-	// it would be a trap (markdown stored as HTML). Stripped by stripPatchFormatQuery.
-	assert.False(t, hasParam("/labels/{id}", "patch", "format", "query"), "PATCH must not advertise ?format")
+	assert.True(t, hasParam("/labels/{id}", "patch", "format", "query"), "labels patch must document ?format")
 
 	// The X-Vikunja-Format header is documented centrally, not as a per-op param.
 	assert.False(t, hasParam("/labels/{id}", "get", "X-Vikunja-Format", "header"))
@@ -285,6 +283,36 @@ func TestHumaRichText_Write(t *testing.T) {
 	})
 
 	t.Run("mention is rebuilt on markdown write", func(t *testing.T) {
+		rec := humaRequest(t, e, http.MethodPost, "/api/v2/projects/1/tasks?format=markdown",
+			`{"title":"w3","description":"ping @user1 and @user2"}`, token, "")
+		require.Equal(t, http.StatusCreated, rec.Code, "body: %s", rec.Body.String())
+		var task struct {
+			ID int64 `json:"id"`
+		}
+		require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &task))
+
+		rec = humaRequest(t, e, http.MethodGet, fmt.Sprintf("/api/v2/tasks/%d", task.ID), "", token, "")
+		require.Equal(t, http.StatusOK, rec.Code, "body: %s", rec.Body.String())
+		var got struct {
+			Description string `json:"description"`
+		}
+		require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &got))
+		assert.Equal(t, `<p>ping <mention-user data-id="user1" data-label="user1">@user1</mention-user> and @user2</p>`, got.Description)
+	})
+
+	t.Run("comment mention is rebuilt only for the task's project users", func(t *testing.T) {
+		rec := humaRequest(t, e, http.MethodPost, "/api/v2/tasks/1/comments?format=markdown",
+			`{"comment":"ping @user1 and @user2"}`, token, "")
+		require.Equal(t, http.StatusCreated, rec.Code, "body: %s", rec.Body.String())
+		id, _ := decodeField(t, rec.Body.Bytes(), "comment")
+
+		rec = humaRequest(t, e, http.MethodGet, fmt.Sprintf("/api/v2/tasks/1/comments/%d", id), "", token, "")
+		require.Equal(t, http.StatusOK, rec.Code, "body: %s", rec.Body.String())
+		_, comment := decodeField(t, rec.Body.Bytes(), "comment")
+		assert.Equal(t, `<p>ping <mention-user data-id="user1" data-label="user1">@user1</mention-user> and @user2</p>`, comment)
+	})
+
+	t.Run("mention is not rebuilt where no project scopes it", func(t *testing.T) {
 		rec := humaRequest(t, e, http.MethodPost, "/api/v2/labels?format=markdown",
 			`{"title":"w3","description":"ping @user1","hex_color":"112233"}`, token, "")
 		require.Equal(t, http.StatusCreated, rec.Code, "body: %s", rec.Body.String())
@@ -293,7 +321,7 @@ func TestHumaRichText_Write(t *testing.T) {
 		rec = humaRequest(t, e, http.MethodGet, fmt.Sprintf("/api/v2/labels/%d", id), "", token, "")
 		require.Equal(t, http.StatusOK, rec.Code, "body: %s", rec.Body.String())
 		_, desc := decodeLabel(t, rec.Body.Bytes())
-		assert.Contains(t, desc, `<mention-user data-id="user1"`)
+		assert.Equal(t, "<p>ping @user1</p>", desc)
 	})
 
 	t.Run("markdown round trip is stable", func(t *testing.T) {
@@ -315,6 +343,24 @@ func TestHumaRichText_Write(t *testing.T) {
 		require.Equal(t, http.StatusOK, rec.Code, "body: %s", rec.Body.String())
 		_, md2 := decodeLabel(t, rec.Body.Bytes())
 		assert.Equal(t, md1, md2, "markdown projection must be stable across a round trip")
+	})
+
+	t.Run("patch honours markdown via query", func(t *testing.T) {
+		rec := humaRequest(t, e, http.MethodPost, "/api/v2/projects/1/tasks",
+			`{"title":"w6","description":"<p>old</p>"}`, token, "")
+		require.Equal(t, http.StatusCreated, rec.Code, "body: %s", rec.Body.String())
+		id, _ := decodeField(t, rec.Body.Bytes(), "title")
+
+		rec = humaRequest(t, e, http.MethodPatch, fmt.Sprintf("/api/v2/tasks/%d?format=markdown", id),
+			`{"description":"**bold** and <b>raw</b>"}`, token, "application/merge-patch+json")
+		require.Equal(t, http.StatusOK, rec.Code, "body: %s", rec.Body.String())
+		_, echoed := decodeField(t, rec.Body.Bytes(), "description")
+		assert.Equal(t, "**bold** and raw", echoed)
+
+		rec = humaRequest(t, e, http.MethodGet, fmt.Sprintf("/api/v2/tasks/%d", id), "", token, "")
+		require.Equal(t, http.StatusOK, rec.Code, "body: %s", rec.Body.String())
+		_, desc := decodeField(t, rec.Body.Bytes(), "description")
+		assert.Equal(t, "<p><strong>bold</strong> and <!-- raw HTML omitted -->raw<!-- raw HTML omitted --></p>", desc)
 	})
 
 	t.Run("patch honours markdown via header", func(t *testing.T) {

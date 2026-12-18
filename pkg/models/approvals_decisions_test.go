@@ -380,7 +380,7 @@ func TestApprovals_ApproversLosingAccess(t *testing.T) {
 		require.NoError(t, err)
 		_, err = s.Where("project_id = ?", apProject).And("team_id = ?", 1).Delete(&TeamProject{})
 		require.NoError(t, err)
-		require.NoError(t, cleanupAfterProjectAccessLoss(s, 2, []int64{apProject}))
+		require.NoError(t, cleanupAfterProjectAccessLoss(s, &user.User{ID: 1}, 2, []int64{apProject}, AccessLossCleanup{}))
 		require.NoError(t, s.Commit())
 		s.Close()
 
@@ -397,7 +397,7 @@ func TestApprovals_ApproversLosingAccess(t *testing.T) {
 		require.NoError(t, err)
 		_, err = s.Where("project_id = ?", apProject).And("team_id = ?", 1).Delete(&TeamProject{})
 		require.NoError(t, err)
-		require.NoError(t, cleanupAfterProjectAccessLoss(s, 2, []int64{apProject}))
+		require.NoError(t, cleanupAfterProjectAccessLoss(s, &user.User{ID: 1}, 2, []int64{apProject}, AccessLossCleanup{}))
 		require.NoError(t, s.Commit())
 		s.Close()
 
