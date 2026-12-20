@@ -272,3 +272,24 @@ func (t *Task) moveToStatusColumnAfterCreate(s *xorm.Session, a web.Auth, create
 func (t *Task) StatusColumnError() error {
 	return t.statusColumnErr
 }
+
+// syncWorkflowAfterBucketDoneChange runs the workflow checks for a drag into or out of the done bucket of a
+// manual view. updateTaskBucket calls it only when it changed the done flag, and it does not pass what the
+// client asked for: that follows from the old bucket. The invariant rests on the two upstream branches that set
+// doneChanged in updateTaskBucket:
+//   - into the done bucket: view.DoneBucketID == b.BucketID && !task.Done. Moves into the same bucket return
+//     earlier, so the old bucket is not the done bucket, and the task was open.
+//   - out of the done bucket: oldTaskBucket.BucketID == view.DoneBucketID && task.Done, so the task was done.
+//
+// Only one of them can fire, also when a repeating task is routed back to another bucket (oldTaskBucket is not
+// rewritten), so the client wants done exactly when the old bucket is not the done bucket. When a merge adds
+// another way for updateTaskBucket to change the done flag, re-check this.
+//
+// Task updates and creates set skipWorkflowSync and run the checks themselves once the task is written.
+func syncWorkflowAfterBucketDoneChange(s *xorm.Session, a web.Auth, b *TaskBucket, task *Task, view *ProjectView, old *TaskBucket) error {
+	if b.skipWorkflowSync {
+		return nil
+	}
+	wantsDone := old.BucketID != view.DoneBucketID
+	return syncWorkflowAfterTaskUpdate(s, a, task, task.ProjectID, !wantsDone, wantsDone)
+}

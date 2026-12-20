@@ -104,7 +104,7 @@ func (b *TaskBucket) upsert(s *xorm.Session) (err error) {
 
 // updateTaskBucket is internally used to actually do the update.
 //
-//nolint:gocyclo
+//nolint:gocyclo // upstream is at the threshold; the workflow hook adds one branch
 func updateTaskBucket(s *xorm.Session, a web.Auth, b *TaskBucket) (err error) {
 	oldTaskBucket := &TaskBucket{}
 	_, err = s.
@@ -158,11 +158,9 @@ func updateTaskBucket(s *xorm.Session, a web.Auth, b *TaskBucket) (err error) {
 	// mark task done if moved into or out of the done bucket
 	// Only change the done state if the task's done value actually changes
 	var doneChanged bool
-	wfWasDone, wfWantsDone := task.Done, task.Done
 	if view.DoneBucketID != 0 {
 		if view.DoneBucketID == b.BucketID && !task.Done {
 			doneChanged = true
-			wfWantsDone = true
 			task.Done = true
 			if task.isRepeating() {
 				oldTask := *task
@@ -187,7 +185,6 @@ func updateTaskBucket(s *xorm.Session, a web.Auth, b *TaskBucket) (err error) {
 
 		if oldTaskBucket.BucketID == view.DoneBucketID && task.Done && b.BucketID != view.DoneBucketID {
 			doneChanged = true
-			wfWantsDone = false
 			task.Done = false
 		}
 	}
@@ -216,11 +213,8 @@ func updateTaskBucket(s *xorm.Session, a web.Auth, b *TaskBucket) (err error) {
 			return
 		}
 
-		if !b.skipWorkflowSync {
-			err = syncWorkflowAfterTaskUpdate(s, a, task, task.ProjectID, wfWasDone, wfWantsDone)
-			if err != nil {
-				return
-			}
+		if err = syncWorkflowAfterBucketDoneChange(s, a, b, task, view, oldTaskBucket); err != nil {
+			return
 		}
 
 		// Since the done state of the task was changed, we need to move the task into all done buckets everywhere
