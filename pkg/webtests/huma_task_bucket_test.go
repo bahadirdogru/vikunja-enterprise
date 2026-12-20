@@ -51,6 +51,16 @@ func TestTaskBucketV2(t *testing.T) {
 		}, false)
 	})
 
+	t.Run("an approval in the body of a manual move is not echoed", func(t *testing.T) {
+		e, err := setupTestEnv()
+		require.NoError(t, err)
+		token := humaTokenFor(t, &testuser1)
+
+		rec := humaRequest(t, e, http.MethodPut, fmt.Sprintf(path, 1), `{"task_id":3,"approval":{"id":999,"status":"pending"}}`, token, "")
+		require.Equal(t, http.StatusOK, rec.Code, "body: %s", rec.Body.String())
+		assert.NotContains(t, rec.Body.String(), `"approval"`)
+	})
+
 	t.Run("moving a task into the done bucket marks it done", func(t *testing.T) {
 		e, err := setupTestEnv()
 		require.NoError(t, err)

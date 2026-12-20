@@ -1488,6 +1488,30 @@ func TestWorkflow_KanbanDoneBucket(t *testing.T) {
 		assert.Len(t, taskHistoryOf(t, 20), 3)
 	})
 
+	t.Run("dragging a repeating task into the done bucket records done and re-opens it", func(t *testing.T) {
+		setup(t)
+		due := time.Now().Add(-time.Hour).Truncate(time.Second)
+		s := db.NewSession()
+		_, err := s.ID(20).Cols("repeat_after", "due_date").Update(&Task{RepeatAfter: 3600, DueDate: due})
+		require.NoError(t, err)
+		require.NoError(t, s.Commit())
+		s.Close()
+
+		s = db.NewSession()
+		defer s.Close()
+		tb := &TaskBucket{BucketID: 27, TaskID: 20, ProjectViewID: 44, ProjectID: 11}
+		require.NoError(t, tb.Update(s, cfUser1))
+		require.NoError(t, s.Commit())
+
+		assert.False(t, taskDone(t, 20), "the task re-opened")
+		assert.Equal(t, int64(11), bucketOf(t, 20), "a repeating task does not stay in the done bucket")
+		assert.Equal(t, int64(1), taskStatusOf(t, 20).StatusID)
+		history := taskHistoryOf(t, 20)
+		require.Len(t, history, 4, "two fixture entries, to done, back to initial")
+		assert.Equal(t, int64(4), history[2].ToStatusID)
+		assert.Equal(t, int64(1), history[3].ToStatusID)
+	})
+
 	t.Run("dragging out of the done bucket goes back to the initial status", func(t *testing.T) {
 		setup(t)
 		for _, target := range []int64{27, 11} {
