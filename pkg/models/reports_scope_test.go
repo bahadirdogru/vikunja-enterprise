@@ -70,4 +70,23 @@ func TestReport_Scope(t *testing.T) {
 			assert.Equal(t, all, ids, field)
 		}
 	})
+
+	t.Run("a bucket_id filter joins the buckets and counts what the list counts", func(t *testing.T) {
+		filter := "bucket_id in 1, 2"
+		ids, err := readableTaskIDs(t, cfUser1, &TaskCollection{ProjectID: 1, Filter: filter})
+		require.NoError(t, err)
+		assert.Equal(t, []int64{1, 3, 4, 5, 9, 10, 11, 12, 27, 28, 29, 30, 31, 33}, ids)
+
+		rep := runReport(t, cfUser1, ReportRequest{ProjectID: 1, Filter: filter})
+		assert.Equal(t, int64(len(ids)), rep.Total)
+		want, err := taskListTotal(cfUser1, 1, filter)
+		require.NoError(t, err)
+		assert.Equal(t, want, rep.Total)
+	})
+
+	t.Run("a status sort and a bucket filter together", func(t *testing.T) {
+		ids, err := readableTaskIDs(t, cfUser1, &TaskCollection{ProjectID: 1, Filter: "bucket_id = 3", SortBy: []string{"status"}})
+		require.NoError(t, err)
+		assert.Equal(t, []int64{2, 6, 7, 8}, ids)
+	})
 }

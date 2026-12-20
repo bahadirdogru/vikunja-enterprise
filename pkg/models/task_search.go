@@ -605,6 +605,9 @@ func (d *dbTaskSearcher) buildScopeConds(opts *taskSearchOptions, wantsRelevance
 // readableTasksQuery selects the ids of the tasks the auth can read in the scope of opts, narrowed by the parsed
 // filters, using exactly the conditions Search uses. It is the base of every report.
 func (d *dbTaskSearcher) readableTasksQuery(opts *taskSearchOptions) (*builder.Builder, error) {
+	// Before the conversion below, which renames the bucket_id filter field.
+	joinTaskBuckets := hasBucketIDInParsedFilter(opts.parsedFilters)
+
 	if err := resolveCustomFieldFilters(d.s, d.a, opts.parsedFilters); err != nil {
 		return nil, err
 	}
@@ -625,7 +628,7 @@ func (d *dbTaskSearcher) readableTasksQuery(opts *taskSearchOptions) (*builder.B
 	}
 
 	query := builder.Select("tasks.id").From("tasks")
-	if hasBucketIDInParsedFilter(opts.parsedFilters) {
+	if joinTaskBuckets {
 		query = query.LeftJoin("task_buckets", "task_buckets.task_id = tasks.id")
 	}
 	return query.Where(builder.And(scope, filterCond, taskNotDeletedCond("tasks"))), nil
