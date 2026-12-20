@@ -23,6 +23,14 @@ import (
 	"xorm.io/xorm"
 )
 
+// forkTaskFilter holds the fork's parsed filter kinds. It is embedded in taskFilter.
+type forkTaskFilter struct {
+	// Set for cf_<id> filters, see custom_field_filter.go.
+	customField *customFieldFilter
+	// Set for status and status_category filters, see workflow_filter.go.
+	status *workflowStatusFilter
+}
+
 // The fork's expand values of a task collection. TaskCollectionExpandable.Validate accepts them.
 const TaskCollectionExpandCustomFields TaskCollectionExpandable = `custom_fields`
 const TaskCollectionExpandStatus TaskCollectionExpandable = `status`

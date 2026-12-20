@@ -53,15 +53,12 @@ const safariDateAndTime = "2006-01-02 15:04"
 const safariDate = "2006-01-02"
 
 type taskFilter struct {
+	forkTaskFilter
 	field      string
 	value      interface{} // Needs to be an interface to be able to hold the field's native value
 	comparator taskFilterComparator
 	isNumeric  bool
 	join       taskFilterConcatinator
-	// Set for cf_<id> filters, see custom_field_filter.go.
-	customField *customFieldFilter
-	// Set for status and status_category filters, see workflow_filter.go.
-	status *workflowStatusFilter
 	// Only set on nested groups: overrides the include-nulls setting inherited from the enclosing filter.
 	includeNulls *bool
 }
