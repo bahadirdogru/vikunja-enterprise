@@ -540,6 +540,25 @@ func TestStatusKanban_Columns(t *testing.T) {
 		assert.ElementsMatch(t, []int64{env.b, env.d}, got)
 		assert.EqualValues(t, 2, total)
 	})
+	t.Run("a bucket_id filter that includes nulls loads one column", func(t *testing.T) {
+		// mergeRequestFilter keeps a request filter with filter_include_nulls apart from the saved filter's
+		// own filter; the bucket_id in it has to become a status condition as well.
+		s := db.NewSession()
+		defer s.Close()
+		tc := &TaskCollection{ProjectID: 11, ProjectViewID: view.ID, Filter: "title like a", SortBy: []string{"id"}, OrderBy: []string{"asc"}}
+		tc.nullableFilter = "bucket_id = -2"
+		res, _, total, err := tc.ReadAll(s, cfUser1, "", 1, 50)
+		require.NoError(t, err)
+		tasks, ok := res.([]*Task)
+		require.True(t, ok, "got %T", res)
+		got := []int64{}
+		for _, task := range tasks {
+			got = append(got, task.ID)
+		}
+		assert.ElementsMatch(t, []int64{env.b, env.d}, got)
+		assert.EqualValues(t, 2, total)
+		assert.Equal(t, "status = 2", tc.nullableFilter)
+	})
 	t.Run("a manual view of the same project is unaffected", func(t *testing.T) {
 		s := db.NewSession()
 		defer s.Close()
