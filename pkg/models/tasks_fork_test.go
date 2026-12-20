@@ -61,11 +61,13 @@ func TestTask_ForkFieldsJSONPosition(t *testing.T) {
 		index[k] = i
 	}
 	want := []string{"time_entries_count", "custom_fields", "status", "approvals", "position"}
-	for i, k := range want {
+	prev := ""
+	for _, k := range want {
 		require.Contains(t, index, k)
-		if i > 0 {
-			assert.Equal(t, index[want[i-1]]+1, index[k], "%s right after %s", k, want[i-1])
+		if prev != "" {
+			assert.Equal(t, index[prev]+1, index[k], "%s right after %s", k, prev)
 		}
+		prev = k
 	}
 
 	t.Run("omitted when not expanded", func(t *testing.T) {
