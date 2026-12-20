@@ -90,6 +90,9 @@ jobs:
         run: |
           mkdir -p frontend/dist
           touch frontend/dist/index.html
+          # The runner gives threads 16 MiB stacks instead of the usual 8. They count against the address
+          # space of a script process, which is then retired early and fails the reuse test now and then.
+          ulimit -s 8192
           go tool mage "test:$SUITE"
 
   frontend:
