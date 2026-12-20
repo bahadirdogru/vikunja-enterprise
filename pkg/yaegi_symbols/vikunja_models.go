@@ -1234,6 +1234,7 @@ func init() {
 		"TaskDeletedNotification":                      reflect.ValueOf((*models.TaskDeletedNotification)(nil)),
 		"TaskDuplicate":                                reflect.ValueOf((*models.TaskDuplicate)(nil)),
 		"TaskExportRequest":                            reflect.ValueOf((*models.TaskExportRequest)(nil)),
+		"TaskForkFields":                               reflect.ValueOf((*models.TaskForkFields)(nil)),
 		"TaskIndexAlias":                               reflect.ValueOf((*models.TaskIndexAlias)(nil)),
 		"TaskOverdueEvent":                             reflect.ValueOf((*models.TaskOverdueEvent)(nil)),
 		"TaskPosition":                                 reflect.ValueOf((*models.TaskPosition)(nil)),
