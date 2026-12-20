@@ -1166,17 +1166,14 @@ func checkBatchBucketLimit(s *xorm.Session, a web.Auth, bucket *Bucket, view *Pr
 
 // resolveProvidedBuckets maps task id → explicitly requested bucket, checking each bucket's limit once with the batch's own members added since their rows are inserted later.
 func resolveProvidedBuckets(s *xorm.Session, a web.Auth, projectID int64, tasks []*Task) (map[int64]*Bucket, error) {
+	if err := validateStatusColumnsOfNewTasks(s, projectID, tasks); err != nil {
+		return nil, err
+	}
 	bucketOrder := make([]int64, 0, len(tasks))
 	// bucket id → payload indexes of the tasks targeting it, in payload order.
 	batches := make(map[int64][]int)
 	for i, t := range tasks {
-		if t.BucketID == 0 {
-			continue
-		}
-		if _, isStatus := statusIDOfBucket(t.BucketID); isStatus {
-			if err := validateStatusColumnOfNewTask(s, projectID, t.BucketID); err != nil {
-				return nil, ErrInvalidTaskInBulkCreation{Index: i, Err: err}
-			}
+		if t.BucketID <= 0 {
 			continue
 		}
 		if _, has := batches[t.BucketID]; !has {
@@ -1210,7 +1207,7 @@ func resolveProvidedBuckets(s *xorm.Session, a web.Auth, projectID int64, tasks 
 
 	taskProvidedBucket := make(map[int64]*Bucket, len(tasks))
 	for _, t := range tasks {
-		if t.BucketID <= 0 {
+		if t.BucketID == 0 {
 			continue
 		}
 		taskProvidedBucket[t.ID] = buckets[t.BucketID]

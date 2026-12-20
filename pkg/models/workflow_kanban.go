@@ -207,6 +207,20 @@ func validateStatusColumnOfNewTask(s *xorm.Session, projectID, bucketID int64) e
 	return nil
 }
 
+// validateStatusColumnsOfNewTasks checks the status columns a batch of new tasks asks for, before any real bucket
+// of the batch is looked up; the error names the first task with an invalid column.
+func validateStatusColumnsOfNewTasks(s *xorm.Session, projectID int64, tasks []*Task) error {
+	for i, t := range tasks {
+		if _, isStatus := statusIDOfBucket(t.BucketID); !isStatus {
+			continue
+		}
+		if err := validateStatusColumnOfNewTask(s, projectID, t.BucketID); err != nil {
+			return ErrInvalidTaskInBulkCreation{Index: i, Err: err}
+		}
+	}
+	return nil
+}
+
 // moveNewTaskToStatusColumn runs after a task was created in a status column. The task starts in the initial
 // status; when the column is another one the transition is attempted. A rejected transition does not undo the
 // creation: the rejection is kept on the task for the route to return, see StatusColumnError.
