@@ -895,6 +895,10 @@ func addMoreInfoToTasks(s *xorm.Session, taskMap map[int64]*Task, a web.Auth, vi
 			}
 
 			switch expandable {
+			case TaskCollectionExpandCustomFields, TaskCollectionExpandStatus, TaskCollectionExpandApprovals:
+				if err = addForkExpandToTasks(s, a, expandable, taskIDs, taskMap); err != nil {
+					return
+				}
 			case TaskCollectionExpandSubtasks:
 				// already dealt with earlier
 			case TaskCollectionExpandBuckets:
@@ -926,23 +930,6 @@ func addMoreInfoToTasks(s *xorm.Session, taskMap map[int64]*Task, a web.Auth, vi
 				err = addIsUnreadToTasks(s, taskIDs, taskMap, a)
 				if err != nil {
 					return
-				}
-			case TaskCollectionExpandCustomFields:
-				err = addCustomFieldsToTasks(s, taskIDs, taskMap)
-				if err != nil {
-					return
-				}
-			case TaskCollectionExpandStatus:
-				err = addStatusToTasks(s, taskIDs, taskMap)
-				if err != nil {
-					return
-				}
-			case TaskCollectionExpandApprovals:
-				if !isLinkShareAuth(a) {
-					err = addApprovalsToTasks(s, taskIDs, taskMap)
-					if err != nil {
-						return
-					}
 				}
 			}
 			expanded[expandable] = true

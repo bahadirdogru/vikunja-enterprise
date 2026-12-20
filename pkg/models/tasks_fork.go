@@ -16,6 +16,12 @@
 
 package models
 
+import (
+	"code.vikunja.io/api/pkg/web"
+
+	"xorm.io/xorm"
+)
+
 // TaskForkFields holds the fork's fields of a task. It is embedded in Task without a json tag, so encoding/json
 // and huma flatten its fields into the task at the position of the embedding: the key order of a task response
 // (and the ETag that hashes it) is the same as with the fields written out in Task. It has to stay exported,
@@ -35,4 +41,20 @@ type TaskForkFields struct {
 
 	// Set by a creation in a status column whose transition was rejected, see workflow_kanban.go.
 	statusColumnErr error
+}
+
+// addForkExpandToTasks fills the fork's expand options; addMoreInfoToTasks calls it for exactly these.
+func addForkExpandToTasks(s *xorm.Session, a web.Auth, expandable TaskCollectionExpandable, taskIDs []int64, taskMap map[int64]*Task) error {
+	switch expandable { //nolint:exhaustive // only the fork's expand options reach this
+	case TaskCollectionExpandCustomFields:
+		return addCustomFieldsToTasks(s, taskIDs, taskMap)
+	case TaskCollectionExpandStatus:
+		return addStatusToTasks(s, taskIDs, taskMap)
+	case TaskCollectionExpandApprovals:
+		if isLinkShareAuth(a) {
+			return nil
+		}
+		return addApprovalsToTasks(s, taskIDs, taskMap)
+	}
+	return nil
 }
