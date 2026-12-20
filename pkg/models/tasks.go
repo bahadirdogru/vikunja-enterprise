@@ -1861,8 +1861,9 @@ func (t *Task) updateSingleTaskInViews(s *xorm.Session, a web.Auth, fields []str
 	}
 
 	events.DispatchOnCommit(s, &TaskUpdatedEvent{
-		Task:    t,
-		Doer:    doerFromAuth(s, a),
+		Task: t,
+		Doer: doerFromAuth(s, a),
+
 		OldTask: &taskBeforeUpdate,
 	})
 
