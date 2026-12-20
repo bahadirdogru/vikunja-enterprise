@@ -187,6 +187,19 @@ func (b *TaskBucket) moveToStatusColumn(s *xorm.Session, a web.Auth, view *Proje
 	return nil
 }
 
+// updateInStatusView is the status view part of TaskBucket.Update, called on every update once the rows are
+// locked. It reports whether it handled the move: a status column move is a workflow transition, which
+// dispatches its own events.
+func (b *TaskBucket) updateInStatusView(s *xorm.Session, a web.Auth, view *ProjectView) (bool, error) {
+	// Approval is bound from the body. It is cleared on every path, manual views included, so a client's value
+	// is never echoed; only moveToStatusColumn sets it.
+	b.Approval = nil
+	if view.ViewKind != ProjectViewKindKanban || view.BucketConfigurationMode != BucketConfigurationModeStatus {
+		return false, nil
+	}
+	return true, b.moveToStatusColumn(s, a, view)
+}
+
 // validateStatusColumnOfNewTask checks the status column a new task asks for, before anything is written.
 func validateStatusColumnOfNewTask(s *xorm.Session, projectID, bucketID int64) error {
 	statusID, _ := statusIDOfBucket(bucketID)

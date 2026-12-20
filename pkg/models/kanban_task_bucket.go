@@ -274,7 +274,6 @@ func (b *TaskBucket) Update(s *xorm.Session, a web.Auth) (err error) {
 	// Bound from the body; a no-op move would otherwise dispatch the client's task object.
 	b.Task = nil
 	b.Bucket = nil
-	b.Approval = nil
 
 	view, err := GetProjectViewByID(s, b.ProjectViewID)
 	if err != nil {
@@ -287,9 +286,8 @@ func (b *TaskBucket) Update(s *xorm.Session, a web.Auth) (err error) {
 		return err
 	}
 
-	// A status column move is a workflow transition, which dispatches its own events.
-	if view.ViewKind == ProjectViewKindKanban && view.BucketConfigurationMode == BucketConfigurationModeStatus {
-		return b.moveToStatusColumn(s, a, view)
+	if handled, moveErr := b.updateInStatusView(s, a, view); handled {
+		return moveErr
 	}
 
 	err = updateTaskBucket(s, a, b)
