@@ -869,6 +869,31 @@ func TestStatusKanban_CreateInColumn(t *testing.T) {
 		require.NoError(t, err)
 		assert.Equal(t, before, after)
 	})
+	t.Run("in a batch an invalid column wins over an earlier full bucket", func(t *testing.T) {
+		setupWFViewEnv(t)
+		s := db.NewSession()
+		defer s.Close()
+		// View 44 is the manual kanban view of project 11.
+		bucket := &Bucket{Title: "tiny", ProjectViewID: 44, CreatedByID: 1, Limit: 1}
+		_, err := s.Insert(bucket)
+		require.NoError(t, err)
+
+		btc := &BulkTaskCreation{
+			ProjectID: 11,
+			Tasks: []*Task{
+				{Title: "fits", BucketID: bucket.ID},
+				{Title: "does not fit", BucketID: bucket.ID},
+				{Title: "bad column", BucketID: -999},
+			},
+		}
+		err = btc.Create(s, cfUser1)
+		require.Error(t, err)
+		require.True(t, IsErrInvalidTaskInBulkCreation(err), "%T", err)
+		assert.Equal(t, 2, err.(ErrInvalidTaskInBulkCreation).Index)
+		assert.True(t, IsErrWorkflowStatusDoesNotExist(err.(ErrInvalidTaskInBulkCreation).Err), "%T", err.(ErrInvalidTaskInBulkCreation).Err)
+		_ = s.Rollback()
+		events.CleanupPending(s)
+	})
 	t.Run("a negative bucket in a project without workflow is not found", func(t *testing.T) {
 		db.LoadAndAssertFixtures(t)
 		s := db.NewSession()
