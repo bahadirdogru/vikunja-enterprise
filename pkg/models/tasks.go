@@ -1095,10 +1095,7 @@ func (t *Task) Create(s *xorm.Session, a web.Auth) (err error) {
 		return err
 	}
 	t.clearUnstoredRelations()
-	if err := createTask(s, t, a, true, true); err != nil {
-		return err
-	}
-	return t.moveNewTaskToStatusColumn(s, a)
+	return t.moveToStatusColumnAfterCreate(s, a, createTask(s, t, a, true, true))
 }
 
 // Create never stores these; clear them so the response doesn't echo them.

@@ -244,6 +244,15 @@ func (t *Task) moveNewTaskToStatusColumn(s *xorm.Session, a web.Auth) error {
 	return err
 }
 
+// moveToStatusColumnAfterCreate runs moveNewTaskToStatusColumn once the creation succeeded; Task.Create passes
+// it the result of createTask.
+func (t *Task) moveToStatusColumnAfterCreate(s *xorm.Session, a web.Auth, createErr error) error {
+	if createErr != nil {
+		return createErr
+	}
+	return t.moveNewTaskToStatusColumn(s, a)
+}
+
 // StatusColumnError is the workflow error of the transition a task creation in a status column attempted
 // after the task was stored, nil when there was none. The task exists in the initial status then.
 func (t *Task) StatusColumnError() error {
