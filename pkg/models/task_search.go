@@ -152,16 +152,11 @@ func getOrderByDBStatement(opts *taskSearchOptions) (orderby string, err error) 
 			continue
 		}
 
-		if _, isCustomField := parseCustomFieldIdentifier(param.sortBy); isCustomField {
-			if param.customField == nil {
-				return "", ErrInvalidTaskField{TaskField: param.sortBy}
+		if part, ok, err := forkOrderPart(param); ok {
+			if err != nil {
+				return "", err
 			}
-			parts = append(parts, customFieldOrderPart(param))
-			continue
-		}
-
-		if param.sortBy == taskPropertyStatus {
-			parts = append(parts, workflowStatusOrderPart(param))
+			parts = append(parts, part)
 			continue
 		}
 
@@ -229,18 +224,11 @@ func convertFiltersToDBFilterCondWithAlias(rawFilters []*taskFilter, includeNull
 			continue
 		}
 
-		if f.customField != nil {
-			cond, err := customFieldFilterCond(f, includeNulls, taskAlias)
+		if cond, ok, err := forkFilterCond(f, includeNulls, taskAlias); ok {
 			if err != nil {
 				return nil, err
 			}
 			dbFilters = append(dbFilters, cond)
-			dbFilterJoins = append(dbFilterJoins, f.join)
-			continue
-		}
-
-		if f.status != nil {
-			dbFilters = append(dbFilters, workflowStatusFilterCond(f, includeNulls, taskAlias))
 			dbFilterJoins = append(dbFilterJoins, f.join)
 			continue
 		}
@@ -586,10 +574,7 @@ type taskQuery struct {
 func (d *dbTaskSearcher) query(opts *taskSearchOptions) (*taskQuery, error) {
 	joinTaskBuckets := hasBucketIDInParsedFilter(opts.parsedFilters)
 
-	if err := resolveCustomFieldFilters(d.s, d.a, opts.parsedFilters); err != nil {
-		return nil, err
-	}
-	if err := resolveCustomFieldSorts(d.s, d.a, opts.sortby); err != nil {
+	if err := resolveForkSearchFields(d.s, d.a, opts); err != nil {
 		return nil, err
 	}
 
@@ -788,20 +773,7 @@ func (d *dbTaskSearcher) Search(opts *taskSearchOptions) (tasks []*Task, totalCo
 		selectCols += ", task_positions.position"
 	}
 
-	// Postgres wants the ORDER BY expressions of a DISTINCT query in the select list.
-	hasCustomFieldSort := false
-	if needsDistinct {
-		for _, param := range opts.sortby {
-			if param.customField != nil {
-				selectCols += ", " + customFieldSortExpr(param.customField)
-				hasCustomFieldSort = true
-			}
-			if param.sortBy == taskPropertyStatus {
-				selectCols += ", " + workflowStatusSortExpr
-				hasCustomFieldSort = true
-			}
-		}
-	}
+	selectCols, forkSortCols := withForkSortSelectCols(selectCols, opts.sortby, needsDistinct)
 
 	query := d.s.Where(cond)
 	switch {
@@ -813,7 +785,7 @@ func (d *dbTaskSearcher) Search(opts *taskSearchOptions) (tasks []*Task, totalCo
 		if needsDistinct {
 			query = query.Distinct()
 		}
-	case needsDistinct && hasCustomFieldSort:
+	case needsDistinct && forkSortCols:
 		query = query.Select(selectCols).Distinct()
 	case needsDistinct:
 		query = query.Distinct(selectCols)

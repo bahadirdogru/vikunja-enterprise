@@ -17,7 +17,10 @@
 package models
 
 import (
+	"code.vikunja.io/api/pkg/web"
+
 	"xorm.io/builder"
+	"xorm.io/xorm"
 )
 
 // The fork's additions to the task search in task_search.go. The upstream file only calls the hooks below, so that
@@ -62,4 +65,62 @@ func (d *dbTaskSearcher) readableTasksQuery(opts *taskSearchOptions) (*builder.B
 		query = query.LeftJoin("task_buckets", "task_buckets.task_id = tasks.id")
 	}
 	return query.Where(builder.And(q.cond, taskNotDeletedCond("tasks"))), nil
+}
+
+// resolveForkSearchFields looks up the custom fields that the filters and sorts of opts name, checking that the auth
+// can read them. It runs at the top of query(), before the subtask root condition clones the filters and before the
+// conversion rewrites their field names.
+func resolveForkSearchFields(s *xorm.Session, a web.Auth, opts *taskSearchOptions) error {
+	if err := resolveCustomFieldFilters(s, a, opts.parsedFilters); err != nil {
+		return err
+	}
+	return resolveCustomFieldSorts(s, a, opts.sortby)
+}
+
+// forkOrderPart is the ORDER BY part of a custom field (cf_<id>) or workflow status sort. ok is false for every other
+// sort. The parts skip the NULLS LAST handling of the upstream sorts, they order their nulls themselves.
+func forkOrderPart(param *sortParam) (part string, ok bool, err error) {
+	if _, isCustomField := parseCustomFieldIdentifier(param.sortBy); isCustomField {
+		if param.customField == nil {
+			return "", true, ErrInvalidTaskField{TaskField: param.sortBy}
+		}
+		return customFieldOrderPart(param), true, nil
+	}
+	if param.sortBy == taskPropertyStatus {
+		return workflowStatusOrderPart(param), true, nil
+	}
+	return "", false, nil
+}
+
+// forkFilterCond is the condition of a resolved custom field filter or a workflow status filter. ok is false for
+// every other filter.
+func forkFilterCond(f *taskFilter, includeNulls bool, taskAlias string) (cond builder.Cond, ok bool, err error) {
+	switch {
+	case f.customField != nil:
+		cond, err = customFieldFilterCond(f, includeNulls, taskAlias)
+		return cond, true, err
+	case f.status != nil:
+		return workflowStatusFilterCond(f, includeNulls, taskAlias), true, nil
+	}
+	return nil, false, nil
+}
+
+// withForkSortSelectCols appends the sort expressions of the custom field and status sorts to the select list of a
+// DISTINCT query: Postgres wants the ORDER BY expressions of a DISTINCT query in the select list. added tells Search
+// to select the columns itself, because Distinct(cols) would quote the sub-selects.
+func withForkSortSelectCols(cols string, sorts []*sortParam, distinct bool) (out string, added bool) {
+	if !distinct {
+		return cols, false
+	}
+	for _, param := range sorts {
+		if param.customField != nil {
+			cols += ", " + customFieldSortExpr(param.customField)
+			added = true
+		}
+		if param.sortBy == taskPropertyStatus {
+			cols += ", " + workflowStatusSortExpr
+			added = true
+		}
+	}
+	return cols, added
 }
