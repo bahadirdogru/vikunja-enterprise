@@ -89,9 +89,6 @@ const TaskCollectionExpandComments TaskCollectionExpandable = `comments`
 const TaskCollectionExpandCommentCount TaskCollectionExpandable = `comment_count`
 const TaskCollectionExpandTimeEntriesCount TaskCollectionExpandable = `time_entries_count`
 const TaskCollectionExpandIsUnread TaskCollectionExpandable = `is_unread`
-const TaskCollectionExpandCustomFields TaskCollectionExpandable = `custom_fields`
-const TaskCollectionExpandStatus TaskCollectionExpandable = `status`
-const TaskCollectionExpandApprovals TaskCollectionExpandable = `approvals`
 
 // Validate validates if the TaskCollectionExpandable value is valid.
 func (t TaskCollectionExpandable) Validate() error {
