@@ -146,4 +146,14 @@ func rewriteBucketFilterForStatusView(filter string) string {
 	return statusBucketFilterRegex.ReplaceAllString(filter, taskPropertyStatus+" = ${1}")
 }
 
+// applyStatusViewBucketFilter rewrites the bucket_id conditions of a request on a status mode view, see
+// rewriteBucketFilterForStatusView. ReadAll calls it before it parses the filter.
+func (tf *TaskCollection) applyStatusViewBucketFilter(view *ProjectView, filteringForBucket bool) {
+	if !filteringForBucket || view == nil || view.BucketConfigurationMode != BucketConfigurationModeStatus {
+		return
+	}
+	tf.Filter = rewriteBucketFilterForStatusView(tf.Filter)
+	tf.nullableFilter = rewriteBucketFilterForStatusView(tf.nullableFilter)
+}
+
 var statusBucketFilterRegex = regexp.MustCompile(`bucket_id\s*=\s*-(\d+)`)

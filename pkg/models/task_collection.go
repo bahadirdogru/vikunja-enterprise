@@ -540,13 +540,10 @@ func (tf *TaskCollection) ReadAll(s *xorm.Session, a web.Auth, search string, pa
 		}
 
 		filteringForBucket = strings.Contains(tf.Filter+tf.nullableFilter, taskPropertyBucketID)
-		if filteringForBucket && view.BucketConfigurationMode == BucketConfigurationModeStatus {
-			tf.Filter = rewriteBucketFilterForStatusView(tf.Filter)
-			tf.nullableFilter = rewriteBucketFilterForStatusView(tf.nullableFilter)
-		}
 	}
 
 	tf.normalizeIncludeSubprojects(a, view)
+	tf.applyStatusViewBucketFilter(view, filteringForBucket)
 
 	opts, err := getTaskFilterOptsFromCollection(tf, view)
 	if err != nil {
