@@ -418,7 +418,7 @@ var userChangeStatusCmd = &cobra.Command{
 
 		events.DispatchPending(cmd.Context(), s)
 
-		fmt.Printf("User status successfully changed, status is now \"%s\"\n", status)
+		fmt.Printf("User status successfully changed, status is now \"%s\"\n", u.Status)
 	},
 }
 
