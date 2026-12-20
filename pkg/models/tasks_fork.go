@@ -58,3 +58,15 @@ func addForkExpandToTasks(s *xorm.Session, a web.Auth, expandable TaskCollection
 	}
 	return nil
 }
+
+// deleteForkDataOfTask removes the custom field values, workflow status data and approvals of a task that is
+// deleted for good; hardDeleteTask calls it.
+func deleteForkDataOfTask(s *xorm.Session, taskID int64) error {
+	if err := deleteCustomFieldValuesForTask(s, taskID); err != nil {
+		return err
+	}
+	if err := deleteTaskStatusData(s, taskID); err != nil {
+		return err
+	}
+	return deleteApprovalsForTask(s, taskID)
+}

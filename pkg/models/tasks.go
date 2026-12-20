@@ -2664,18 +2664,7 @@ func hardDeleteTask(s *xorm.Session, t *Task) (err error) {
 		return
 	}
 
-	err = deleteCustomFieldValuesForTask(s, t.ID)
-	if err != nil {
-		return err
-	}
-
-	err = deleteTaskStatusData(s, t.ID)
-	if err != nil {
-		return err
-	}
-
-	err = deleteApprovalsForTask(s, t.ID)
-	if err != nil {
+	if err = deleteForkDataOfTask(s, t.ID); err != nil {
 		return err
 	}
 
