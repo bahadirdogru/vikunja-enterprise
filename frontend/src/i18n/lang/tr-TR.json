@@ -1916,6 +1916,7 @@
 		"1039": "Bu TOTP kodu az önce kullanıldı. Lütfen uygulamanın yeni bir kod üretmesini bekle.",
 		"1040": "Çok fazla başarısız giriş denemesi yapıldığı için bu hesap kilitlendi. Kilidi kaldırmak için şifreni sıfırlayabilirsin.",
 		"1041": "Çok fazla başarısız deneme yapıldı. Birkaç dakika bekleyip tekrar dene.",
+		"1042": "En fazla 20 CalDAV anahtarın olabilir. Yeni bir tane oluşturmadan önce birini sil.",
 		"2001": "Kimlik numarası (ID) boş veya 0 olamaz.",
 		"2002": "İstek verilerinden bazıları geçersiz.",
 		"2003": "'{timezone}' saat dilimi geçersiz.",
