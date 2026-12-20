@@ -844,12 +844,20 @@ completing a task in a section checked in a browser. 155 test files / 2048
 tests pass in the touched areas. Not checked: RTL.</p></li>
 </ul>
 <ul>
-<li>Calm interface, third pass: priority charts on one ramp ending in the
+<li><p>Calm interface, third pass: priority charts on one ramp ending in the
 signal colours (charts read the <code>calm</code> class, not the store, so chart tests
 need no pinia); empty task-detail properties recede until hover or focus;
 start-side edges mirrored for right to left. Production bundle captured
 again incl. a dashboard and Hebrew (RTL); no page errors. 130 test files /
-1907 tests in charts, dashboards, helpers, views and tasks pass.</li>
+1907 tests in charts, dashboards, helpers, views and tasks pass.</p></li>
+</ul>
+<ul>
+<li>Reports: a report, workload, time in status report or CSV export whose filter contains <code>bucket_id</code>
+now joins <code>task_buckets</code> and counts the tasks the task list returns; before, it failed with an SQL error
+(<code>no such column: task_buckets.bucket_id</code>), shown as a <code>500</code>. The join is decided before the filter
+conversion renames the field (<code>pkg/models/task_search_fork.go</code>). The bucket subtests of <code>TestReport_Scope</code>
+(<code>pkg/models/reports_scope_test.go</code>) fail with the join removed. Verified on SQLite only; PostgreSQL is
+pending a <code>fork-db-matrix</code> run. Not verified: MySQL and MariaDB, a widget with a bucket filter in the browser.</li>
 </ul>
 <h2 id="remaining"><a class="anchor" href="#remaining" aria-label="Link to this section: Remaining">#</a>Remaining</h2>
 <ul>

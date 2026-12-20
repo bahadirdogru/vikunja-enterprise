@@ -90,7 +90,7 @@ field is empty), `time` (the resolved range), `truncated`.
 Semantics:
 
 - **Permissions.** The set of tasks is built by the code of the task list (`TaskCollection.readableTasksQuery`, which
-  uses `dbTaskSearcher.buildScopeConds` and the filter conversion shared with `Search`), for the requesting auth:
+  builds on `dbTaskSearcher.query`, the query of the task list, and its filter conversion), for the requesting auth:
   project access, shares, teams, favorites, link shares pinned to their project. There is no separate permission
   logic. Group labels (users, labels, options, statuses) are looked up only for keys that occur on those tasks.
 - **Groups.** A task with several values (assignee, label, multi select, user field) counts in each group;

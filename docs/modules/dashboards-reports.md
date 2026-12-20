@@ -26,7 +26,7 @@ There are no snapshot tables: aggregates are plain SQL over existing tables, com
 
 ### Report semantics worth knowing
 
-- **Permissions.** The set of tasks is built by the code of the task list (`TaskCollection.readableTasksQuery`, with the filter conversion shared with search), for the requesting auth: project access, shares, teams, favorites, link shares pinned to their project. There is no separate permission logic. Group labels are looked up only for keys that occur on those tasks.
+- **Permissions.** The set of tasks is built by the code of the task list (`TaskCollection.readableTasksQuery`, with the filter conversion shared with search), for the requesting auth: project access, shares, teams, favorites, link shares pinned to their project. There is no separate permission logic. Group labels are looked up only for keys that occur on those tasks. A `bucket_id` filter matches the kanban buckets of the tasks as it does in the task list.
 - **`time_spent`** is the sum of finished time entries (`end_time` set) per task in seconds; running timers are ignored. It is not available to link shares (`403` / `23005`).
 - **Time series** have empty buckets inside the range with `0`; the first bucket contains `from`, the last contains `to`, the range is half open; tasks whose date is empty are counted in `excluded`.
 - **Time in status** uses only history of the statuses of the project's current workflow (archived ones included): a visit lasts until the next history entry; the last one is open only when it is the task's current status; a task without counted history is counted from when it entered its current status; a plain date `to` includes that day.
@@ -187,7 +187,7 @@ From the [roadmap](../enterprise/ROADMAP.md):
 | Dashboards and widgets | `pkg/models/dashboards.go`, `pkg/models/dashboards_widgets.go`, `pkg/models/dashboards_lifecycle.go`, `pkg/models/dashboards_permissions.go` |
 | Errors | `pkg/models/error_reports.go` (`23001` to `23011`) |
 | Routes | `pkg/routes/api/v2/reports.go`, `pkg/routes/api/v2/dashboards.go` |
-| Task list scope | `pkg/models/task_collection.go` (`readableTasksQuery`) |
+| Task list scope | `pkg/models/task_collection_fork.go`, `pkg/models/task_search_fork.go` (`readableTasksQuery`) |
 | Migration | `pkg/migration/20261122160000.go` |
 | Tests | `pkg/models/reports_test.go`, `pkg/models/reports_extra_test.go`, `pkg/models/dashboards_test.go`, `pkg/webtests/huma_reports_test.go`, `pkg/webtests/huma_reports_export_test.go` |
 | Frontend | `frontend/src/components/dashboards/`, `frontend/src/components/charts/`, `frontend/src/views/dashboards/`, `frontend/src/client/queries/dashboards.ts`, `reports.ts`, `reportWidgets.ts`, `frontend/src/helpers/dashboard*.ts` |

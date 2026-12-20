@@ -827,6 +827,13 @@ vikunja-enterprise is an independent, community fork of [Vikunja](https://github
   again incl. a dashboard and Hebrew (RTL); no page errors. 130 test files /
   1907 tests in charts, dashboards, helpers, views and tasks pass.
 
+- Reports: a report, workload, time in status report or CSV export whose filter contains `bucket_id`
+  now joins `task_buckets` and counts the tasks the task list returns; before, it failed with an SQL error
+  (`no such column: task_buckets.bucket_id`), shown as a `500`. The join is decided before the filter
+  conversion renames the field (`pkg/models/task_search_fork.go`). The bucket subtests of `TestReport_Scope`
+  (`pkg/models/reports_scope_test.go`) fail with the join removed. Verified on SQLite only; PostgreSQL is
+  pending a `fork-db-matrix` run. Not verified: MySQL and MariaDB, a widget with a bucket filter in the browser.
+
 ## Remaining
 
 - Workflow: a save that would move or change more than 20000 tasks is
