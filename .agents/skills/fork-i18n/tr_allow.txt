@@ -26,6 +26,8 @@ untranslated frontend:user.settings.caldav.title  # product and protocol name
 untranslated frontend:user.settings.avatar.gravatar  # product name
 untranslated frontend:user.settings.quickAddMagic.todoist  # product name
 untranslated frontend:user.settings.quickAddMagic.vikunja  # product name
+untranslated frontend:user.settings.appearance.themes.enterprise  # theme name
+untranslated frontend:user.settings.appearance.themes.upstream  # product name, used as theme name
 untranslated frontend:project.gantt.title  # name of the chart (proper name, section 4)
 untranslated frontend:project.kanban.title  # name of the method (proper name, section 4)
 untranslated frontend:automation.group.http  # protocol name
