@@ -1,0 +1,117 @@
+name: Fork tests
+
+# The fork's own checks. Upstream's test.yml stays disabled here: it also covers
+# databases and tools the fork does not support, and its jobs expect upstream's
+# runners and labels. Keep this file separate so that merges never conflict in it.
+on:
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go-build:
+    if: ${{ github.repository_owner == 'bahadirdogru' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-go
+      - name: Build and vet
+        run: |
+          mkdir -p frontend/dist
+          touch frontend/dist/index.html
+          go build ./...
+          go vet ./...
+
+  go-test:
+    if: ${{ github.repository_owner == 'bahadirdogru' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        db: [sqlite, postgres]
+        suite: [feature, web]
+    services:
+      postgres:
+        image: ${{ matrix.db == 'postgres' && 'postgres:18@sha256:073e7c8b84e2197f94c8083634640ab37105effe1bc853ca4d5fbece3219b0e8' || '' }}
+        env:
+          POSTGRES_USER: vikunjatest
+          POSTGRES_PASSWORD: vikunjatest
+          POSTGRES_DB: vikunjatest
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U vikunjatest"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-go
+        with:
+          save-cache: ${{ matrix.db == 'sqlite' && matrix.suite == 'feature' }}
+      - name: Use PostgreSQL
+        if: matrix.db == 'postgres'
+        run: |
+          {
+            echo "VIKUNJA_TESTS_USE_CONFIG=1"
+            echo "VIKUNJA_DATABASE_TYPE=postgres"
+            echo "VIKUNJA_DATABASE_HOST=127.0.0.1:5432"
+            echo "VIKUNJA_DATABASE_USER=vikunjatest"
+            echo "VIKUNJA_DATABASE_PASSWORD=vikunjatest"
+            echo "VIKUNJA_DATABASE_DATABASE=vikunjatest"
+            echo "VIKUNJA_DATABASE_SSLMODE=disable"
+            echo "VIKUNJA_SERVICE_PUBLICURL=http://127.0.0.1:3456"
+          } >> "$GITHUB_ENV"
+      - name: Test
+        env:
+          # The Go test cache does not know about VIKUNJA_DATABASE_*.
+          GOFLAGS: -count=1
+          SUITE: ${{ matrix.suite }}
+        run: |
+          mkdir -p frontend/dist
+          touch frontend/dist/index.html
+          go tool mage "test:$SUITE"
+
+  frontend:
+    if: ${{ github.repository_owner == 'bahadirdogru' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-frontend
+      - name: Lint
+        working-directory: frontend
+        run: pnpm lint
+      - name: Typecheck
+        if: ${{ !cancelled() }}
+        working-directory: frontend
+        run: pnpm typecheck
+      - name: Unit tests
+        if: ${{ !cancelled() }}
+        working-directory: frontend
+        run: pnpm test:unit --run
+      - name: Turkish translations
+        if: ${{ !cancelled() }}
+        run: python3 .agents/skills/fork-i18n/check_parity.py
