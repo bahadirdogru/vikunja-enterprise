@@ -9,6 +9,7 @@ import {
 import type {BulkTaskSelector} from '@/client/generated'
 import type {TaskResponse} from '@/client/queries/tasks'
 import type {TaskSelectionTarget} from '@/client/queries/taskMutations'
+import {focusWithoutRing} from '@/helpers/focusWithoutRing' // fork: no focus ring in Chrome 128
 
 export type {TaskSelectionTarget}
 
@@ -126,7 +127,7 @@ export function useTaskSelection(orderedTasks: Ref<TaskResponse[]>, matching?: R
 					event.preventDefault()
 					// preventDefault also blocks the focus move to the clicked row.
 					const row = event.currentTarget as HTMLElement
-					row.focus({focusVisible: false})
+					focusWithoutRing(row) // fork: Chrome 128 ignores focusVisible
 				}
 			},
 			onClickCapture(event: MouseEvent) {
