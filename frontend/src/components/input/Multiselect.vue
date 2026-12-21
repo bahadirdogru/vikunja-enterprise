@@ -705,6 +705,11 @@ function focus() {
 	position: relative;
 	container-type: inline-size;
 
+	// fork: Chrome 128 makes a container a stacking context; lift it so the open results paint above the next fields
+	&.has-search-results {
+		z-index: 100;
+	}
+
 	.control.is-loading::after {
 		inset-block-start: .75rem;
 	}

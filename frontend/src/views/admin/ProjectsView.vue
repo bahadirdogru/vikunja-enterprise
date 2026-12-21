@@ -300,6 +300,9 @@ async function doReassign() {
 
 .admin-projects .loader-container {
 	container-type: inline-size;
+	// fork: Chrome 128 makes a container a stacking context; keep the row dropdowns above the pagination
+	position: relative;
+	z-index: 1;
 }
 
 @container (width < 40rem) {
