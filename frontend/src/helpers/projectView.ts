@@ -7,7 +7,8 @@ const SETTINGS_KEY_PROJECT_VIEW = 'projectView'
 
 export function getDefaultProjectView(views: readonly ProjectView[], preferredKind: DefaultProjectViewKind | undefined) {
 	return (preferredKind !== DEFAULT_PROJECT_VIEW_SETTINGS.FIRST
-		? views.find(view => view.view_kind === preferredKind)
+		? (preferredKind === DEFAULT_PROJECT_VIEW_SETTINGS.KANBAN && views.find(view => view.view_kind === preferredKind && view.bucket_configuration_mode === 'status')) // fork: the workflow status board first
+			|| views.find(view => view.view_kind === preferredKind)
 		: undefined) ?? views[0]
 }
 
