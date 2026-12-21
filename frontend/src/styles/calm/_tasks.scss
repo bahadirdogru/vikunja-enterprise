@@ -208,9 +208,23 @@ html.calm {
 				max-inline-size: calc(100% - 2.5rem);
 			}
 
+			// The avatars stay on one line and grow into the gap before the column
+			// instead of wrapping: a wrapped avatar made the row taller, and Chrome
+			// 128 put it 16px left of the column. `.is-inline` is `display: inline
+			// !important` globally, hence the `!important` here.
 			> .assignees-list {
 				grid-column: people;
 				justify-self: end;
+
+				&.is-inline {
+					display: inline-flex !important;
+					flex-wrap: nowrap;
+					min-inline-size: max-content;
+
+					> .assignee {
+						flex: none;
+					}
+				}
 			}
 
 			> .dueDate,
