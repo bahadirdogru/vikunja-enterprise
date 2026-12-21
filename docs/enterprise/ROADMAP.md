@@ -834,6 +834,29 @@ vikunja-enterprise is an independent, community fork of [Vikunja](https://github
   (`pkg/models/reports_scope_test.go`) fail with the join removed. Verified on SQLite only; PostgreSQL is
   pending a `fork-db-matrix` run. Not verified: MySQL and MariaDB, a widget with a bucket filter in the browser.
 
+- Old browsers and the default view. Chrome 128, the last release for macOS 10.15, makes an element
+  with `container-type` a stacking context: the open results of a Multiselect (assignees, labels,
+  relation search, move to project) painted under the next task sidebar rows and could not be clicked,
+  and the row menu of the admin projects table painted under the pagination. The Multiselect root is
+  lifted while its results are open and the admin table sits above the pagination;
+  `helpers/containerStacking.test.ts` lists every container in the frontend so a new one is checked too.
+  Two cosmetic Chrome 128 defects were fixed with it: a Ctrl/Cmd or Shift click in the table left the
+  keyboard focus ring on the row (Chrome 128 ignores `focus({focusVisible: false})`; `focusWithoutRing`
+  sees once whether the browser reads the option and otherwise hides the outline until the row loses
+  focus), and in the list row grid (calm and enterprise themes, 1024 px and wider) two or more
+  assignees wrapped onto a second line, in Chrome 128 16 px left of their column; they now stay on one
+  line in every browser. Projects now open on kanban by default, on the workflow status board when the
+  project has one ([workflows.md](../modules/workflows.md#ui)). Verified with the production bundle
+  against a local fork instance (PostgreSQL, seeded data), Playwright with Chromium 128 and Chromium 156
+  at 1440 px, plus 1280 px and 390 px for the popups: each Chrome 128 repro failed before the change
+  and passes after it in both browsers; the admin table was checked with a mocked admin and three pages
+  of fake rows. A user without a stored default view lands on the status board of a project with a
+  workflow (manual board otherwise), a user who chose List lands on the list. Unit tests, `vue-tsc` and
+  ESLint pass. Four upstream end-to-end tests assume the first view as default and fail with the new
+  default (`project-view-list.spec.ts`: an empty project, a read-only shared project;
+  `saved-filter-subtasks.spec.ts`: both tests); they pass with the old default. Not verified: Safari
+  and Firefox, a real macOS 10.15 machine, the admin projects page with a real admin account.
+
 ## Remaining
 
 - Workflow: a save that would move or change more than 20000 tasks is

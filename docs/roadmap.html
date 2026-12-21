@@ -852,12 +852,36 @@ again incl. a dashboard and Hebrew (RTL); no page errors. 130 test files /
 1907 tests in charts, dashboards, helpers, views and tasks pass.</p></li>
 </ul>
 <ul>
-<li>Reports: a report, workload, time in status report or CSV export whose filter contains <code>bucket_id</code>
+<li><p>Reports: a report, workload, time in status report or CSV export whose filter contains <code>bucket_id</code>
 now joins <code>task_buckets</code> and counts the tasks the task list returns; before, it failed with an SQL error
 (<code>no such column: task_buckets.bucket_id</code>), shown as a <code>500</code>. The join is decided before the filter
 conversion renames the field (<code>pkg/models/task_search_fork.go</code>). The bucket subtests of <code>TestReport_Scope</code>
 (<code>pkg/models/reports_scope_test.go</code>) fail with the join removed. Verified on SQLite only; PostgreSQL is
-pending a <code>fork-db-matrix</code> run. Not verified: MySQL and MariaDB, a widget with a bucket filter in the browser.</li>
+pending a <code>fork-db-matrix</code> run. Not verified: MySQL and MariaDB, a widget with a bucket filter in the browser.</p></li>
+</ul>
+<ul>
+<li>Old browsers and the default view. Chrome 128, the last release for macOS 10.15, makes an element
+with <code>container-type</code> a stacking context: the open results of a Multiselect (assignees, labels,
+relation search, move to project) painted under the next task sidebar rows and could not be clicked,
+and the row menu of the admin projects table painted under the pagination. The Multiselect root is
+lifted while its results are open and the admin table sits above the pagination;
+<code>helpers/containerStacking.test.ts</code> lists every container in the frontend so a new one is checked too.
+Two cosmetic Chrome 128 defects were fixed with it: a Ctrl/Cmd or Shift click in the table left the
+keyboard focus ring on the row (Chrome 128 ignores <code>focus({focusVisible: false})</code>; <code>focusWithoutRing</code>
+sees once whether the browser reads the option and otherwise hides the outline until the row loses
+focus), and in the list row grid (calm and enterprise themes, 1024 px and wider) two or more
+assignees wrapped onto a second line, in Chrome 128 16 px left of their column; they now stay on one
+line in every browser. Projects now open on kanban by default, on the workflow status board when the
+project has one (<a href="modules/workflows.html#ui">workflows.md</a>). Verified with the production bundle
+against a local fork instance (PostgreSQL, seeded data), Playwright with Chromium 128 and Chromium 156
+at 1440 px, plus 1280 px and 390 px for the popups: each Chrome 128 repro failed before the change
+and passes after it in both browsers; the admin table was checked with a mocked admin and three pages
+of fake rows. A user without a stored default view lands on the status board of a project with a
+workflow (manual board otherwise), a user who chose List lands on the list. Unit tests, <code>vue-tsc</code> and
+ESLint pass. Four upstream end-to-end tests assume the first view as default and fail with the new
+default (<code>project-view-list.spec.ts</code>: an empty project, a read-only shared project;
+<code>saved-filter-subtasks.spec.ts</code>: both tests); they pass with the old default. Not verified: Safari
+and Firefox, a real macOS 10.15 machine, the admin projects page with a real admin account.</li>
 </ul>
 <h2 id="remaining"><a class="anchor" href="#remaining" aria-label="Link to this section: Remaining">#</a>Remaining</h2>
 <ul>
